@@ -1,0 +1,1 @@
+{"name": "Японский офлайн", "short_name": "日本語", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#14120f", "theme_color": "#14120f", "icons": [{"src": "icon192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon512.png", "sizes": "512x512", "type": "image/png"}]}
