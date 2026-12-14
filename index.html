@@ -321,6 +321,11 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .xbtns{display:flex;gap:8px;flex-wrap:wrap}.xbtns button,#xApply{flex:1;min-width:150px}
 #xPaste{margin-top:10px;display:grid;gap:8px}#xText{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,monospace;border-radius:12px;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 
+.newb{background:light-dark(#fff3d6,#2c2514);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;text-align:left}
+.npd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}.npd span{margin-right:auto;font-size:14px}.npd button{min-width:44px;padding:8px 10px;border-radius:10px}.npd button.on{background:var(--ink);color:var(--bg)}
+.addw{margin-top:6px;font-size:12px;padding:5px 9px;border-radius:9px;align-self:flex-start}.addw.in{opacity:.6}
+.addrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;font-size:15px}.addrow .addw{margin:0}
+
 #aniBtn{display:none}#peopleBtn{grid-column:1/-1;aspect-ratio:2.2/1}
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 #offBox{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:light-dark(#e8f3e8,#1d2a1d);font-size:14px}
@@ -377,6 +382,8 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
     <h3 id="deckTitle">Прогресс колоды</h3>
     <div class="prog"><i id="deckBar" style="width:0"></i></div>
     <p class="muted" id="deckTxt" style="margin:8px 0 0"></p>
+    <div class="npd"><span>Новых слов в день</span><button data-npd="5">5</button><button data-npd="8">8</button><button data-npd="10">10</button><button data-npd="15">15</button></div>
+    <p class="muted" style="margin:8px 0 0;font-size:13px">Слова из пройденных уроков Минна добавляются сами. Слова из аниме и историй — кнопкой «＋ В колоду».</p>
   </div>
   <div class="sec" id="hardSec" hidden>
     <h3>Трудные слова</h3>
@@ -470,7 +477,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NEW_PER_DAY = 15;
+let NEW_PER_DAY = (() => { try { return Number(localStorage.getItem('jl-npd')) || 8; } catch (e) { return 8; } })();
 const LS = 'jl-progress-v1';
 const F = window.FSRS;
 const sched = F ? F.fsrs(F.generatorParameters({request_retention: 0.9, enable_fuzz: true})) : null;
@@ -583,6 +590,8 @@ async function init() {
   try { STO = (await (await fetch('stories.json', {cache: 'no-cache'})).json()).stories || []; } catch (e) { STO = []; }
   try { const aj = await (await fetch('anime.json', {cache: 'no-cache'})).json(); ANIME = aj.scenes || []; SHOWS = aj.shows || {}; } catch (e) { ANIME = []; }
   for (const c of CARDS) { byId[c.id] = c; if (c.kind === 'read') readOf[c.expr] = c.id; }
+  try { WA = await (await fetch('word_audio.json', {cache: 'no-cache'})).json(); } catch (e) { WA = {}; }
+  buildExtra();
   if (!sched) banner('Не загрузился планировщик повторений, поэтому занятие не начнётся. Перезагрузите страницу.');
   let api = null;
   try { api = window.claude && window.claude.use ? await timeout(window.claude.use('db'), 15000) : null; } catch (e) { api = null; }
@@ -610,21 +619,59 @@ async function init() {
 }
 
 const LESSON_OF = {};
+let WA = {}; const EXP = {};
+const unruby = s => String(s || '').replace(/([^\s\[\]]+?)\[[^\]]+\]/g, '$1').replace(/ /g, '');
+const rkana = s => String(s || '').replace(/[^\s\[\]]+?\[([^\]]+)\]/g, '$1').replace(/ /g, '');
+const hid = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+const SRC = {minna: 'Минна', anime: 'Аниме', story: 'Истории'};
+// words from Minna lessons (join the deck when the lesson is passed), anime scenes and stories (join with «В колоду»)
+function buildExtra() {
+  const have = new Set(CARDS.filter(c => c.kind === 'read').map(c => c.expr)), add = [];
+  const put = c => { if (!c.expr || have.has(c.expr)) { if (c.expr && !EXP[c.expr]) EXP[c.expr] = readOf[c.expr]; return; } have.add(c.expr); EXP[c.expr] = c.id; add.push(c); };
+  const lineWith = (lines, w) => lines.find(l => unruby(l.ja).includes(w));
+  if (MJ) for (const L of MJ.lessons) for (const e of L.ex) if (e.t === 'vocab') {
+    const w = unruby(e.q); put({id: 'm' + hid(w), kind: 'read', src: 'minna', lesson: L.id, deck: 'Минна · урок ' + L.n, expr: w, reading: rkana(e.q), meaning: e.ru, wordAudio: e.audio, sent: '', en: ''});
+  }
+  for (const a of ANIME) { const v = a.vocab; if (!v) continue;
+    const w = unruby(v.word), k = rkana(v.word), l = lineWith(a.lines, w);
+    put({id: 'a' + hid(w), kind: 'read', src: 'anime', scene: a.id, deck: 'Аниме · ' + ((SHOWS[a.show] || {}).ru || ''), expr: w, reading: k, meaning: v.opts[v.a], wordAudio: WA[k], sent: l ? ruby(l.ja) : '', en: l ? l.ru : ''});
+  }
+  for (const x of STO) for (const wd of x.words || []) {
+    const w = wd[0], k = wd[1] || wd[0], l = lineWith(x.lines, w);
+    put({id: 's' + hid(w), kind: 'read', src: 'story', deck: 'История · ' + x.ru, expr: w, reading: k, meaning: wd[2], wordAudio: WA[k], sent: l ? ruby(l.ja) : '', en: l ? l.ru : '', sentAudio: l ? l.audio : ''});
+  }
+  for (const c of add) { CARDS.push(c); byId[c.id] = c; }
+}
+const isNewSt = c => !ST[c.id] || ST[c.id].card.state === 0;
+function avail(c) {
+  if (c.src === 'minna') return !!(GR[c.lesson] && GR[c.lesson].done) || !!ST[c.id];
+  if (c.src) return !!ST[c.id];
+  return !gLocked(c);
+}
+function addWord(id) {
+  if (!byId[id] || ST[id]) return false;
+  ST[id] = {card: F.createEmptyCard(new Date()), last: 0}; saveCard(id); return true;
+}
+const addBtn = w => { const id = EXP[w]; if (!id) return ''; const inn = !!ST[id];
+  return `<button class="addw${inn ? ' in' : ''}" data-add="${id}" ${inn ? 'disabled' : ''}>${inn ? '✓ В колоде' : '＋ В колоду'}</button>`; };
 // grammar cards wait until their grammar lesson is passed (learn why first, then drill)
 const gLocked = c => c.kind === 'grammar' && !!LESSON_OF[c.id] && !(GR[LESSON_OF[c.id]] && GR[LESSON_OF[c.id]].done);
 function dueCards() {
   const now = new Date();
-  return CARDS.filter(c => ST[c.id] && !gLocked(c) && ST[c.id].card.due <= now).sort((a, b) => ST[a.id].card.due - ST[b.id].card.due);
+  return CARDS.filter(c => ST[c.id] && ST[c.id].card.state !== 0 && avail(c) && ST[c.id].card.due <= now).sort((a, b) => ST[a.id].card.due - ST[b.id].card.due);
 }
 function newCards() {
   const room = Math.max(0, NEW_PER_DAY - ((DAYS[today()] || {}).newCount || 0));
-  const fresh = CARDS.filter(c => !ST[c.id] && !gLocked(c));
-  const pools = {r: fresh.filter(c => c.kind === 'read'), g: fresh.filter(c => c.kind === 'grammar'), l: fresh.filter(c => c.kind === 'listen' && ST[readOf[c.expr]])};
-  const out = [], pat = ['r', 'r', 'g', 'l'];
+  const fresh = CARDS.filter(c => isNewSt(c) && avail(c)), td = today();
+  // a listening card only after its word has been learned on an earlier day
+  const heard = c => { const r = ST[readOf[c.expr]]; return r && r.card.state === 2 && r.card.last_review && ymd(new Date(r.card.last_review)) !== td; };
+  const pools = {r: fresh.filter(c => c.kind === 'read' && !c.src), g: fresh.filter(c => c.kind === 'grammar'), l: fresh.filter(c => c.kind === 'listen' && heard(c)),
+    x: [...fresh.filter(c => c.src && ST[c.id]), ...fresh.filter(c => c.src && !ST[c.id])]};
+  const out = [], pat = ['x', 'r', 'g', 'r', 'x', 'l'];
   let i = 0;
-  while (out.length < room && (pools.r.length || pools.g.length || pools.l.length)) {
+  while (out.length < room && (pools.r.length || pools.g.length || pools.l.length || pools.x.length)) {
     const k = pat[i++ % pat.length];
-    const p = pools[k].length ? pools[k] : (pools.r.length ? pools.r : pools.g.length ? pools.g : pools.l);
+    const p = pools[k].length ? pools[k] : ['x', 'r', 'g', 'l'].map(q => pools[q]).find(q => q.length);
     out.push(p.shift());
   }
   return out;
@@ -643,7 +690,7 @@ function renderHome() {
   $('#nMin').textContent = Math.max(1, Math.round((due * 8 + nw * 20) / 60));
   const btn = $('#startBtn');
   if (due + nw === 0) {
-    const next = Object.values(ST).map(s => s.card.due).sort((a, b) => a - b)[0];
+    const next = Object.values(ST).filter(s => s.card.state !== 0).map(s => s.card.due).sort((a, b) => a - b)[0];
     $('#heroSub').textContent = next ? 'На сегодня всё. Следующее повторение: ' + next.toLocaleString('ru-RU', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : 'На сегодня всё.';
     btn.textContent = 'Пока нечего повторять'; btn.disabled = true; btn.style.opacity = .6;
   } else {
@@ -651,7 +698,7 @@ function renderHome() {
     btn.textContent = 'Начать занятие'; btn.disabled = !sched; btn.style.opacity = sched ? 1 : .6;
   }
   $('#sStreak').textContent = streak();
-  const reads = CARDS.filter(c => c.kind === 'read');
+  const AV = CARDS.filter(avail), reads = AV.filter(c => c.kind === 'read');
   $('#sKnown').textContent = reads.filter(c => ST[c.id] && ST[c.id].card.state === 2 && ST[c.id].card.stability >= 7).length + ' / ' + reads.length;
   let r7 = 0, a7 = 0; const d = new Date();
   const bars = [];
@@ -664,15 +711,16 @@ function renderHome() {
   $('#bars').innerHTML = bars.map(b => { const r = b.v.reviews || 0, a = b.v.again || 0;
     return `<div title="${r} карточек, забыто ${a}"><i class="a" style="height:${a / mx * 100}%"></i><i style="height:${(r - a) / mx * 100}%"></i><small>${esc(b.lbl)}</small></div>`; }).join('');
   $('#sAcc').textContent = r7 ? Math.round((1 - a7 / r7) * 100) + '%' : '–';
-  const seen = CARDS.filter(c => ST[c.id]).length;
-  $('#sSeen').textContent = seen + ' / ' + CARDS.length;
-  const decks = [...new Set(CARDS.map(c => c.deck))];
+  const seen = AV.filter(c => !isNewSt(c)).length;
+  $('#sSeen').textContent = seen + ' / ' + AV.length;
+  const decks = [...new Set(AV.map(c => c.src ? SRC[c.src] : c.deck))];
   $('#deckTitle').textContent = 'Колода: ' + decks.join(', ');
-  $('#deckBar').style.width = (seen / CARDS.length * 100) + '%';
-  const left = CARDS.length - seen;
-  $('#deckTxt').textContent = left ? `Начато ${seen} из ${CARDS.length} карточек · новые ещё примерно ${Math.ceil(left / NEW_PER_DAY)} дн.` : 'Все карточки начаты. Скоро новая колода.';
+  $('#deckBar').style.width = (seen / Math.max(1, AV.length) * 100) + '%';
+  const left = AV.length - seen;
+  $('#deckTxt').textContent = left ? `Начато ${seen} из ${AV.length} карточек · новые ещё примерно ${Math.ceil(left / NEW_PER_DAY)} дн.` : 'Все карточки начаты. Скоро новая колода.';
   const hard = CARDS.filter(c => ST[c.id] && ST[c.id].card.lapses > 0).sort((a, b) => ST[b.id].card.lapses - ST[a.id].card.lapses).slice(0, 12);
   $('#hardSec').hidden = !hard.length;
+  document.querySelectorAll('[data-npd]').forEach(b => b.classList.toggle('on', Number(b.dataset.npd) === NEW_PER_DAY));
   $('#hard').innerHTML = hard.map(c => `<span>${esc(c.expr || c.pattern)}</span>`).join('');
   const ch = unlocked().length, all = Object.values(SHOWS).reduce((n, x) => n + x.chars.length, 0);
   const nx = Object.keys(SHOWS).map(k => ({k, c: SHOWS[k].chars.find(c => score(k) < c.at && maxScore(k) >= c.at)})).filter(x => x.c).map(x => ({...x, left: x.c.at - score(x.k)})).sort((a, b) => a.left - b.left)[0];
@@ -703,6 +751,8 @@ function startSession() {
   const due = dueCards(), nw = newCards();
   queue = [...due];
   nw.forEach((c, i) => queue.splice(Math.min(queue.length, Math.floor((i + 1) * (due.length + nw.length) / (nw.length + 1))), 0, c));
+  // a new word is first shown (intro), then tested a few cards later
+  queue = queue.map(c => c.kind === 'read' && isNewSt(c) ? {intro: true, c} : c);
   total = queue.length;
   sess = {count: 0, again: 0, nw: 0, ms: 0, missed: []};
   show('study'); nextCard();
@@ -739,15 +789,15 @@ function verdictHTML(c, v, t) {
 }
 
 function frontHTML(c) {
-  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.deck)}</div><div class="big">${esc(c.expr)}</div><div class="muted">Чтение и значение?</div>${ansForm('Перевод на русский')}`;
+  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.src ? SRC[c.src] : c.deck)}</div><div class="big">${esc(c.expr)}</div><div class="muted">Чтение и значение?</div>${ansForm('Перевод на русский')}`;
   if (c.kind === 'listen') return `<div class="tag">Аудирование</div><button class="listen" data-a="${esc(c.sentAudio)}" aria-label="Воспроизвести фразу">▶</button><div class="row"><button class="play" data-a="${esc(c.sentAudio)}" data-r="0.75">Медленнее</button></div><div class="muted" style="margin-top:8px">Что это значит?</div>${ansForm('Перевод фразы на русский')}`;
   return `<div class="tag">Грамматика · заполните пропуск</div><div class="sent" style="margin-top:28px">${c.front}</div><div class="en">${esc(c.en)}</div>`;
 }
 function backHTML(c) {
-  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.deck)}</div><div class="big">${esc(c.expr)}</div>
+  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.src ? SRC[c.src] : c.deck)}</div><div class="big">${esc(c.expr)}</div>
     <div class="reading">${esc(c.reading)}</div><div class="meaning">${esc(c.meaning)}</div>
-    <div class="row"><button class="play" data-a="${esc(c.wordAudio)}">▶ Слово</button><button class="play" data-a="${esc(c.sentAudio)}">▶ Фраза</button></div><hr>
-    <div class="sent">${c.sent}</div><div class="en">${esc(c.en)}</div>
+    <div class="row">${c.wordAudio ? `<button class="play" data-a="${esc(c.wordAudio)}">▶ Слово</button>` : ''}${c.sentAudio ? `<button class="play" data-a="${esc(c.sentAudio)}">▶ Фраза</button>` : ''}</div>
+    ${c.sent ? `<hr><div class="sent">${c.sent}</div><div class="en">${esc(c.en)}</div>` : ''}${c.src ? `<div class="muted" style="margin-top:8px;font-size:13px">${esc(c.deck)}</div>` : ''}
     ${c.img ? `<div class="photo"><img src="media/${esc(c.img)}" alt="${esc(c.meaning)}"><small>${esc(c.credit)}</small></div>` : ''}
     ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`;
   if (c.kind === 'listen') return `<div class="tag">Аудирование</div><div class="row" style="margin-top:12px"><button class="play" data-a="${esc(c.sentAudio)}">▶ Ещё раз</button><button class="play" data-a="${esc(c.sentAudio)}" data-r="0.75">Медленнее</button></div>
@@ -767,19 +817,33 @@ function fmt(ms) {
   const mo = d / 30; return mo < 12 ? Math.round(mo) + ' мес' : (d / 365).toFixed(1) + ' г';
 }
 
+function introHTML(c) {
+  return `<div class="newb"><b>新 · Новое слово</b> — посмотрите и послушайте. Через пару карточек спрошу.</div>` + backHTML(c);
+}
+function introDone() {
+  const it = queue.shift(); queue.splice(Math.min(queue.length, 3), 0, it.c); nextCard();
+}
+const leftTxt = () => 'осталось ' + queue.filter(x => !x.intro).length + (queue.some(x => x.intro) ? ' · новых ' + queue.filter(x => x.intro).length : '');
 function nextCard() {
   if (!queue.length) return finish();
+  if (queue[0].intro) { const c = queue[0].c; shown = false;
+    $('#card').innerHTML = introHTML(c);
+    $('#actions').innerHTML = `<button class="show" id="introBtn">Запомнил(а) — дальше</button>`;
+    $('#sBar').style.width = (sess.count / Math.max(total, sess.count + queue.length) * 100) + '%';
+    $('#sCount').textContent = leftTxt();
+    play(c.wordAudio); setTimeout(() => { const b = $('#introBtn'); if (b) b.focus({preventScroll: true}); }, 30); return; }
   const c = queue[0]; shown = false; shownAt = Date.now();
   $('#card').innerHTML = frontHTML(c);
   $('#actions').innerHTML = `<button class="show" id="showBtn">Показать ответ</button>`;
   $('#sBar').style.width = (sess.count / Math.max(total, sess.count + queue.length) * 100) + '%';
-  $('#sCount').textContent = 'осталось ' + queue.length;
+  $('#sCount').textContent = leftTxt();
   if (c.kind === 'listen') play(c.sentAudio);
   const inp = $('#ansIn'); if (inp) setTimeout(() => inp.focus({preventScroll: true}), 30);
 }
 
 function reveal() {
   if (shown || !queue.length) return;
+  if (queue[0].intro) return introDone();
   shown = true; const c = queue[0], now = new Date();
   const inp = $('#ansIn'); cur = inp ? {t: inp.value.trim()} : null;
   if (cur) cur.v = check(c, cur.t);
@@ -794,8 +858,8 @@ function reveal() {
 
 function rate(g) {
   if (!shown || !queue.length) return;
-  const c = queue.shift(), now = new Date(), isNew = !ST[c.id];
-  const card = isNew ? F.createEmptyCard(now) : ST[c.id].card;
+  const c = queue.shift(), now = new Date(), isNew = isNewSt(c);
+  const card = ST[c.id] ? ST[c.id].card : F.createEmptyCard(now);
   const r = sched.next(card, now, g);
   ST[c.id] = {card: r.card, last: g};
   const ms = Math.min(Date.now() - shownAt, 90000);
@@ -964,7 +1028,7 @@ function openStory(id) {
 function renderStory() {
   const s = st.s, after = st.phase === 'end';
   $('#stBody').innerHTML = `<div class="sthero"><img src="${s.img}" alt="" onerror="this.remove()"><div><h2 lang="ja">${ruby(s.ja)}</h2><p>${esc(s.ru)}</p></div></div>
-    <details class="sec stw"><summary>Ключевые слова (${s.words.length})</summary><div class="wds">${s.words.map(w => `<div><b lang="ja">${esc(w[0])}</b>${w[1] ? `<span lang="ja">${esc(w[1])}</span>` : ''}<small>${esc(w[2])}</small></div>`).join('')}</div></details>
+    <details class="sec stw"><summary>Ключевые слова (${s.words.length})</summary><div class="wds">${s.words.map(w => `<div><b lang="ja">${esc(w[0])}</b>${w[1] ? `<span lang="ja">${esc(w[1])}</span>` : ''}<small>${esc(w[2])}</small>${addBtn(w[0])}</div>`).join('')}</div></details>
     <div class="sec stx"><div class="strow"><button id="stAll">▶ Слушать всю историю</button>${after ? '' : '<span class="muted" style="font-size:13px">Перевод откроется после вопросов</span>'}</div>
       ${s.lines.map((l, i) => `<div class="stl" id="stl${i}"><button class="snd" data-sl="${i}" aria-label="Слушать фразу ${i + 1}">▶</button><div><div class="jl" lang="ja">${ruby(l.ja)}</div>${after ? `<div class="rl">${esc(l.ru)}</div>` : ''}</div></div>`).join('')}</div>
     ${after ? `<div class="sec"><h3>Культура · 文化</h3>${s.culture.map(c => `<p class="cul"><b lang="ja">${esc(c[0])}</b> — ${esc(c[1])}</p>`).join('')}</div>` : ''}
@@ -1123,9 +1187,9 @@ function sfx(t) {
 }
 function gPool() {
   const reads = CARDS.filter(c => c.kind === 'read');
-  let pool = reads.filter(c => ST[c.id]);
+  let pool = reads.filter(c => ST[c.id] && !isNewSt(c));
   const studied = pool.length;
-  if (pool.length < 12) pool = pool.concat(reads.filter(c => !ST[c.id]).slice(0, 12 - pool.length));
+  if (pool.length < 12) pool = pool.concat(reads.filter(c => !ST[c.id] && !c.src).slice(0, 12 - pool.length));
   return {pool, studied};
 }
 function gWord() {
@@ -1486,6 +1550,8 @@ function gEnd() {
   if (gs.pay) g.coinDay = today();
   g.tries = (g.tries || 0) + 1; g.best = Math.max(g.best || 0, sc); g.last = new Date().toISOString(); if (ok) g.done = true;
   saveGram(x.id); renderGramHome(); renderMinnaHome();
+  const nw = ok && !was ? CARDS.filter(c => c.src === 'minna' && c.lesson === x.id).length : 0;
+  if (nw) setTimeout(() => { const h = document.querySelector('#gramBody .aone'); if (h) h.insertAdjacentHTML('beforeend', `<p class="muted" style="margin:0">＋ ${nw} слов урока теперь в ежедневных карточках.</p>`); }, 0);
   const nx = GL()[gs.i + 1];
   $('#gramBody').innerHTML = `<div class="aone" style="text-align:center;justify-items:center"><p style="font-family:'Shippori Mincho',serif;font-size:56px;margin:0">${ok ? '合格' : '練習'}</p>
     <h3 style="margin:0">${ok ? 'Урок пройден!' : 'Почти — попробуйте ещё раз'}</h3><p style="margin:0">С первой попытки: <b>${sc} из ${gs.total}</b>${ok ? '' : ' (нужно 6)'}.</p>${(x.cards || []).length ? `<p class="muted" style="margin:0">${ok ? (was ? 'Карточки этого урока уже в колоде.' : `🔓 В колоду добавлено грамматических карточек: <b>${x.cards.length}</b>. Они придут в занятиях.`) : `🔒 Карточки этого урока (${x.cards.length}) откроются, когда урок будет пройден.`}</p>` : ''}
@@ -1727,6 +1793,7 @@ function finishAni() {
   $('#aRes').innerHTML = `<div class="verdict ${n === 3 ? 'ok' : n ? 'close' : 'no'}"><b>${n} из 3 верно.</b> Вот что говорят в сцене:</div>
     ${a.lines.map(l => `<div class="line"><small>${esc(l.who)}</small><div class="jl">${ruby(l.ja)}</div><div class="rl">${esc(l.ru)}</div></div>`).join('')}
     <ul class="anotes">${a.notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    ${a.vocab ? `<div class="addrow"><span lang="ja">${ruby(a.vocab.word)}</span> — ${esc(a.vocab.opts[a.vocab.a])} ${addBtn(unruby(a.vocab.word))}</div>` : ''}
     <div class="row" style="justify-content:flex-start;margin-top:10px">${n < 3 ? '<button id="aniRetry">Пройти ещё раз</button>' : ''}${next}</div>`;
   $('#aRes').scrollIntoView({behavior: 'smooth', block: 'start'});
   const fresh = unlocked().filter(c => !cur.before.includes(c.show + c.at));
@@ -1809,6 +1876,9 @@ document.addEventListener('click', e => {
   if (b.id === 'renNext') { rs.i++; rs.done = false; renAsk(); return; }
   if (b.id === 'instBtn') { const p = b.dataset.st === 'open' ? DESK.install.open() : DESK.install.request(); p.then(() => renderDlBar()).catch(() => {}); return; }
   if (b.id === 'showBtn') reveal();
+  if (b.id === 'introBtn') { introDone(); return; }
+  if (b.dataset.npd) { NEW_PER_DAY = Number(b.dataset.npd); try { localStorage.setItem('jl-npd', NEW_PER_DAY); } catch (e) {} renderHome(); return; }
+  if (b.dataset.add) { if (addWord(b.dataset.add)) { b.textContent = '✓ В колоде'; b.classList.add('in'); b.disabled = true; renderHome(); } return; }
   else if (b.dataset.g) rate(Number(b.dataset.g));
   else if (b.id === 'startBtn') startSession();
   else if (b.id === 'quit') { sess && sess.count ? finish() : (renderHome(), show('home')); }
@@ -1827,7 +1897,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && shown && cur && cur.sug) { e.preventDefault(); rate(cur.sug); return; }
   if ((e.key === ' ' || e.key === 'Enter') && !shown) { e.preventDefault(); reveal(); }
   else if (shown && ['1', '2', '3', '4'].includes(e.key)) rate(Number(e.key));
-  else if (e.key === 'r' || e.key === 'R') { const c = queue[0]; if (c) play(c.kind === 'read' ? (shown ? c.wordAudio : null) || c.sentAudio : c.kind === 'listen' ? c.sentAudio : c.audio); }
+  else if (e.key === 'r' || e.key === 'R') { const c = queue[0] && queue[0].intro ? queue[0].c : queue[0]; if (c) play(c.kind === 'read' ? (shown ? c.wordAudio : null) || c.sentAudio : c.kind === 'listen' ? c.sentAudio : c.audio); }
 });
 
 init();
@@ -1835,7 +1905,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-e713658d40', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-d54e14e1f7', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }
