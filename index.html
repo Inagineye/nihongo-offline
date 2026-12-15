@@ -217,6 +217,21 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .fits{display:flex;gap:6px;flex-wrap:wrap}.fits button{min-height:36px;padding:4px 12px;font-size:14px}.fits button.on{background:var(--ink);color:var(--bg)}
 .gameh{background:#1b1426;color:#f0e6ff;border-radius:22px;padding:18px 22px;margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .gameh h3{margin:0;font-size:22px;flex:1 1 100%;font-family:inherit}.gameh h3 span{font-family:"DotGothic16",monospace}.gameh p{margin:0;flex:1;color:#cbbbe6}.gameh button{background:#ffd86b;color:#1b1426;border:0;font-weight:700;font-family:inherit;border-radius:4px;box-shadow:0 4px 0 #b8902a}
+.tl.tl-kt{grid-column:1/-1;aspect-ratio:auto;height:clamp(150px,28vw,210px);border-radius:8px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#1b1030;margin:0 6px 10px 0;width:calc(100% - 6px)}
+.tl-kt .dun-go{right:auto;left:50%;margin-left:-58px;width:116px;text-align:center;white-space:nowrap}
+#ktHomeCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.kt-t{position:absolute;left:0;right:0;top:12px;z-index:2;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(17px,4.6vw,30px);color:#ffd86b;text-shadow:3px 3px 0 #c4262e,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.ktbox{max-width:470px;margin:0 auto;background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a;color:#f0e6ff}
+.kthud{display:flex;justify-content:space-between;gap:16px;font-family:"Press Start 2P",monospace;font-size:10px;padding:2px 2px 8px}.kthud>div{flex:1;display:grid;gap:6px}.kthud>div:last-child{text-align:right}
+.ktbar{display:flex;gap:3px;height:14px;background:#000;border:2px solid #f0e6ff;padding:2px}.ktbar i{flex:1;background:#4fd06a}.ktbar i.off{background:#3a1620}.ktbar.foe{gap:1px}.ktbar.foe i{background:#ffb02e}.ktbar.foe i.off{background:#2a2033}
+#ktCv{width:100%;aspect-ratio:192/80;image-rendering:pixelated;display:block}
+#ktMsg{min-height:24px;margin:8px 2px;text-align:center;font-size:15px}#ktMsg [lang=ja]{font-size:18px}#ktMsg.bad{color:#ff9a9a}#ktMsg.ok{color:#9df0ae}
+.ktgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.ktgrid button{min-width:0;min-height:0;height:clamp(46px,8.4vh,62px);padding:0;border:0;border-radius:4px;background:#f0e6ff;color:#1b1426;font-size:16px;font-weight:700;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);touch-action:manipulation}
+.ktgrid button.h{background:#ffb3c7}.ktgrid button.k{background:#8fdcf5}.ktgrid button.j{background:#ffe08a}.ktgrid button[lang=ja]{font-family:"Zen Kaku Gothic New",sans-serif;font-size:27px}
+.ktgrid button.long{font-size:12.5px}.ktgrid button.sel{outline:4px solid #fff;outline-offset:-1px;background:#c4262e;color:#fff;position:relative;z-index:1}.ktgrid button.gone{visibility:hidden}.ktgrid button.bad{background:#5a1420;color:#fff}
+@media(min-width:700px){.ktbox{max-width:420px}.ktgrid button{height:clamp(44px,6.6vh,62px)}}
+.ktend{text-align:center;display:grid;gap:12px;padding:14px 8px}.ktend h3{margin:0;font-family:"Press Start 2P",monospace;font-size:26px;color:#ffd86b}.ktend p{margin:0}.ktend .mis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ktend .start{width:100%}.ktend .mis>span{background:#2e2440;border-radius:4px;padding:4px 10px}
 #game [lang=ja],.gkan{font-family:"DotGothic16","Zen Kaku Gothic New",monospace}
 .gbox{background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a}
 #gcv{width:100%;aspect-ratio:192/112;image-rendering:pixelated;display:block;background:#140c1c}
@@ -362,6 +377,8 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
     <button class="tl tl-dun" id="gameBtn" aria-label="Подземелье кандзи — играть"><canvas id="dunCv" width="240" height="96"></canvas>
       <span class="dun-t"><i lang="ja">魔法の本</i><b>ПОДЗЕМЕЛЬЕ<br>КАНДЗИ</b></span><span class="dun-vs">VS!</span>
       <span class="dun-sub" id="gameSub"></span><span class="dun-go">▶ ИГРАТЬ</span></button>
+    <button class="tl tl-kt" id="ktBtn" aria-label="Katakekken — играть"><canvas id="ktHomeCv" width="192" height="80"></canvas>
+      <span class="kt-t">KATAKEKKEN</span><span class="dun-go">▶ ИГРАТЬ</span></button>
     <button class="tl tl-shop" id="shopBtn"><span class="tl-ic">¥ <b id="shopCoins">0</b></span><span class="sfits" id="shopFits"></span><span class="tlb"><b>贈り物 · Магазин</b><small id="shopSub"></small></span></button>
     <button class="tl tl-gram" id="gramBtn"><span class="tl-ic"><b id="gramN">0</b><i>/10</i></span><span class="gbar"><i id="gramBar"></i></span><span class="glst" id="gramList"></span><span class="tlb"><b>文法 · Грамматика</b><small id="gramSub"></small></span></button>
   </div>
@@ -444,6 +461,16 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
   <div class="top"><button id="gameBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1"><span lang="ja">魔法の本</span> · Подземелье кандзи</h3><button id="gMute" aria-label="Звук" style="min-height:36px;padding:4px 12px">🔊</button></div>
   <div class="gbox"><canvas id="gcv" width="192" height="112" aria-label="Бой: ученик с волшебной книгой против монстра"></canvas><div id="gHud" aria-live="polite"></div></div>
   <div id="gpanel"></div>
+</main>
+
+<main id="kt" hidden>
+  <div class="top"><button id="ktBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Katakekken</h3><button id="ktMute" aria-label="Звук" style="min-height:36px;padding:4px 12px">🔊</button></div>
+  <div class="ktbox">
+    <div class="kthud"><div>ВЫ<span class="ktbar" id="ktHp"></span></div><div>СОПЕРНИК<span class="ktbar foe" id="ktFoe"></span></div></div>
+    <canvas id="ktCv" width="192" height="80" aria-label="Бой: ваш боец слева, соперник справа"></canvas>
+    <div id="ktMsg" aria-live="polite"></div>
+    <div id="ktBody"></div>
+  </div>
 </main>
 
 <main id="people" hidden>
@@ -728,7 +755,7 @@ function renderHome() {
   $('#aniSub').textContent = ANIME.length ? `Сцены и фразы · собрано ${ch} из ${all}` + (nx ? ` · ${nx.c.name}: ещё ${nx.left}` : '') : 'Сцены скоро появятся.';
 }
 
-function show(view) { for (const v of ['home', 'study', 'done', 'anime', 'aone', 'ren', 'gram', 'shop', 'game', 'people', 'story']) $('#' + v).hidden = v !== view; window.scrollTo(0, 0); }
+function show(view) { for (const v of ['home', 'study', 'done', 'anime', 'aone', 'ren', 'gram', 'shop', 'game', 'kt', 'people', 'story']) $('#' + v).hidden = v !== view; window.scrollTo(0, 0); }
 
 // audio lives in a few packs (packs/index.json: file -> [pack, offset, length]); falls back to media/<file>
 let PKI = null, playTok = 0; const PKB = {}, PKU = {};
@@ -1411,10 +1438,119 @@ function renderTiles() {
   const W = gStats(); $('#gameSub').textContent = W.runs ? `Рекорд: этаж ${W.best} · монстров: ${W.kills}` : 'Переводи кандзи — бей монстров';
   dunStart();
 }
+// ---- Katakekken: match 18 signs with their readings on a 6x6 board; a pair = your hit, a mistake = the rival's hit
+const KT_R = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da de do ba bi bu be bo pa pi pu pe po'.split(' ');
+const KT_H = [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ'];
+const KT_K = [...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダデドバビブベボパピプペポ'];
+// N5 kanji: sign, reading, meaning, other valid readings (never on the same board as another answer)
+const KT_J = `一 ichi один hito|二 ni два futa|三 san три mi|四 yon четыре shi,yo|五 go пять itsu|六 roku шесть mu|七 nana семь shichi|八 hachi восемь ya|九 kyuu девять ku|十 juu десять too|百 hyaku сто|千 sen тысяча chi|日 hi солнце,_день ka,nichi|月 tsuki луна getsu|火 hi огонь ka|水 mizu вода sui|木 ki дерево moku|金 kane деньги kin|土 tsuchi земля do,to|山 yama гора san|川 kawa река|人 hito человек jin,nin|口 kuchi рот ku|目 me глаз|手 te рука|足 ashi нога|耳 mimi ухо|女 onna женщина|男 otoko мужчина|子 ko ребёнок shi|母 haha мама bo|父 chichi папа fu|車 kuruma машина|雨 ame дождь u|本 hon книга|何 nani что nan|上 ue верх|下 shita низ ge,ka|中 naka внутри|外 soto снаружи|右 migi право u|左 hidari лево sa|北 kita север|南 minami юг|東 higashi восток|西 nishi запад|国 kuni страна|駅 eki станция|店 mise магазин|道 michi дорога|花 hana цветок|魚 sakana рыба|空 sora небо kara|友 tomo друг|時 toki время ji|年 toshi год nen|今 ima сейчас|名 na имя`
+  .split('|').map(x => { const [s, r, m, alt] = x.split(' '); return {t: 'j', s, r, m: m.replace('_', ' '), alt: alt ? alt.split(',') : []}; });
+let KT = null, ktRaf = 0;
+function ktDeal() {
+  const out = [], used = new Set();
+  const take = (list, n) => { for (const p of shuffle(list.slice())) { if (!n) break; const all = [p.r, ...(p.alt || [])];
+    if (all.some(r => used.has(r))) continue; all.forEach(r => used.add(r)); out.push(p); n--; } };
+  take(KT_J, 6);
+  take(KT_K.map((s, i) => ({t: 'k', s, r: KT_R[i]})), 6);
+  take(KT_H.map((s, i) => ({t: 'h', s, r: KT_R[i]})), 6);
+  return out;
+}
+function ktNew() {
+  const pairs = ktDeal();
+  KT = {pairs, tiles: shuffle(pairs.flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}])), hp: 3, left: pairs.length, sel: -1, act: null, n: 0, mis: [], over: '', t0: Date.now()};
+  show('kt');
+  $('#ktBody').innerHTML = `<div class="ktgrid">${KT.tiles.map((t, i) => { const p = pairs[t.p]; return t.s ? `<button data-kt="${i}" class="${p.t}" lang="ja">${p.s}</button>` : `<button data-kt="${i}"${p.r.length > 5 ? ' class="long"' : ''}>${p.r}</button>`; }).join('')}</div>`;
+  ktSay('Найдите пару: знак и его чтение', ''); ktHud();
+  if (!ktRaf) ktRaf = requestAnimationFrame(ktLoop);
+}
+function ktSay(h, c) { const m = $('#ktMsg'); m.innerHTML = h; m.className = c; }
+function ktHud() {
+  const bar = (n, max) => Array.from({length: max}, (_, i) => `<i${i < n ? '' : ' class="off"'}></i>`).join('');
+  $('#ktHp').innerHTML = bar(KT.hp, 3); $('#ktFoe').innerHTML = bar(KT.left, KT.pairs.length);
+}
+function ktFact(p) { const k = p.t === 'j' && window.wanakana ? wanakana.toHiragana(p.r) : ''; return `<span lang="ja">${p.s}</span> = ${p.r}${k ? ` · <span lang="ja">${k}</span>` : ''}${p.m ? ' · ' + p.m : ''}`; }
+function ktPick(i) {
+  if (!KT || KT.over) return;
+  const B = n => $(`[data-kt="${n}"]`), a = KT.sel, t = KT.tiles[i];
+  if (t.gone) return;
+  if (a === i) { B(i).classList.remove('sel'); KT.sel = -1; return; }
+  // two signs or two readings cannot be a pair: just move the selection, no penalty
+  if (a < 0 || KT.tiles[a].s === t.s) { if (a >= 0) B(a).classList.remove('sel'); KT.sel = i; B(i).classList.add('sel'); sfx('tick'); return; }
+  const o = KT.tiles[a]; B(a).classList.remove('sel'); KT.sel = -1;
+  if (o.p === t.p) {
+    o.gone = t.gone = true; B(a).classList.add('gone'); B(i).classList.add('gone'); KT.left--; KT.n++;
+    KT.act = {who: 0, kick: KT.n % 2 === 0, t: performance.now()}; sfx('hit'); ktSay(ktFact(KT.pairs[t.p]), 'ok');
+    if (!KT.left) ktEnd('win');
+  } else {
+    const p = KT.pairs[(t.s ? t : o).p]; KT.hp--; if (!KT.mis.includes(p)) KT.mis.push(p);
+    KT.act = {who: 1, kick: KT.hp % 2 === 0, t: performance.now()}; sfx('hurt'); ktSay('Мимо! ' + ktFact(p), 'bad');
+    for (const n of [a, i]) { const e = B(n); e.classList.add('bad'); setTimeout(() => e.classList.remove('bad'), 450); }
+    if (!KT.hp) ktEnd('lose');
+  }
+  ktHud();
+}
+function ktEnd(r) {
+  const g = KT, sec = Math.round((Date.now() - g.t0) / 1000); g.over = r;
+  setTimeout(() => { if (KT !== g) return; sfx(r === 'win' ? 'lvl' : 'die'); ktSay('', '');
+    $('#ktBody').innerHTML = `<div class="ktend"><h3>${r === 'win' ? (g.hp === 3 ? 'PERFECT!' : 'YOU WIN!') : 'K.O.'}</h3>
+      <p>${r === 'win' ? `Все 18 пар за ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : `Собрано пар: ${18 - g.left} из 18`}</p>
+      ${g.mis.length ? `<p>Запомните:</p><div class="mis">${g.mis.map(p => `<span>${ktFact(p)}</span>`).join('')}</div>` : ''}
+      <button class="start" id="ktAgain">Ещё бой</button><button id="ktHomeBtn">На главную</button></div>`;
+  }, 1100);
+}
+// fighters are drawn from rectangles on a 48x44 sprite, then outlined; pose: idle | punch | kick | hurt | ko | win
+const KT_P = [{skin: '#f2b98a', hair: '#2a1a14', top: '#f4f0e6', sh: '#c9c2d6', leg: '#f4f0e6', band: '#e0322e', belt: '#20161c', glove: '#e0322e'},
+  {skin: '#b98a5e', hair: '#e8e4f0', top: '#4a3fa8', sh: '#31287a', leg: '#26222e', band: '#26222e', belt: '#ffb02e', glove: '#ffb02e'}];
+const ktSpr = {};
+function ktSprite(who, pose, f) {
+  const key = who + pose + f; if (ktSpr[key]) return ktSpr[key];
+  const mk = () => { const c = document.createElement('canvas'); c.width = 48; c.height = 44; return c; };
+  const P = KT_P[who], a = mk(), x = a.getContext('2d'), R = (c, X, Y, w, h) => { x.fillStyle = P[c]; x.fillRect(X, Y, w, h); };
+  if (pose === 'ko') { R('hair', 4, 35, 4, 7); R('skin', 7, 35, 6, 7); R('band', 6, 35, 2, 7); R('top', 13, 34, 13, 8); R('sh', 13, 40, 13, 2); R('belt', 26, 34, 2, 8); R('leg', 28, 35, 12, 7); R('skin', 40, 36, 4, 5); R('glove', 17, 31, 5, 4); }
+  else {
+    const b = f, lx = pose === 'hurt' ? -3 : pose === 'punch' ? 3 : pose === 'kick' ? -2 : 0, hx = 17 + lx;
+    if (pose === 'kick') { R('leg', 17, 30, 6, 10); R('skin', 16, 40, 8, 3); R('leg', 22, 26, 15, 6); R('skin', 37, 24, 5, 8); }
+    else { R('leg', 14, 31, 6, 9); R('leg', 23, 31, 6, 9); R('skin', 13, 40, 7, 3); R('skin', 23, 40, 8, 3); }
+    R('top', 15 + lx, 17 + b, 13, 13); R('sh', 15 + lx, 17 + b, 4, 13); R('skin', 22 + lx, 17 + b, 4, 4); R('belt', 14 + lx / 2 | 0, 29 + (b && 1), 15, 2);
+    R('skin', hx, 7 + b, 11, 10); R('hair', hx - 1, 4 + b, 12, 4); R('hair', hx - 1, 7 + b, 3, 6); R('band', hx - 1, 8 + b, 12, 2); R('band', hx - 4, 9 + b, 3, 2); R('band', hx - 6, 11 + b, 3, 2);
+    x.fillStyle = '#140c1c'; pose === 'hurt' ? (x.fillRect(hx + 6, 12 + b, 4, 1), x.fillRect(hx + 7, 14 + b, 3, 2)) : x.fillRect(hx + 7, 11 + b, 2, 3);
+    if (pose === 'win') { R('top', 26, 8, 4, 12); R('glove', 25, 3, 6, 6); R('top', 11, 19, 5, 8); R('glove', 10, 26, 6, 5); }
+    else if (pose === 'punch') { R('top', 28, 19, 9, 4); R('glove', 36, 17, 7, 7); R('top', 14, 20, 5, 6); R('glove', 17, 24, 6, 5); }
+    else if (pose === 'hurt') { R('top', 8, 18, 6, 4); R('glove', 4, 17, 6, 6); R('top', 22, 22, 7, 4); R('glove', 27, 23, 6, 6); }
+    else { R('top', 25 + lx, 20 + b, 6, 4); R('glove', 29 + lx, 15 + b, 6, 6); R('top', 16 + lx, 21 + b, 6, 4); R('glove', 20 + lx, 20 + b, 6, 6); }
+  }
+  const sil = mk(), s2 = sil.getContext('2d'); s2.drawImage(a, 0, 0); s2.globalCompositeOperation = 'source-in'; s2.fillStyle = '#140c1c'; s2.fillRect(0, 0, 48, 44);
+  const o = mk(), ox = o.getContext('2d'); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ox.drawImage(sil, dx, dy); ox.drawImage(a, 0, 0);
+  return ktSpr[key] = o;
+}
+function ktStage(x, W, H) {
+  ['#2b1b4d', '#57296b', '#943a6d', '#d85a5a', '#f59a56'].forEach((c, i) => { x.fillStyle = c; x.fillRect(0, i * 12, W, 13); });
+  x.fillStyle = '#ffe08a'; for (let y = -15; y <= 15; y++) { const w = Math.floor(Math.sqrt(225 - y * y)); if (y < 3 || y % 3) x.fillRect((W >> 1) - w, 40 + y, w * 2, 1); }
+  x.fillStyle = '#3a2058'; for (let i = 0; i < W; i += 2) { const h = 8 + Math.abs((i * 7 % 90) - 45) / 4 + Math.abs((i * 3 % 50) - 25) / 5 | 0; x.fillRect(i, 60 - h, 2, h); }
+  x.fillStyle = '#6b3a2e'; x.fillRect(0, 60, W, H - 60); x.fillStyle = '#8f5238'; x.fillRect(0, 60, W, 2); x.fillStyle = '#4f2822'; for (let y = 66; y < H; y += 6) x.fillRect(0, y, W, 1);
+}
+function ktDraw(cv, g, ts) {
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height, calm = gReduce.matches; x.imageSmoothingEnabled = false; ktStage(x, W, H);
+  const f = calm ? 0 : Math.floor(ts / 320) % 2, mid = W / 2, pos = [mid - 52, mid + 52], pose = ['idle', 'idle'];
+  const A = g && g.act, dt = A ? ts - A.t : 1e9, D = 460; let spark = null;
+  if (dt < D) { const k = Math.max(0, dt / D), w = A.who, d = w ? -1 : 1, go = k < .25 ? k / .25 : k < .6 ? 1 : (1 - k) / .4;
+    pos[w] += d * Math.round(go * 66);
+    if (k > .18 && k < .72) pose[w] = A.kick ? 'kick' : 'punch';
+    if (k > .25) { pose[1 - w] = 'hurt'; pos[1 - w] += d * Math.round(Math.sin((k - .25) / .75 * Math.PI) * 10); }
+    if (k > .22 && k < .5) spark = [pos[1 - w] - d * 8, A.kick ? 52 : 45]; }
+  else if (g && g.over) { const w = g.over === 'win' ? 0 : 1; pose[w] = 'win'; pose[1 - w] = 'ko'; }
+  const order = A && A.who === 0 ? [1, 0] : [0, 1];
+  for (const w of order) { const still = pose[w] !== 'idle' && pose[w] !== 'win'; x.fillStyle = 'rgba(20,12,28,.45)'; x.fillRect(pos[w] - 15, 73, 30, 3);
+    x.save(); x.translate(pos[w], 31); if (w) x.scale(-1, 1); x.drawImage(ktSprite(w, pose[w], still ? 0 : w ? 1 - f : f), -22, 0); x.restore(); }
+  if (spark) { const [X, Y] = spark; x.fillStyle = '#fff'; x.fillRect(X - 3, Y - 3, 6, 6); x.fillStyle = '#ffe08a'; for (const [a, b] of [[-9, 0], [7, 0], [-1, -9], [-1, 7], [-7, -7], [5, -7], [-7, 5], [5, 5]]) x.fillRect(X + a, Y + b, 3, 3); }
+}
+function ktLoop(ts) { if (!KT || $('#kt').hidden) { ktRaf = 0; return; } ktDraw($('#ktCv'), KT, ts); ktRaf = requestAnimationFrame(ktLoop); }
+function ktHome(ts) { const cv = $('#ktHomeCv'); if (!cv.clientHeight) return; const w = Math.round(80 * cv.clientWidth / cv.clientHeight); if (cv.width !== w) cv.width = w; ktDraw(cv, null, ts); }
+
 let dunRaf = 0, dunT0 = 0, dunWords = [];
 function dunStart() { const cv = $('#dunCv'); if (cv && cv.clientHeight) { cv.height = 80; cv.width = Math.round(80 * cv.clientWidth / cv.clientHeight); } dunWords = gPool().pool.map(c => c.expr).slice(0, 30); if (!dunRaf) { dunT0 = performance.now(); dunRaf = requestAnimationFrame(dunDraw); } }
 function dunDraw(ts) {
-  const cv = $('#dunCv'); if (!cv || $('#home').hidden) { dunRaf = 0; return; }
+  const cv = $('#dunCv'); if (!cv || $('#home').hidden) { dunRaf = 0; return; } ktHome(ts);
   if (gReduce.matches) ts = dunT0 + 1700;
   const x = cv.getContext('2d'), W = cv.width, H = cv.height, G0 = 56; x.imageSmoothingEnabled = false;
   const el = Math.max(0, ts - dunT0), cyc = 3600, t = el % cyc, n = Math.floor(el / cyc);
@@ -1832,12 +1968,16 @@ document.addEventListener('click', e => {
   if ('wearShop' in b.dataset) { setWear(b.dataset.ch2, b.dataset.wearShop); renderShop(); return; }
   if ('wear' in b.dataset) { setWear(CUR, b.dataset.wear); renderRen(); return; }
   if (b.id === 'gameBtn') { openGame(); return; }
+  if (b.id === 'ktBtn' || b.id === 'ktAgain') { ktNew(); return; }
+  if (b.id === 'ktBack' || b.id === 'ktHomeBtn') { KT = null; renderHome(); show('home'); return; }
+  if (b.id === 'ktMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = gMute ? '🔇' : '🔊'; return; }
+  if (b.dataset.kt) { ktPick(Number(b.dataset.kt)); return; }
   if (b.id === 'gameBack' || b.id === 'gHome') { if (G) G.state = 'dead'; renderHome(); show('home'); return; }
   if (b.id === 'gGo') { gNextFight(); return; }
   if (b.id === 'gAgain2') { gameNew(); gHud(); gNextFight(); return; }
   if (b.id === 'gSkip') { gAnswer(''); return; }
   if (b.id === 'gCont') { if (G && G.cont) G.cont(); return; }
-  if (b.id === 'gMute') { gMute = !gMute; b.textContent = gMute ? '🔇' : '🔊'; return; }
+  if (b.id === 'gMute') { gMute = !gMute; b.textContent = $('#ktMute').textContent = gMute ? '🔇' : '🔊'; return; }
   if (b.dataset.gbuy) { gearBuy(b.dataset.gbuy); return; }
   if (b.dataset.gwear) { const g = GEAR.find(x => x.id === b.dataset.gwear); gearW().wear[g.slot] = g.id; saveWallet(); renderShop(); return; }
   if (b.dataset.goff) { gearW().wear[b.dataset.goff] = ''; saveWallet(); renderShop(); return; }
@@ -1905,7 +2045,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-d54e14e1f7', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-f9c7a88214', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }
