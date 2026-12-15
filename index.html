@@ -217,20 +217,21 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .fits{display:flex;gap:6px;flex-wrap:wrap}.fits button{min-height:36px;padding:4px 12px;font-size:14px}.fits button.on{background:var(--ink);color:var(--bg)}
 .gameh{background:#1b1426;color:#f0e6ff;border-radius:22px;padding:18px 22px;margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .gameh h3{margin:0;font-size:22px;flex:1 1 100%;font-family:inherit}.gameh h3 span{font-family:"DotGothic16",monospace}.gameh p{margin:0;flex:1;color:#cbbbe6}.gameh button{background:#ffd86b;color:#1b1426;border:0;font-weight:700;font-family:inherit;border-radius:4px;box-shadow:0 4px 0 #b8902a}
-.tl.tl-kt{grid-column:1/-1;aspect-ratio:auto;height:clamp(150px,28vw,210px);border-radius:8px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#1b1030;margin:0 6px 10px 0;width:calc(100% - 6px)}
+.tl.tl-kt{grid-column:1/-1;aspect-ratio:auto;height:clamp(170px,32vw,230px);border-radius:8px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#1b1030;margin:0 6px 10px 0;width:calc(100% - 6px)}
 .tl-kt .dun-go{right:auto;left:50%;margin-left:-58px;width:116px;text-align:center;white-space:nowrap}
 #ktHomeCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.kt-t{position:absolute;left:0;right:0;top:12px;z-index:2;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(17px,4.6vw,30px);color:#ffd86b;text-shadow:3px 3px 0 #c4262e,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.kt-t{position:absolute;left:0;right:0;bottom:60px;z-index:2;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(17px,4.6vw,30px);color:#ffd86b;text-shadow:3px 3px 0 #c4262e,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
 .ktbox{max-width:470px;margin:0 auto;background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a;color:#f0e6ff}
 .kthud{display:flex;justify-content:space-between;gap:16px;font-family:"Press Start 2P",monospace;font-size:10px;padding:2px 2px 8px}.kthud>div{flex:1;display:grid;gap:6px}.kthud>div:last-child{text-align:right}
 .ktbar{display:flex;gap:3px;height:14px;background:#000;border:2px solid #f0e6ff;padding:2px}.ktbar i{flex:1;background:#4fd06a}.ktbar i.off{background:#3a1620}.ktbar.foe{gap:1px}.ktbar.foe i{background:#ffb02e}.ktbar.foe i.off{background:#2a2033}
-#ktCv{width:100%;aspect-ratio:192/80;image-rendering:pixelated;display:block}
+#ktCv{width:100%;aspect-ratio:2;image-rendering:pixelated;display:block}
 #ktMsg{min-height:24px;margin:8px 2px;text-align:center;font-size:15px}#ktMsg [lang=ja]{font-size:18px}#ktMsg.bad{color:#ff9a9a}#ktMsg.ok{color:#9df0ae}
 .ktgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.ktgrid button{min-width:0;min-height:0;height:clamp(46px,8.4vh,62px);padding:0;border:0;border-radius:4px;background:#f0e6ff;color:#1b1426;font-size:16px;font-weight:700;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);touch-action:manipulation}
+.ktgrid button{min-width:0;min-height:0;height:clamp(44px,7.6vh,60px);padding:0;border:0;border-radius:4px;background:#f0e6ff;color:#1b1426;font-size:16px;font-weight:700;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);touch-action:manipulation}
 .ktgrid button.h{background:#ffb3c7}.ktgrid button.k{background:#8fdcf5}.ktgrid button.j{background:#ffe08a}.ktgrid button[lang=ja]{font-family:"Zen Kaku Gothic New",sans-serif;font-size:27px}
 .ktgrid button.long{font-size:12.5px}.ktgrid button.sel{outline:4px solid #fff;outline-offset:-1px;background:#c4262e;color:#fff;position:relative;z-index:1}.ktgrid button.gone{visibility:hidden}.ktgrid button.bad{background:#5a1420;color:#fff}
 @media(min-width:700px){.ktbox{max-width:420px}.ktgrid button{height:clamp(44px,6.6vh,62px)}}
+#ktAsk{display:grid;gap:8px;text-align:center;padding:4px 4px 10px}#ktAsk[hidden],#ktGrid[hidden]{display:none}.ktq{font-size:64px;line-height:1.1;font-weight:700;color:#ffe08a}.ktr{font-weight:700;font-size:18px}#ktIn{font-size:18px}#ktForm .start{padding:8px 18px}
 .ktend{text-align:center;display:grid;gap:12px;padding:14px 8px}.ktend h3{margin:0;font-family:"Press Start 2P",monospace;font-size:26px;color:#ffd86b}.ktend p{margin:0}.ktend .mis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ktend .start{width:100%}.ktend .mis>span{background:#2e2440;border-radius:4px;padding:4px 10px}
 #game [lang=ja],.gkan{font-family:"DotGothic16","Zen Kaku Gothic New",monospace}
 .gbox{background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a}
@@ -377,7 +378,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
     <button class="tl tl-dun" id="gameBtn" aria-label="Подземелье кандзи — играть"><canvas id="dunCv" width="240" height="96"></canvas>
       <span class="dun-t"><i lang="ja">魔法の本</i><b>ПОДЗЕМЕЛЬЕ<br>КАНДЗИ</b></span><span class="dun-vs">VS!</span>
       <span class="dun-sub" id="gameSub"></span><span class="dun-go">▶ ИГРАТЬ</span></button>
-    <button class="tl tl-kt" id="ktBtn" aria-label="Katakekken — играть"><canvas id="ktHomeCv" width="192" height="80"></canvas>
+    <button class="tl tl-kt" id="ktBtn" aria-label="Katakekken — играть"><canvas id="ktHomeCv" width="192" height="96"></canvas>
       <span class="kt-t">KATAKEKKEN</span><span class="dun-go">▶ ИГРАТЬ</span></button>
     <button class="tl tl-shop" id="shopBtn"><span class="tl-ic">¥ <b id="shopCoins">0</b></span><span class="sfits" id="shopFits"></span><span class="tlb"><b>贈り物 · Магазин</b><small id="shopSub"></small></span></button>
     <button class="tl tl-gram" id="gramBtn"><span class="tl-ic"><b id="gramN">0</b><i>/10</i></span><span class="gbar"><i id="gramBar"></i></span><span class="glst" id="gramList"></span><span class="tlb"><b>文法 · Грамматика</b><small id="gramSub"></small></span></button>
@@ -467,7 +468,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
   <div class="top"><button id="ktBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Katakekken</h3><button id="ktMute" aria-label="Звук" style="min-height:36px;padding:4px 12px">🔊</button></div>
   <div class="ktbox">
     <div class="kthud"><div>ВЫ<span class="ktbar" id="ktHp"></span></div><div>СОПЕРНИК<span class="ktbar foe" id="ktFoe"></span></div></div>
-    <canvas id="ktCv" width="192" height="80" aria-label="Бой: ваш боец слева, соперник справа"></canvas>
+    <canvas id="ktCv" width="192" height="96" aria-label="Бой: ваш боец слева, соперник справа"></canvas>
     <div id="ktMsg" aria-live="polite"></div>
     <div id="ktBody"></div>
   </div>
@@ -1443,9 +1444,9 @@ const KT_R = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu
 const KT_H = [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ'];
 const KT_K = [...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダデドバビブベボパピプペポ'];
 // N5 kanji: sign, reading, meaning, other valid readings (never on the same board as another answer)
-const KT_J = `一 ichi один hito|二 ni два futa|三 san три mi|四 yon четыре shi,yo|五 go пять itsu|六 roku шесть mu|七 nana семь shichi|八 hachi восемь ya|九 kyuu девять ku|十 juu десять too|百 hyaku сто|千 sen тысяча chi|日 hi солнце,_день ka,nichi|月 tsuki луна getsu|火 hi огонь ka|水 mizu вода sui|木 ki дерево moku|金 kane деньги kin|土 tsuchi земля do,to|山 yama гора san|川 kawa река|人 hito человек jin,nin|口 kuchi рот ku|目 me глаз|手 te рука|足 ashi нога|耳 mimi ухо|女 onna женщина|男 otoko мужчина|子 ko ребёнок shi|母 haha мама bo|父 chichi папа fu|車 kuruma машина|雨 ame дождь u|本 hon книга|何 nani что nan|上 ue верх|下 shita низ ge,ka|中 naka внутри|外 soto снаружи|右 migi право u|左 hidari лево sa|北 kita север|南 minami юг|東 higashi восток|西 nishi запад|国 kuni страна|駅 eki станция|店 mise магазин|道 michi дорога|花 hana цветок|魚 sakana рыба|空 sora небо kara|友 tomo друг|時 toki время ji|年 toshi год nen|今 ima сейчас|名 na имя`
-  .split('|').map(x => { const [s, r, m, alt] = x.split(' '); return {t: 'j', s, r, m: m.replace('_', ' '), alt: alt ? alt.split(',') : []}; });
-let KT = null, ktRaf = 0;
+const KT_J = `一 ichi один,раз,1 hito|二 ni два,2 futa|三 san три,3 mi|四 yon четыре,4 shi,yo|五 go пять,5 itsu|六 roku шесть,6 mu|七 nana семь,7 shichi|八 hachi восемь,8 ya|九 kyuu девять,9 ku|十 juu десять,10 too|百 hyaku сто,100,сотня|千 sen тысяча,1000 chi|日 hi солнце,день ka,nichi|月 tsuki луна,месяц getsu|火 hi огонь,пламя ka|水 mizu вода sui|木 ki дерево moku|金 kane деньги,золото,металл kin|土 tsuchi земля,почва,грунт do,to|山 yama гора san|川 kawa река|人 hito человек,люди jin,nin|口 kuchi рот ku|目 me глаз,глаза|手 te рука,руки,кисть|足 ashi нога,ноги,ступня|耳 mimi ухо,уши|女 onna женщина|男 otoko мужчина|子 ko ребёнок,дитя,дети shi|母 haha мама,мать bo|父 chichi папа,отец fu|車 kuruma машина,автомобиль|雨 ame дождь u|本 hon книга|何 nani что,какой nan|上 ue верх,над,наверху,сверху,вверх|下 shita низ,под,внизу,снизу,вниз ge,ka|中 naka внутри,середина,в,центр,внутренность|外 soto снаружи,вне,наружу,улица|右 migi право,справа,правый,направо u|左 hidari лево,слева,левый,налево sa|北 kita север|南 minami юг|東 higashi восток|西 nishi запад|国 kuni страна,государство|駅 eki станция,вокзал|店 mise магазин,лавка|道 michi дорога,путь,улица|花 hana цветок,цветы|魚 sakana рыба|空 sora небо,пустой kara|友 tomo друг,друзья|時 toki время,час ji|年 toshi год,лет nen|今 ima сейчас,теперь|名 na имя,название`
+  .split('|').map(x => { const [s, r, m, alt] = x.split(' '); return {t: 'j', s, r, m: m.split(',')[0], acc: m.split(','), alt: alt ? alt.split(',') : []}; });
+let KT = null;
 function ktDeal() {
   const out = [], used = new Set();
   const take = (list, n) => { for (const p of shuffle(list.slice())) { if (!n) break; const all = [p.r, ...(p.alt || [])];
@@ -1457,20 +1458,20 @@ function ktDeal() {
 }
 function ktNew() {
   const pairs = ktDeal();
-  KT = {pairs, tiles: shuffle(pairs.flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}])), hp: 3, left: pairs.length, sel: -1, act: null, n: 0, mis: [], over: '', t0: Date.now()};
+  KT = {pairs, tiles: shuffle(pairs.flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}])), hp: 3, left: pairs.length, sel: -1, mis: [], over: '', ask: null, t0: Date.now()};
   show('kt');
-  $('#ktBody').innerHTML = `<div class="ktgrid">${KT.tiles.map((t, i) => { const p = pairs[t.p]; return t.s ? `<button data-kt="${i}" class="${p.t}" lang="ja">${p.s}</button>` : `<button data-kt="${i}"${p.r.length > 5 ? ' class="long"' : ''}>${p.r}</button>`; }).join('')}</div>`;
+  $('#ktBody').innerHTML = `<div id="ktAsk" hidden></div><div class="ktgrid" id="ktGrid">${KT.tiles.map((t, i) => { const p = pairs[t.p]; return t.s ? `<button data-kt="${i}" class="${p.t}" lang="ja">${p.s}</button>` : `<button data-kt="${i}"${p.r.length > 5 ? ' class="long"' : ''}>${p.r}</button>`; }).join('')}</div>`;
   ktSay('Найдите пару: знак и его чтение', ''); ktHud();
-  if (!ktRaf) ktRaf = requestAnimationFrame(ktLoop);
+  ktPaint();
 }
 function ktSay(h, c) { const m = $('#ktMsg'); m.innerHTML = h; m.className = c; }
 function ktHud() {
   const bar = (n, max) => Array.from({length: max}, (_, i) => `<i${i < n ? '' : ' class="off"'}></i>`).join('');
   $('#ktHp').innerHTML = bar(KT.hp, 3); $('#ktFoe').innerHTML = bar(KT.left, KT.pairs.length);
 }
-function ktFact(p) { const k = p.t === 'j' && window.wanakana ? wanakana.toHiragana(p.r) : ''; return `<span lang="ja">${p.s}</span> = ${p.r}${k ? ` · <span lang="ja">${k}</span>` : ''}${p.m ? ' · ' + p.m : ''}`; }
+function ktFact(p, hide) { const k = p.t === 'j' && window.wanakana ? wanakana.toHiragana(p.r) : ''; return `<span lang="ja">${p.s}</span> = ${p.r}${k ? ` · <span lang="ja">${k}</span>` : ''}${p.m && !hide ? ' · ' + p.m : ''}`; }
 function ktPick(i) {
-  if (!KT || KT.over) return;
+  if (!KT || KT.over || KT.ask) return;
   const B = n => $(`[data-kt="${n}"]`), a = KT.sel, t = KT.tiles[i];
   if (t.gone) return;
   if (a === i) { B(i).classList.remove('sel'); KT.sel = -1; return; }
@@ -1478,19 +1479,41 @@ function ktPick(i) {
   if (a < 0 || KT.tiles[a].s === t.s) { if (a >= 0) B(a).classList.remove('sel'); KT.sel = i; B(i).classList.add('sel'); sfx('tick'); return; }
   const o = KT.tiles[a]; B(a).classList.remove('sel'); KT.sel = -1;
   if (o.p === t.p) {
-    o.gone = t.gone = true; B(a).classList.add('gone'); B(i).classList.add('gone'); KT.left--; KT.n++;
-    KT.act = {who: 0, kick: KT.n % 2 === 0, t: performance.now()}; sfx('hit'); ktSay(ktFact(KT.pairs[t.p]), 'ok');
+    o.gone = t.gone = true; B(a).classList.add('gone'); B(i).classList.add('gone'); KT.left--;
+    const q = KT.pairs[t.p]; if (q.t === 'j') { ktHud(); ktAsk(q); return; }
+    sfx('hit'); ktSay(ktFact(q), 'ok');
     if (!KT.left) ktEnd('win');
   } else {
     const p = KT.pairs[(t.s ? t : o).p]; KT.hp--; if (!KT.mis.includes(p)) KT.mis.push(p);
-    KT.act = {who: 1, kick: KT.hp % 2 === 0, t: performance.now()}; sfx('hurt'); ktSay('Мимо! ' + ktFact(p), 'bad');
+    sfx('hurt'); ktSay('Мимо! ' + ktFact(p, true), 'bad');
     for (const n of [a, i]) { const e = B(n); e.classList.add('bad'); setTimeout(() => e.classList.remove('bad'), 450); }
     if (!KT.hp) ktEnd('lose');
   }
   ktHud();
 }
+// a matched kanji must also be translated: a wrong or skipped answer costs 1 HP, the pair stays cleared
+function ktAsk(p) {
+  KT.ask = p; sfx('ok'); ktSay('Пара верная! Теперь перевод:', 'ok'); $('#ktGrid').hidden = true;
+  const a = $('#ktAsk'); a.hidden = false;
+  a.innerHTML = `<div class="ktq" lang="ja">${p.s}</div><div class="ktr">${p.r}</div>
+    <form id="ktForm" class="gin"><input id="ktIn" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Перевод на русский" aria-label="Перевод на русский"><button class="start" aria-label="Ответить">⚔</button></form>
+    <button id="ktSkip">Не знаю (−1 HP)</button>`;
+  $('#ktIn').focus({preventScroll: true});
+}
+function ktOk(p, v) {
+  const t = norm(v), own = p.acc.map(norm); if (own.includes(t)) return true;
+  if (KT_J.some(q => q !== p && q.acc.some(m => norm(m) === t))) return false; // a real word for another sign is not a typo
+  return own.some(m => m.length >= 5 && lev(t, m) <= 1);
+}
+function ktAnswer(v) {
+  const p = KT && KT.ask; if (!p || (v !== null && !norm(v))) return;
+  const ok = v !== null && ktOk(p, v); KT.ask = null; $('#ktAsk').hidden = true; $('#ktAsk').innerHTML = ''; $('#ktGrid').hidden = false;
+  if (ok) { sfx('hit'); ktSay(ktFact(p), 'ok'); } else { KT.hp--; if (!KT.mis.includes(p)) KT.mis.push(p); sfx('hurt'); ktSay('Неверно, −1 HP. ' + ktFact(p), 'bad'); }
+  if (!KT.hp) ktEnd('lose'); else if (!KT.left) ktEnd('win');
+  ktHud();
+}
 function ktEnd(r) {
-  const g = KT, sec = Math.round((Date.now() - g.t0) / 1000); g.over = r;
+  const g = KT, sec = Math.round((Date.now() - g.t0) / 1000); g.over = r; ktPaint();
   setTimeout(() => { if (KT !== g) return; sfx(r === 'win' ? 'lvl' : 'die'); ktSay('', '');
     $('#ktBody').innerHTML = `<div class="ktend"><h3>${r === 'win' ? (g.hp === 3 ? 'PERFECT!' : 'YOU WIN!') : 'K.O.'}</h3>
       <p>${r === 'win' ? `Все 18 пар за ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : `Собрано пар: ${18 - g.left} из 18`}</p>
@@ -1498,59 +1521,28 @@ function ktEnd(r) {
       <button class="start" id="ktAgain">Ещё бой</button><button id="ktHomeBtn">На главную</button></div>`;
   }, 1100);
 }
-// fighters are drawn from rectangles on a 48x44 sprite, then outlined; pose: idle | punch | kick | hurt | ko | win
-const KT_P = [{skin: '#f2b98a', hair: '#2a1a14', top: '#f4f0e6', sh: '#c9c2d6', leg: '#f4f0e6', band: '#e0322e', belt: '#20161c', glove: '#e0322e'},
-  {skin: '#b98a5e', hair: '#e8e4f0', top: '#4a3fa8', sh: '#31287a', leg: '#26222e', band: '#26222e', belt: '#ffb02e', glove: '#ffb02e'}];
-const ktSpr = {};
-function ktSprite(who, pose, f) {
-  const key = who + pose + f; if (ktSpr[key]) return ktSpr[key];
-  const mk = () => { const c = document.createElement('canvas'); c.width = 48; c.height = 44; return c; };
-  const P = KT_P[who], a = mk(), x = a.getContext('2d'), R = (c, X, Y, w, h) => { x.fillStyle = P[c]; x.fillRect(X, Y, w, h); };
-  if (pose === 'ko') { R('hair', 4, 35, 4, 7); R('skin', 7, 35, 6, 7); R('band', 6, 35, 2, 7); R('top', 13, 34, 13, 8); R('sh', 13, 40, 13, 2); R('belt', 26, 34, 2, 8); R('leg', 28, 35, 12, 7); R('skin', 40, 36, 4, 5); R('glove', 17, 31, 5, 4); }
-  else {
-    const b = f, lx = pose === 'hurt' ? -3 : pose === 'punch' ? 3 : pose === 'kick' ? -2 : 0, hx = 17 + lx;
-    if (pose === 'kick') { R('leg', 17, 30, 6, 10); R('skin', 16, 40, 8, 3); R('leg', 22, 26, 15, 6); R('skin', 37, 24, 5, 8); }
-    else { R('leg', 14, 31, 6, 9); R('leg', 23, 31, 6, 9); R('skin', 13, 40, 7, 3); R('skin', 23, 40, 8, 3); }
-    R('top', 15 + lx, 17 + b, 13, 13); R('sh', 15 + lx, 17 + b, 4, 13); R('skin', 22 + lx, 17 + b, 4, 4); R('belt', 14 + lx / 2 | 0, 29 + (b && 1), 15, 2);
-    R('skin', hx, 7 + b, 11, 10); R('hair', hx - 1, 4 + b, 12, 4); R('hair', hx - 1, 7 + b, 3, 6); R('band', hx - 1, 8 + b, 12, 2); R('band', hx - 4, 9 + b, 3, 2); R('band', hx - 6, 11 + b, 3, 2);
-    x.fillStyle = '#140c1c'; pose === 'hurt' ? (x.fillRect(hx + 6, 12 + b, 4, 1), x.fillRect(hx + 7, 14 + b, 3, 2)) : x.fillRect(hx + 7, 11 + b, 2, 3);
-    if (pose === 'win') { R('top', 26, 8, 4, 12); R('glove', 25, 3, 6, 6); R('top', 11, 19, 5, 8); R('glove', 10, 26, 6, 5); }
-    else if (pose === 'punch') { R('top', 28, 19, 9, 4); R('glove', 36, 17, 7, 7); R('top', 14, 20, 5, 6); R('glove', 17, 24, 6, 5); }
-    else if (pose === 'hurt') { R('top', 8, 18, 6, 4); R('glove', 4, 17, 6, 6); R('top', 22, 22, 7, 4); R('glove', 27, 23, 6, 6); }
-    else { R('top', 25 + lx, 20 + b, 6, 4); R('glove', 29 + lx, 15 + b, 6, 6); R('top', 16 + lx, 21 + b, 6, 4); R('glove', 20 + lx, 20 + b, 6, 6); }
-  }
-  const sil = mk(), s2 = sil.getContext('2d'); s2.drawImage(a, 0, 0); s2.globalCompositeOperation = 'source-in'; s2.fillStyle = '#140c1c'; s2.fillRect(0, 0, 48, 44);
-  const o = mk(), ox = o.getContext('2d'); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ox.drawImage(sil, dx, dy); ox.drawImage(a, 0, 0);
-  return ktSpr[key] = o;
-}
+// fighter portraits (tools/kt_fighters.py): still pictures for now, 96x96, both face right and the rival is flipped
+const KT_IMG = ['data:image/png;base64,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', 'data:image/png;base64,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'].map(u => { const i = new Image(); i.onload = () => { ktPaint(); const h = $('#ktHomeCv'); if (h) h.dataset.d = ''; }; i.src = u; return i; });
 function ktStage(x, W, H) {
-  ['#2b1b4d', '#57296b', '#943a6d', '#d85a5a', '#f59a56'].forEach((c, i) => { x.fillStyle = c; x.fillRect(0, i * 12, W, 13); });
-  x.fillStyle = '#ffe08a'; for (let y = -15; y <= 15; y++) { const w = Math.floor(Math.sqrt(225 - y * y)); if (y < 3 || y % 3) x.fillRect((W >> 1) - w, 40 + y, w * 2, 1); }
-  x.fillStyle = '#3a2058'; for (let i = 0; i < W; i += 2) { const h = 8 + Math.abs((i * 7 % 90) - 45) / 4 + Math.abs((i * 3 % 50) - 25) / 5 | 0; x.fillRect(i, 60 - h, 2, h); }
-  x.fillStyle = '#6b3a2e'; x.fillRect(0, 60, W, H - 60); x.fillStyle = '#8f5238'; x.fillRect(0, 60, W, 2); x.fillStyle = '#4f2822'; for (let y = 66; y < H; y += 6) x.fillRect(0, y, W, 1);
+  const m = W >> 1;
+  ['#2b1b4d', '#41225c', '#57296b', '#943a6d', '#d85a5a', '#f59a56'].forEach((c, i) => { x.fillStyle = c; x.fillRect(0, i * 13, W, 14); });
+  x.fillStyle = '#ffe08a'; for (let y = -20; y <= 20; y++) { const w = Math.floor(Math.sqrt(400 - y * y)); if (y < 4 || y % 3) x.fillRect(m - w, 50 + y, w * 2, 1); }
+  x.fillStyle = '#3a2058'; for (let i = 0; i < W; i += 2) { const h = 8 + Math.abs((i * 7 % 90) - 45) / 4 + Math.abs((i * 3 % 50) - 25) / 5 | 0; x.fillRect(i, 78 - h, 2, h); }
+  x.fillStyle = '#6b3a2e'; x.fillRect(0, 78, W, H - 78); x.fillStyle = '#8f5238'; x.fillRect(0, 78, W, 2); x.fillStyle = '#4f2822'; for (let y = 84; y < H; y += 6) x.fillRect(0, y, W, 1);
 }
-function ktDraw(cv, g, ts) {
-  const x = cv.getContext('2d'), W = cv.width, H = cv.height, calm = gReduce.matches; x.imageSmoothingEnabled = false; ktStage(x, W, H);
-  const f = calm ? 0 : Math.floor(ts / 320) % 2, mid = W / 2, pos = [mid - 52, mid + 52], pose = ['idle', 'idle'];
-  const A = g && g.act, dt = A ? ts - A.t : 1e9, D = 460; let spark = null;
-  if (dt < D) { const k = Math.max(0, dt / D), w = A.who, d = w ? -1 : 1, go = k < .25 ? k / .25 : k < .6 ? 1 : (1 - k) / .4;
-    pos[w] += d * Math.round(go * 66);
-    if (k > .18 && k < .72) pose[w] = A.kick ? 'kick' : 'punch';
-    if (k > .25) { pose[1 - w] = 'hurt'; pos[1 - w] += d * Math.round(Math.sin((k - .25) / .75 * Math.PI) * 10); }
-    if (k > .22 && k < .5) spark = [pos[1 - w] - d * 8, A.kick ? 52 : 45]; }
-  else if (g && g.over) { const w = g.over === 'win' ? 0 : 1; pose[w] = 'win'; pose[1 - w] = 'ko'; }
-  const order = A && A.who === 0 ? [1, 0] : [0, 1];
-  for (const w of order) { const still = pose[w] !== 'idle' && pose[w] !== 'win'; x.fillStyle = 'rgba(20,12,28,.45)'; x.fillRect(pos[w] - 15, 73, 30, 3);
-    x.save(); x.translate(pos[w], 31); if (w) x.scale(-1, 1); x.drawImage(ktSprite(w, pose[w], still ? 0 : w ? 1 - f : f), -22, 0); x.restore(); }
-  if (spark) { const [X, Y] = spark; x.fillStyle = '#fff'; x.fillRect(X - 3, Y - 3, 6, 6); x.fillStyle = '#ffe08a'; for (const [a, b] of [[-9, 0], [7, 0], [-1, -9], [-1, 7], [-7, -7], [5, -7], [-7, 5], [5, 5]]) x.fillRect(X + a, Y + b, 3, 3); }
+function ktDim(im) { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(26,16,40,.72)'; g.fillRect(0, 0, 96, 96); return c; }
+function ktDraw(cv, over) {
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height; x.imageSmoothingEnabled = false; ktStage(x, W, H);
+  KT_IMG.forEach((im, w) => { if (!im.complete || !im.naturalWidth) return; const lost = over && (over === 'win') === (w === 1);
+    x.save(); if (w) { x.translate(W, 0); x.scale(-1, 1); } x.drawImage(lost ? ktDim(im) : im, 0, H - 96); x.restore(); });
 }
-function ktLoop(ts) { if (!KT || $('#kt').hidden) { ktRaf = 0; return; } ktDraw($('#ktCv'), KT, ts); ktRaf = requestAnimationFrame(ktLoop); }
-function ktHome(ts) { const cv = $('#ktHomeCv'); if (!cv.clientHeight) return; const w = Math.round(80 * cv.clientWidth / cv.clientHeight); if (cv.width !== w) cv.width = w; ktDraw(cv, null, ts); }
+function ktPaint() { if (KT) ktDraw($('#ktCv'), KT.over); }
+function ktHome() { const cv = $('#ktHomeCv'); if (!cv.clientHeight) return; const w = Math.round(96 * cv.clientWidth / cv.clientHeight); if (cv.dataset.d === String(w)) return; cv.width = w; ktDraw(cv, ''); cv.dataset.d = w; }
 
 let dunRaf = 0, dunT0 = 0, dunWords = [];
 function dunStart() { const cv = $('#dunCv'); if (cv && cv.clientHeight) { cv.height = 80; cv.width = Math.round(80 * cv.clientWidth / cv.clientHeight); } dunWords = gPool().pool.map(c => c.expr).slice(0, 30); if (!dunRaf) { dunT0 = performance.now(); dunRaf = requestAnimationFrame(dunDraw); } }
 function dunDraw(ts) {
-  const cv = $('#dunCv'); if (!cv || $('#home').hidden) { dunRaf = 0; return; } ktHome(ts);
+  const cv = $('#dunCv'); if (!cv || $('#home').hidden) { dunRaf = 0; return; } ktHome();
   if (gReduce.matches) ts = dunT0 + 1700;
   const x = cv.getContext('2d'), W = cv.width, H = cv.height, G0 = 56; x.imageSmoothingEnabled = false;
   const el = Math.max(0, ts - dunT0), cyc = 3600, t = el % cyc, n = Math.floor(el / cyc);
@@ -1943,7 +1935,7 @@ const backFromLink = () => { if (cur && cur.clicked && !cur.watched && Date.now(
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') backFromLink(); });
 window.addEventListener('focus', backFromLink);
 
-document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ansF') reveal(); if (e.target.id === 'gForm2') gAnswer($('#gIn2').value); });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ansF') reveal(); if (e.target.id === 'ktForm') ktAnswer($('#ktIn').value); if (e.target.id === 'gForm2') gAnswer($('#gIn2').value); });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'gForm') return; e.preventDefault();
   if (!gs || gs.done) return; const v = $('#gIn').value; if (!v.trim()) return;
@@ -1971,6 +1963,7 @@ document.addEventListener('click', e => {
   if (b.id === 'ktBtn' || b.id === 'ktAgain') { ktNew(); return; }
   if (b.id === 'ktBack' || b.id === 'ktHomeBtn') { KT = null; renderHome(); show('home'); return; }
   if (b.id === 'ktMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = gMute ? '🔇' : '🔊'; return; }
+  if (b.id === 'ktSkip') { ktAnswer(null); return; }
   if (b.dataset.kt) { ktPick(Number(b.dataset.kt)); return; }
   if (b.id === 'gameBack' || b.id === 'gHome') { if (G) G.state = 'dead'; renderHome(); show('home'); return; }
   if (b.id === 'gGo') { gNextFight(); return; }
@@ -2045,7 +2038,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-f9c7a88214', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-d233273e8b', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }
