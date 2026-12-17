@@ -219,19 +219,22 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .gameh h3{margin:0;font-size:22px;flex:1 1 100%;font-family:inherit}.gameh h3 span{font-family:"DotGothic16",monospace}.gameh p{margin:0;flex:1;color:#cbbbe6}.gameh button{background:#ffd86b;color:#1b1426;border:0;font-weight:700;font-family:inherit;border-radius:4px;box-shadow:0 4px 0 #b8902a}
 .tl.tl-kt{grid-column:1/-1;aspect-ratio:auto;height:clamp(170px,32vw,230px);border-radius:8px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#1b1030;margin:0 6px 10px 0;width:calc(100% - 6px)}
 .tl-kt .dun-go{right:auto;left:50%;margin-left:-58px;width:116px;text-align:center;white-space:nowrap}
-#ktHomeCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#ktHomeCv{position:absolute;inset:0;width:100%;height:100%}
 .kt-t{position:absolute;left:0;right:0;bottom:60px;z-index:2;text-align:center;font-family:"Press Start 2P",monospace;font-size:clamp(17px,4.6vw,30px);color:#ffd86b;text-shadow:3px 3px 0 #c4262e,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
 .ktbox{max-width:470px;margin:0 auto;background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a;color:#f0e6ff}
 .kthud{display:flex;justify-content:space-between;gap:16px;font-family:"Press Start 2P",monospace;font-size:10px;padding:2px 2px 8px}.kthud>div{flex:1;display:grid;gap:6px}.kthud>div:last-child{text-align:right}
-.ktbar{display:flex;gap:3px;height:14px;background:#000;border:2px solid #f0e6ff;padding:2px}.ktbar i{flex:1;background:#4fd06a}.ktbar i.off{background:#3a1620}.ktbar.foe{gap:1px}.ktbar.foe i{background:#ffb02e}.ktbar.foe i.off{background:#2a2033}
-#ktCv{width:100%;aspect-ratio:2;image-rendering:pixelated;display:block}
-#ktMsg{min-height:24px;margin:8px 2px;text-align:center;font-size:15px}#ktMsg [lang=ja]{font-size:18px}#ktMsg.bad{color:#ff9a9a}#ktMsg.ok{color:#9df0ae}
+.ktbar{display:flex;gap:3px;height:14px;background:#000;border:2px solid #f0e6ff;padding:2px}.ktbar i{flex:1;background:#4fd06a}.ktbar i.off{background:#3a1620}.kthud #ktArm{display:inline;margin:0;color:#7fd0ff;line-height:1}.kthud #ktName.lng{font-size:.82em;letter-spacing:-.04em;white-space:nowrap}.ktbar i.ar{background:#58b8ff;box-shadow:inset 0 3px 0 #bfe6ff}.ktbar i.ar.off{background:#1a2a44;box-shadow:none}.ktbar.foe{gap:1px}.ktbar.foe i{background:#ffb02e}.ktbar.foe i.off{background:#2a2033}
+#ktCv{width:100%;aspect-ratio:2;display:block}
+#ktMsg{min-height:27px;margin:6px 2px;text-align:center;font-size:15px}#ktMsg [lang=ja]{font-size:18px}#ktMsg.bad{color:#ff9a9a}#ktMsg.ok{color:#9df0ae}
 .ktgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.ktgrid button{min-width:0;min-height:0;height:clamp(44px,7.6vh,60px);padding:0;border:0;border-radius:4px;background:#f0e6ff;color:#1b1426;font-size:16px;font-weight:700;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);touch-action:manipulation}
+.ktgrid button{min-width:0;min-height:0;height:clamp(44px,7.1vh,60px);padding:0;border:0;border-radius:4px;background:#f0e6ff;color:#1b1426;font-size:16px;font-weight:700;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);touch-action:manipulation}
 .ktgrid button.h{background:#ffb3c7}.ktgrid button.k{background:#8fdcf5}.ktgrid button.j{background:#ffe08a}.ktgrid button[lang=ja]{font-family:"Zen Kaku Gothic New",sans-serif;font-size:27px}
-.ktgrid button.long{font-size:12.5px}.ktgrid button.sel{outline:4px solid #fff;outline-offset:-1px;background:#c4262e;color:#fff;position:relative;z-index:1}.ktgrid button.gone{visibility:hidden}.ktgrid button.bad{background:#5a1420;color:#fff}
+.ktgrid button.long{font-size:12.5px}.ktgrid button.xl{font-size:10.5px;letter-spacing:-.2px}.ktgrid button.sel{outline:4px solid #fff;outline-offset:-1px;background:#c4262e;color:#fff;position:relative;z-index:1}.ktprize{border:3px solid #ffe08a;padding:12px;margin:12px 0;display:grid;justify-items:center;gap:8px;background:#2a1250}.ktprize b{font-family:"Press Start 2P",monospace;font-size:14px;color:#ffe08a}.ktprize img{width:min(210px,60%);animation:ktnu .6s steps(8)}.ktprize p{margin:0;color:#fff}.ktprize button{width:100%}.kskin{display:flex;gap:14px;align-items:center;margin-top:10px;padding:10px;border-radius:14px;border:2px solid #f5c542;background:var(--bg)}.kskin img{width:120px;flex:none;border-radius:10px;background:linear-gradient(#3a1a5e,#b0506a)}.kskin>div{flex:1;display:grid;gap:6px}.kskin p{margin:0;font-size:13px;color:var(--mute)}.kskin.on{outline:3px solid var(--ink);outline-offset:1px}.ktgrid button.nu{animation:ktnu .45s steps(6)}@keyframes ktnu{0%{transform:scaleX(0);filter:brightness(3)}60%{transform:scaleX(1);filter:brightness(2)}}@media(prefers-reduced-motion:reduce){.ktgrid button.nu{animation:none}}.ktgrid button.gone{visibility:hidden}.ktgrid button.bad{background:#5a1420;color:#fff}
 @media(min-width:700px){.ktbox{max-width:420px}.ktgrid button{height:clamp(44px,6.6vh,62px)}}
 #ktAsk{display:grid;gap:8px;text-align:center;padding:4px 4px 10px}#ktAsk[hidden],#ktGrid[hidden]{display:none}.ktq{font-size:64px;line-height:1.1;font-weight:700;color:#ffe08a}.ktr{font-weight:700;font-size:18px}#ktIn{font-size:18px}#ktForm .start{padding:8px 18px}
+#ktTime{height:8px;margin-top:6px;background:#2a2033;border-radius:2px;overflow:hidden}#ktTime[hidden]{display:none}#ktTime i{display:block;height:100%;background:#ffb02e;transform-origin:left}#ktTime.hot i{background:#ff3b3b}
+#ktEvo{position:fixed;inset:0;z-index:200;background:#000;cursor:pointer;touch-action:manipulation;transition:opacity .35s}#ktEvo.out{opacity:0;pointer-events:none}#ktEvo canvas{display:block;width:100%;height:100%}#ktEvo span{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;color:#9a8fb5;font-size:13px}
+#ktFirst{display:block;margin:12px auto 2px;min-height:36px;padding:4px 14px;font-size:14px}#ktName{white-space:nowrap}
 .ktend{text-align:center;display:grid;gap:12px;padding:14px 8px}.ktend h3{margin:0;font-family:"Press Start 2P",monospace;font-size:26px;color:#ffd86b}.ktend p{margin:0}.ktend .mis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ktend .start{width:100%}.ktend .mis>span{background:#2e2440;border-radius:4px;padding:4px 10px}
 #game [lang=ja],.gkan{font-family:"DotGothic16","Zen Kaku Gothic New",monospace}
 .gbox{background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a}
@@ -278,14 +281,12 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .dun-sub{position:absolute;left:14px;bottom:12px;z-index:2;font-size:12px;background:#000;color:#fff;padding:3px 8px;max-width:58%}
 .dun-go{position:absolute;right:14px;bottom:12px;z-index:2;font-family:"Press Start 2P",monospace;font-size:12px;background:#ffd86b;color:#000;border:3px solid #000;padding:8px 10px 6px;box-shadow:3px 3px 0 #000}
 @media(prefers-reduced-motion:no-preference){.dun-go{animation:blink 1.1s steps(2) infinite}@keyframes blink{50%{background:#fff}}}
-.tl-shop{background:linear-gradient(150deg,#ffe28a,#f0a23a 60%,#c96a1e);color:#2a1800}.tl-shop .tlb{background:linear-gradient(transparent,rgba(60,30,0,.55) 45%);color:#fff}
-.tl-shop:before{content:"贈";position:absolute;right:-8px;top:-26px;font-family:"Shippori Mincho",serif;font-weight:800;font-size:150px;line-height:1;color:rgba(255,255,255,.25)}
+.tl-shop{background:#33171c url(shopkeeper.png) center/cover;image-rendering:pixelated;color:#ffe9b0}.tl-shop .tl-ic{text-shadow:0 2px 0 #2b1216,0 0 8px #2b1216}.tl-shop .tlb{background:linear-gradient(transparent,rgba(40,14,8,.8) 55%);color:#fff}
 .tl-ic{position:absolute;left:16px;top:14px;font-size:24px;font-weight:700;display:flex;align-items:baseline;gap:4px}.tl-ic b{font-size:40px;line-height:1}.tl-ic i{font-style:normal;opacity:.7;font-size:18px}
 .tl-gram{background:linear-gradient(160deg,#3b2a55,#1f1630)}.tl-gram:before{content:"文法";position:absolute;right:-6px;top:-20px;font-family:"Shippori Mincho",serif;font-weight:800;font-size:96px;line-height:1;color:rgba(255,255,255,.08)}
-.sfits{position:absolute;left:16px;right:16px;top:68px;display:flex;gap:8px}.sfits img{width:31%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #fff;box-shadow:0 4px 10px rgba(80,40,0,.35)}.sfits img.lk{filter:blur(5px) saturate(.6)}
 .glst{position:absolute;left:16px;right:16px;top:84px;display:grid;gap:5px;font-size:14px;color:#e6dcf5}.glst span{display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glst em{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.12);flex:none}.glst .ok em{background:#7fd48a;color:#12301a}.glst .nx{color:#fff;font-weight:700}.glst .nx em{background:#c9a6ff;color:#1f1630}
 .gbar{position:absolute;left:16px;right:16px;top:66px;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}.gbar i{display:block;height:100%;border-radius:3px;background:#c9a6ff}
-@media(max-width:520px){.sfits{top:52px;left:12px;right:12px;gap:5px}.glst{top:66px;left:12px;font-size:11.5px;gap:3px}.glst span:nth-child(n+3){display:none}.tl-gram .tlb small{display:none}.tlb{padding:10px 12px}.tlb b{font-size:16px}.tlb small{font-size:11.5px;-webkit-line-clamp:2}.tl-ic b{font-size:30px}.gbar{top:54px}.dun-sub{display:none}.dun-go{font-size:10px}}
+@media(max-width:520px){.glst{top:66px;left:12px;font-size:11.5px;gap:3px}.glst span:nth-child(n+3){display:none}.tl-gram .tlb small{display:none}.tlb{padding:10px 12px}.tlb b{font-size:16px}.tlb small{font-size:11.5px;-webkit-line-clamp:2}.tl-ic b{font-size:30px}.gbar{top:54px}.dun-sub{display:none}.dun-go{font-size:10px}}
 @media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}}}
 
@@ -353,6 +354,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 <header>
   <div class="mark">日</div>
   <h1>Японский язык</h1>
+  <button class="coins" id="bagBtn" aria-label="Рюкзак — мои покупки">🎒 <b id="bagN">0</b></button>
   <button class="coins" id="coinBtn" aria-label="Иены — открыть магазин">¥ <b id="coinN">0</b></button>
   <div class="sync" id="sync"><i></i><span>Загрузка…</span></div>
 </header>
@@ -378,9 +380,9 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
     <button class="tl tl-dun" id="gameBtn" aria-label="Подземелье кандзи — играть"><canvas id="dunCv" width="240" height="96"></canvas>
       <span class="dun-t"><i lang="ja">魔法の本</i><b>ПОДЗЕМЕЛЬЕ<br>КАНДЗИ</b></span><span class="dun-vs">VS!</span>
       <span class="dun-sub" id="gameSub"></span><span class="dun-go">▶ ИГРАТЬ</span></button>
-    <button class="tl tl-kt" id="ktBtn" aria-label="Katakekken — играть"><canvas id="ktHomeCv" width="256" height="128"></canvas>
+    <button class="tl tl-kt" id="ktBtn" aria-label="Katakekken — играть"><canvas id="ktHomeCv" width="1024" height="512"></canvas>
       <span class="kt-t">KATAKEKKEN</span><span class="dun-go">▶ ИГРАТЬ</span></button>
-    <button class="tl tl-shop" id="shopBtn"><span class="tl-ic">¥ <b id="shopCoins">0</b></span><span class="sfits" id="shopFits"></span><span class="tlb"><b>贈り物 · Магазин</b><small id="shopSub"></small></span></button>
+    <button class="tl tl-shop" id="shopBtn"><span class="tl-ic">¥ <b id="shopCoins">0</b></span><span class="tlb"><b>贈り物 · Магазин</b><small id="shopSub"></small></span></button>
     <button class="tl tl-gram" id="gramBtn"><span class="tl-ic"><b id="gramN">0</b><i>/10</i></span><span class="gbar"><i id="gramBar"></i></span><span class="glst" id="gramList"></span><span class="tlb"><b>文法 · Грамматика</b><small id="gramSub"></small></span></button>
   </div>
   <button class="mnt" id="minnaBtn"><span class="mnbk"><i>I</i><i>II</i></span><span class="mnb"><b lang="ja">みんなの日本語</b><small>Минна но нихонго · уроки 1–50</small>
@@ -453,6 +455,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
   <div id="alist"></div>
 </main>
 
+<main id="bag" hidden>
+  <div class="top"><button id="bagBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Рюкзак · <span lang="ja">リュック</span></h3><button id="bagShop">Магазин</button></div>
+  <div id="bagBody"></div>
+</main>
+
 <main id="shop" hidden>
   <div class="top"><button id="shopBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Магазин подарков · 贈り物</h3><span class="muted" id="shopBal"></span></div>
   <div id="shopBody"></div>
@@ -467,8 +474,9 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 <main id="kt" hidden>
   <div class="top"><button id="ktBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Katakekken</h3><button id="ktMute" aria-label="Звук" style="min-height:36px;padding:4px 12px">🔊</button></div>
   <div class="ktbox">
-    <div class="kthud"><div>ВЫ<span class="ktbar" id="ktHp"></span></div><div>СОПЕРНИК<span class="ktbar foe" id="ktFoe"></span></div></div>
-    <canvas id="ktCv" width="256" height="128" aria-label="Бой: ваш боец слева, соперник справа"></canvas>
+    <div class="kthud"><div><span>ВЫ<span id="ktArm"></span></span><span class="ktbar" id="ktHp"></span></div><div><span id="ktName">СОПЕРНИК</span><span class="ktbar foe" id="ktFoe"></span></div></div>
+    <canvas id="ktCv" width="1024" height="512" aria-label="Бой: ваш боец слева, соперник справа"></canvas>
+    <div id="ktTime" hidden><i></i></div>
     <div id="ktMsg" aria-live="polite"></div>
     <div id="ktBody"></div>
   </div>
@@ -513,6 +521,8 @@ const sched = F ? F.fsrs(F.generatorParameters({request_retention: 0.9, enable_f
 let MJ = null, GSRC = 'gram', STO = [], st = null, stTok = 0, CARDS = [], byId = {}, readOf = {}, ST = {}, DAYS = {}, db = null, mode = 'loading', ANIME = [], SHOWS = {}, ANI = {}, CHL = ['ren', 'mio', 'aya'], GJ = null, GR = {}, gs = null, SHOP = [], WAL = {coins: 0, earned: 0, inv: {}, given: {}, wear: {}}, CH = {}, CUR = 'ren', REN = {pts: 0, q: {}}, RJ = null, rs = null, cur = null, DESK = null, ABS = null, BIN = null, dlq = Promise.resolve(), clipURL = null;
 let queue = [], total = 0, shown = false, shownAt = 0, sess = null, audio = null, wq = Promise.resolve();
 
+// what the account database returns is read-only (frozen, nested objects too): always work on a copy
+const thaw = o => o ? JSON.parse(JSON.stringify(o)) : o;
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => ymd(new Date());
 const ser = c => ({...c, due: new Date(c.due).toISOString(), last_review: c.last_review ? new Date(c.last_review).toISOString() : null});
@@ -551,8 +561,25 @@ function saveRen() {
 }
 function saveWallet() {
   if (mode !== 'db') { saveLocal(); return; }
-  const body = JSON.parse(JSON.stringify(WAL));
-  write(() => db.doc('wallet/state').set(body).then(() => setSync('ok', 'Сохранено')));
+  write(async () => { const ref = db.doc('wallet/state');
+    try { const s = await timeout(ref.get(), 6000); if (s.exists && !(s.metadata && s.metadata.fromCache)) walMerge(thaw(s.data())); } catch (e) {} // another device may have bought something
+    await ref.set(thaw(WAL)); setSync('ok', 'Сохранено'); coinPill(); });
+}
+// purchases are never removed, and yen = earned - spent, so two copies of a wallet can always be joined without losing an item
+function walSpent() { const g = gearW().own; let n = 0; for (const id in g) if (g[id]) n += (GEAR.find(x => x.id === id) || {price: 0}).price;
+  for (const id in WAL.inv) if (WAL.inv[id]) { const x = SHOP.find(i => i.id === id); if (!x) return null; n += x.price; } return n; }
+function walMerge(o) {
+  if (!o) return; const g = gearW(), og = o.gear || {};
+  WAL.inv = {...o.inv, ...WAL.inv}; WAL.given = {...o.given, ...WAL.given}; g.own = {...og.own, ...g.own}; g.wear = {...og.wear, ...g.wear}; if (o.kt) { const k = WAL.kt; WAL.kt = {own: {...o.kt.own, ...(k && k.own)}, wear: k ? k.wear : o.kt.wear || ''}; } WAL.earned = Math.max(WAL.earned || 0, o.earned || 0);
+  for (const [k, v] of Object.entries(o.stories || {})) { const c = (WAL.stories = WAL.stories || {})[k] || {}; WAL.stories[k] = {...v, ...c, best: Math.max(c.best || 0, v.best || 0), done: !!(c.done || v.done)}; }
+  const n = walSpent(); if (n !== null) WAL.coins = Math.max(0, WAL.earned - n);
+}
+// an earlier version took the yen but lost the item: give it back (or the yen, if the price does not tell which item it was)
+function walHeal() {
+  const n = walSpent(); if (n === null) return; const lost = (WAL.earned || 0) - WAL.coins - n; if (lost <= 0) return;
+  const c = [...GEAR.map(x => ({x, g: 1})), ...SHOP.map(x => ({x}))].filter(q => q.x.price === lost && !(q.g ? gearW().own : WAL.inv)[q.x.id]);
+  if (c.length === 1) { (c[0].g ? gearW().own : WAL.inv)[c[0].x.id] = true; toast(`Потерянная покупка снова у вас: ${c[0].x.ru} · в рюкзаке`); } else { WAL.coins += lost; toast(`Вернули ${lost} ¥ за потерянную покупку`); }
+  saveWallet();
 }
 function saveGram(id) {
   if (mode !== 'db') { saveLocal(); return; }
@@ -578,7 +605,7 @@ async function mergeIn(o) {
   for (const [d, v] of Object.entries(o.days || {})) { const cur = DAYS[d]; if (!cur || (v.reviews || 0) > (cur.reviews || 0)) { DAYS[d] = v; ch.days.push(d); } }
   for (const [k, v] of Object.entries(o.anime || {})) { const cur = ANI[k] || {}; const m = {...cur}; let up = !ANI[k]; for (const [q, x] of Object.entries(v)) { if (x && !cur[q]) { m[q] = x; up = true; } } if (up) { ANI[k] = m; ch.anime.push(k); } }
   for (const [k, v] of Object.entries(o.grammar || {})) { const cur = GR[k] || {}; const m = {...cur, ...v, done: !!(cur.done || v.done), best: Math.max(cur.best || 0, v.best || 0), tries: Math.max(cur.tries || 0, v.tries || 0)}; if (JSON.stringify(m) !== JSON.stringify(cur)) { GR[k] = m; ch.grammar.push(k); } }
-  if (o.wallet && (o.wallet.earned || 0) > (WAL.earned || 0)) { WAL = {...WAL, ...o.wallet}; ch.wallet = true; }
+  if (o.wallet) { const was = JSON.stringify(WAL); walMerge(thaw(o.wallet)); ch.wallet = JSON.stringify(WAL) !== was; }
   for (const [c, v] of Object.entries(o.chars || {})) { if (!CH[c]) continue; const cur = CH[c].st; if ((v.pts || 0) > (cur.pts || 0)) { Object.assign(cur, v); ch.chars.push(c); } }
   if (mode === 'db') {
     for (const k of ch.cards) { const s = ST[k], c = byId[k] || {}; const body = {card: ser(s.card), last: s.last, kind: c.kind, word: c.expr || c.pattern || '', updated: new Date().toISOString()}; write(() => db.doc('cards/' + k).set(body)); }
@@ -626,12 +653,12 @@ async function init() {
   if (api) {
     try {
       const [cs, ds, as, ...rds] = await timeout(Promise.all([api.collection('cards').get(), api.collection('days').get(), api.collection('anime').get().catch(() => ({docs: []})), ...CHL.map(c => api.collection(c).get().catch(() => ({docs: []}))), api.collection('grammar').get().catch(() => ({docs: []})), api.collection('wallet').get().catch(() => ({docs: []}))]), 12000);
-      cs.docs.forEach(s => { const d = s.data(); if (d && d.card) ST[s.id] = {card: de(d.card), last: d.last || 0}; });
-      ds.docs.forEach(s => { DAYS[s.id] = {...s.data()}; });
-      as.docs.forEach(s => { ANI[s.id] = {...s.data()}; });
-      const wd = rds.pop(); wd.docs.forEach(s => { if (s.id === 'state' && s.data()) WAL = {...WAL, ...s.data()}; });
-      const gd = rds.pop(); gd.docs.forEach(s => { GR[s.id] = {...s.data()}; });
-      rds.forEach((rd, n) => { const c = CHL[n]; if (CH[c]) rd.docs.forEach(s => { if (s.id === 'state' && s.data()) Object.assign(CH[c].st, {pts: 0, q: {}}, s.data()); }); });
+      cs.docs.forEach(s => { const d = thaw(s.data()); if (d && d.card) ST[s.id] = {card: de(d.card), last: d.last || 0}; });
+      ds.docs.forEach(s => { DAYS[s.id] = thaw(s.data()); });
+      as.docs.forEach(s => { ANI[s.id] = thaw(s.data()); });
+      const wd = rds.pop(); wd.docs.forEach(s => { if (s.id === 'state' && s.data()) WAL = {...WAL, ...thaw(s.data())}; });
+      const gd = rds.pop(); gd.docs.forEach(s => { GR[s.id] = thaw(s.data()); });
+      rds.forEach((rd, n) => { const c = CHL[n]; if (CH[c]) rd.docs.forEach(s => { if (s.id === 'state' && s.data()) Object.assign(CH[c].st, {pts: 0, q: {}}, thaw(s.data())); }); });
       db = api; mode = 'db'; setSync('ok', 'Сохранено в аккаунте');
     } catch (e) {
       mode = 'local'; loadLocal(); setSync('ok', 'Офлайн · на телефоне');
@@ -641,6 +668,7 @@ async function init() {
     mode = 'local'; loadLocal(); setSync('ok', 'Офлайн · на телефоне');
     banner('');
   }
+  walHeal();
   renderHome();
   initDesktop();
   packWarm();
@@ -651,7 +679,7 @@ let WA = {}; const EXP = {};
 const unruby = s => String(s || '').replace(/([^\s\[\]]+?)\[[^\]]+\]/g, '$1').replace(/ /g, '');
 const rkana = s => String(s || '').replace(/[^\s\[\]]+?\[([^\]]+)\]/g, '$1').replace(/ /g, '');
 const hid = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
-const SRC = {minna: 'Минна', anime: 'Аниме', story: 'Истории'};
+const SRC = {minna: 'Минна', anime: 'Аниме', story: 'Истории', kt: 'Katakekken'};
 // words from Minna lessons (join the deck when the lesson is passed), anime scenes and stories (join with «В колоду»)
 function buildExtra() {
   const have = new Set(CARDS.filter(c => c.kind === 'read').map(c => c.expr)), add = [];
@@ -668,6 +696,9 @@ function buildExtra() {
     const w = wd[0], k = wd[1] || wd[0], l = lineWith(x.lines, w);
     put({id: 's' + hid(w), kind: 'read', src: 'story', deck: 'История · ' + x.ru, expr: w, reading: k, meaning: wd[2], wordAudio: WA[k], sent: l ? ruby(l.ja) : '', en: l ? l.ru : '', sentAudio: l ? l.audio : ''});
   }
+  // Katakekken kanji: the card joins the deck when the player misses it in a fight (ktBad)
+  for (const p of KT_J) { const w = p.w || p.s, k = window.wanakana ? wanakana.toHiragana(p.r) : p.r;
+    put({id: 'k' + hid(w), kind: 'read', src: 'kt', deck: 'Игра · Katakekken', expr: w, reading: k, meaning: p.acc.filter(m => !/^(\d+|в|до)$/.test(m)).join(', '), wordAudio: WA[k], sent: '', en: ''}); }
   for (const c of add) { CARDS.push(c); byId[c.id] = c; }
 }
 const isNewSt = c => !ST[c.id] || ST[c.id].card.state === 0;
@@ -694,8 +725,9 @@ function newCards() {
   // a listening card only after its word has been learned on an earlier day
   const heard = c => { const r = ST[readOf[c.expr]]; return r && r.card.state === 2 && r.card.last_review && ymd(new Date(r.card.last_review)) !== td; };
   const pools = {r: fresh.filter(c => c.kind === 'read' && !c.src), g: fresh.filter(c => c.kind === 'grammar'), l: fresh.filter(c => c.kind === 'listen' && heard(c)),
-    x: [...fresh.filter(c => c.src && ST[c.id]), ...fresh.filter(c => c.src && !ST[c.id])]};
-  const out = [], pat = ['x', 'r', 'g', 'r', 'x', 'l'];
+    x: [...fresh.filter(c => c.src && c.src !== 'kt' && ST[c.id]), ...fresh.filter(c => c.src && !ST[c.id])]};
+  // kanji missed in Katakekken come first and even when the daily limit is used up
+  const out = fresh.filter(c => c.src === 'kt').slice(0, 12), pat = ['x', 'r', 'g', 'r', 'x', 'l'];
   let i = 0;
   while (out.length < room && (pools.r.length || pools.g.length || pools.l.length || pools.x.length)) {
     const k = pat[i++ % pat.length];
@@ -756,7 +788,7 @@ function renderHome() {
   $('#aniSub').textContent = ANIME.length ? `Сцены и фразы · собрано ${ch} из ${all}` + (nx ? ` · ${nx.c.name}: ещё ${nx.left}` : '') : 'Сцены скоро появятся.';
 }
 
-function show(view) { for (const v of ['home', 'study', 'done', 'anime', 'aone', 'ren', 'gram', 'shop', 'game', 'kt', 'people', 'story']) $('#' + v).hidden = v !== view; window.scrollTo(0, 0); }
+function show(view) { for (const v of ['home', 'study', 'done', 'anime', 'aone', 'ren', 'gram', 'shop', 'bag', 'game', 'kt', 'people', 'story']) $('#' + v).hidden = v !== view; window.scrollTo(0, 0); }
 
 // audio lives in a few packs (packs/index.json: file -> [pack, offset, length]); falls back to media/<file>
 let PKI = null, playTok = 0; const PKB = {}, PKU = {};
@@ -805,6 +837,7 @@ function stemHit(a, b) {
 function check(c, typed) {
   const a = norm(typed); if (!a) return 'skip';
   const al = alts(c.meaning);
+  if (c.src === 'kt' && !al.includes(a) && KT_J.some(p => p.acc.some(m => norm(m) === a))) return 'no'; // another kanji's meaning is not a typo (входить / выходить)
   if (al.some(m => a === m || (m.length >= 4 && a.includes(m)) || lev(a, m) <= Math.max(1, Math.floor(m.length / 5)))) return 'ok';
   if (al.some(m => stemHit(a, m))) return 'close';
   return 'no';
@@ -976,7 +1009,8 @@ function renderAniList() {
     `<div class="badge ${ok ? 'on' : ''}${c ? ' shw' : ''}"${c ? ` style="--c:${esc(c)}"` : ''}><div class="bk">${esc(k)}</div><b>${esc(t)}</b><small>${esc(d)}${!ok && pr ? ' · ' + esc(pr) : ''}</small></div>`).join('')}</div></div>`;
 }
 // ---------- currency, shop, outfits ----------
-function coinPill() { $('#coinN').textContent = WAL.coins; if ($('#shopCoins')) $('#shopCoins').textContent = WAL.coins; const bal = $('#shopBal'); if (bal) bal.textContent = `¥ ${WAL.coins}`; }
+const bagGear = () => GEAR.filter(g => gearW().own[g.id]), bagGifts = () => SHOP.filter(x => WAL.inv[x.id]);
+function coinPill() { $('#bagN').textContent = bagGear().length + bagGifts().length + ktSkins().length; $('#coinN').textContent = WAL.coins; if ($('#shopCoins')) $('#shopCoins').textContent = WAL.coins; const bal = $('#shopBal'); if (bal) bal.textContent = `¥ ${WAL.coins}`; }
 function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1900); }
 function earn(n, why) { if (!n) return; WAL.coins += n; WAL.earned = (WAL.earned || 0) + n; saveWallet(); coinPill(); toast(`+${n} ¥ · ${why}`); }
 const levelOf = c => { let l = 0; CH[c].j.levels.forEach((L, i) => { if (CH[c].st.pts >= L.at) l = i; }); return l; };
@@ -998,9 +1032,9 @@ function renderShop() {
         if (g) act = wearing(c) && wearing(c).id === x.id ? `<button data-wear-shop="" data-ch2="${c}">Снять</button>` : `<button data-wear-shop="${x.id}" data-ch2="${c}">Надеть</button>`;
         else if (have) act = lv >= x.lvl ? `<button class="start" data-give="${x.id}" style="background:var(--red);color:#fff;border:0">Подарить</button>` : `<button disabled>Примет с уровня «${esc(need.ru)}»</button>`;
         else act = WAL.coins >= x.price ? `<button data-buy="${x.id}" style="font-weight:700">Купить · ${x.price} ¥</button>` : `<button disabled>${x.price} ¥ · не хватает ${x.price - WAL.coins}</button>`;
-        return `<div class="item"><div class="pic${g ? '' : ' lock'}"><img src="${x.img}" alt="${g ? esc(J.ru) + ' — ' + esc(x.ru) : 'Скрытый наряд'}" loading="lazy"><span class="tag">${g ? 'подарено' : have ? 'куплено' : 'с уровня ' + (x.lvl + 1)}</span></div>
+        return `<div class="item"><div class="pic${g ? '' : ' lock'}"><img src="${x.img}" alt="${g ? esc(J.ru) + ' — ' + esc(x.ru) : 'Скрытый наряд'}" loading="lazy"><span class="tag">${g ? 'подарено' : have ? 'в рюкзаке' : 'с уровня ' + (x.lvl + 1)}</span></div>
           <div class="bd"><b>${esc(x.ru)}</b><span class="jn">${esc(x.ja)}</span><p>${esc(x.desc)}</p>${act}</div></div>`; }).join('')}</div></div>`; }).join('')}`;
-  gearPreviews();
+  gearPreviews(); if (!$('#bag').hidden) renderBag();
 }
 function gearShopHTML() {
   const W = gearW(), wear = Object.keys(GEAR_SLOT).map(gearOn).filter(Boolean);
@@ -1013,14 +1047,28 @@ function gearShopHTML() {
         : WAL.coins >= g.price ? `<button data-gbuy="${g.id}" style="font-weight:700">Купить · ${g.price} ¥</button>` : `<button disabled>${g.price} ¥ · не хватает ${g.price - WAL.coins}</button>`;
       return `<div class="geq ${GEAR_RAR[r][0]}${on ? ' on' : ''}"><canvas class="gpv" data-gp="${g.id}" width="16" height="24" aria-hidden="true"></canvas><b>${esc(g.ru)}</b><span class="jn" lang="ja">${esc(g.ja)}</span><small>${GEAR_SLOT[g.slot]}</small>${act}</div>`; }).join('')}</div>`).join('')}</div>`;
 }
+function renderBag() {
+  const W = gearW(), gear = bagGear(), gifts = bagGifts(), skins = ktSkins(); coinPill();
+  const pic = x => { const J = CH[x.ch].j, g = WAL.given[x.id], lv = levelOf(x.ch), on = g && wearing(x.ch) && wearing(x.ch).id === x.id;
+    const act = on ? `<button data-wear-shop="" data-ch2="${x.ch}">Снять</button>` : g ? `<button data-wear-shop="${x.id}" data-ch2="${x.ch}">Надеть</button>`
+      : lv >= x.lvl ? `<button class="start" data-give="${x.id}" style="background:var(--red);color:#fff;border:0">Подарить</button>` : `<button disabled>Примет с уровня «${esc(J.levels[x.lvl].ru)}»</button>`;
+    return `<div class="item"><div class="pic${g ? '' : ' lock'}"><img src="${x.img}" alt="${g ? esc(J.ru) + ' — ' + esc(x.ru) : 'Скрытый наряд'}" loading="lazy"><span class="tag">${on ? 'надето' : g ? 'подарено' : 'ещё не подарено'}</span></div>
+      <div class="bd"><b>${esc(x.ru)}</b><span class="jn">${esc(x.ja)}</span><p>${g ? 'Наряд' : 'Подарок'} · ${esc(J.ru)}</p>${act}</div></div>`; };
+  $('#bagBody').innerHTML = !gear.length && !gifts.length && !skins.length ? `<div class="sec" style="text-align:center"><div style="font-size:54px" aria-hidden="true">🎒</div><p>Рюкзак пока пуст. Всё, что вы купите, появится здесь.</p></div>`
+    : (skins.length ? `<div class="sec"><h3 style="margin:0">Образы для Katakekken</h3>${skins.map(id => { const k = KT_SKIN[id], on = ktW().wear === id; return `<div class="kskin${on ? ' on' : ''}"><img src="kt/${id}_pic.webp" alt=""><div><b>${esc(k.ru)}</b><span lang="ja">${esc(k.ja)}</span><p>${esc(k.from)}</p>${on ? '<button data-ktwear="">Снять</button>' : `<button data-ktwear="${id}" class="start">Надеть</button>`}</div></div>`; }).join('')}</div>` : '')
+    + (gear.length ? `<div class="sec gshop"><div class="ghead"><canvas class="gpv big" data-gp="" width="16" height="24" aria-label="Ваш герой"></canvas><div><h3 style="margin:0">Снаряжение героя <span class="muted" style="font-weight:400">${gear.length} из ${GEAR.length}</span></h3><p class="muted" style="margin:4px 0 0;font-size:14px">Надевайте и снимайте в любой момент.</p></div></div>
+      <div class="gitems" style="margin-top:12px">${gear.map(g => { const on = W.wear[g.slot] === g.id; return `<div class="geq ${GEAR_RAR[g.r][0]}${on ? ' on' : ''}"><canvas class="gpv" data-gp="${g.id}" width="16" height="24" aria-hidden="true"></canvas><b>${esc(g.ru)}</b><span class="jn" lang="ja">${esc(g.ja)}</span><small>${GEAR_SLOT[g.slot]}</small>${on ? `<button data-goff="${g.slot}">Снять</button>` : `<button data-gwear="${g.id}" class="start">Надеть</button>`}</div>`; }).join('')}</div></div>` : '')
+    + (gifts.length ? `<div class="sec"><h3 style="margin:0">Подарки и наряды <span class="muted" style="font-weight:400">${gifts.length} из ${SHOP.length}</span></h3><div class="shopg">${gifts.map(pic).join('')}</div></div>` : '');
+  gearPreviews();
+}
 function gearPreviews() {
   document.querySelectorAll('canvas[data-gp]').forEach(cv => { const g = cv.dataset.gp ? GEAR.find(x => x.id === cv.dataset.gp) : null;
     const hs = heroSpr(g || undefined), x = cv.getContext('2d'); cv.width = hs.w * 4; cv.height = hs.h * 4; x.imageSmoothingEnabled = false;
     if (g ? g.id === 'aura' : gearOn('aura')) { const gr = x.createRadialGradient(cv.width / 2, cv.height * .6, 4, cv.width / 2, cv.height * .6, cv.width * .6); gr.addColorStop(0, 'rgba(255,215,90,.55)'); gr.addColorStop(1, 'rgba(255,215,90,0)'); x.fillStyle = gr; x.fillRect(0, 0, cv.width, cv.height); }
     x.drawImage(hs.c, 0, 0, cv.width, cv.height); });
 }
-function gearBuy(id) { const g = GEAR.find(x => x.id === id), W = gearW(); if (!g || W.own[id] || WAL.coins < g.price) return; WAL.coins -= g.price; W.own[id] = true; W.wear[g.slot] = id; saveWallet(); renderShop(); toast(`Куплено и надето: ${g.ru}`); }
-function buyItem(id) { const x = SHOP.find(i => i.id === id); if (!x || WAL.inv[id] || WAL.coins < x.price) return; WAL.coins -= x.price; WAL.inv[id] = true; saveWallet(); renderShop(); toast(`Куплено: ${x.ru}`); }
+function gearBuy(id) { const g = GEAR.find(x => x.id === id), W = gearW(); if (!g || W.own[id] || WAL.coins < g.price) return; WAL.coins -= g.price; W.own[id] = true; W.wear[g.slot] = id; saveWallet(); renderShop(); toast(`Куплено и надето: ${g.ru} · в рюкзаке`); }
+function buyItem(id) { const x = SHOP.find(i => i.id === id); if (!x || WAL.inv[id] || WAL.coins < x.price) return; WAL.coins -= x.price; WAL.inv[id] = true; saveWallet(); renderShop(); toast(`Куплено: ${x.ru} · в рюкзаке`); }
 function giveItem(id) {
   const x = SHOP.find(i => i.id === id); if (!x || !WAL.inv[id] || WAL.given[id] || levelOf(x.ch) < x.lvl) return;
   WAL.given[id] = true; WAL.wear = {...WAL.wear, [x.ch]: id}; saveWallet(); renderShop(); renderRenHome();
@@ -1427,8 +1475,6 @@ function renderTiles() {
   const keep = CUR, fan = [], sub = [];
   for (const k of Object.keys(CH)) { useChar(k); const l = renLevel(); fan.push(`<img src="${curImg(l)}" alt="">`); sub.push(`${RJ.ru} — ${RJ.levels[l].ru}`); }
   useChar(keep); $('#pplFan').innerHTML = fan.join(''); $('#pplSub').textContent = sub.join(' · ');
-  { const own = SHOP.filter(x => WAL.given[x.id]), rest = SHOP.filter(x => !WAL.given[x.id]).sort((a, b) => a.price - b.price);
-    $('#shopFits').innerHTML = [...own, ...rest].slice(0, 3).map(x => `<img src="${x.img}" alt="" class="${WAL.given[x.id] ? '' : 'lk'}">`).join(''); }
   $('#shopCoins').textContent = WAL.coins; const gv = SHOP.filter(x => WAL.given[x.id]).length;
   $('#shopSub').textContent = `Подарено ${gv} из ${SHOP.length} нарядов`;
   if (GJ) { const n = GJ.lessons.length, d = GJ.lessons.filter(x => GR[x.id] && GR[x.id].done).length, nx = GJ.lessons.find(x => !(GR[x.id] && GR[x.id].done));
@@ -1444,32 +1490,53 @@ const KT_R = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu
 const KT_H = [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ'];
 const KT_K = [...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダデドバビブベボパピプペポ'];
 // N5 kanji: sign, reading, meaning, other valid readings (never on the same board as another answer)
-const KT_J = `一 ichi один,раз,1 hito|二 ni два,2 futa|三 san три,3 mi|四 yon четыре,4 shi,yo|五 go пять,5 itsu|六 roku шесть,6 mu|七 nana семь,7 shichi|八 hachi восемь,8 ya|九 kyuu девять,9 ku|十 juu десять,10 too|百 hyaku сто,100,сотня|千 sen тысяча,1000 chi|日 hi солнце,день ka,nichi|月 tsuki луна,месяц getsu|火 hi огонь,пламя ka|水 mizu вода sui|木 ki дерево moku|金 kane деньги,золото,металл kin|土 tsuchi земля,почва,грунт do,to|山 yama гора san|川 kawa река|人 hito человек,люди jin,nin|口 kuchi рот ku|目 me глаз,глаза|手 te рука,руки,кисть|足 ashi нога,ноги,ступня|耳 mimi ухо,уши|女 onna женщина|男 otoko мужчина|子 ko ребёнок,дитя,дети shi|母 haha мама,мать bo|父 chichi папа,отец fu|車 kuruma машина,автомобиль|雨 ame дождь u|本 hon книга|何 nani что,какой nan|上 ue верх,над,наверху,сверху,вверх|下 shita низ,под,внизу,снизу,вниз ge,ka|中 naka внутри,середина,в,центр,внутренность|外 soto снаружи,вне,наружу,улица|右 migi право,справа,правый,направо u|左 hidari лево,слева,левый,налево sa|北 kita север|南 minami юг|東 higashi восток|西 nishi запад|国 kuni страна,государство|駅 eki станция,вокзал|店 mise магазин,лавка|道 michi дорога,путь,улица|花 hana цветок,цветы|魚 sakana рыба|空 sora небо,пустой kara|友 tomo друг,друзья|時 toki время,час ji|年 toshi год,лет nen|今 ima сейчас,теперь|名 na имя,название`
-  .split('|').map(x => { const [s, r, m, alt] = x.split(' '); return {t: 'j', s, r, m: m.split(',')[0], acc: m.split(','), alt: alt ? alt.split(',') : []}; });
+const KT_J = `一 ichi один,раз,1 hito|二 ni два,2 futa|三 san три,3 mi|四 yon четыре,4 shi,yo|五 go пять,5 itsu|六 roku шесть,6 mu|七 nana семь,7 shichi|八 hachi восемь,8 ya|九 kyuu девять,9 ku|十 juu десять,10 too|百 hyaku сто,100,сотня|千 sen тысяча,1000 chi|日 hi солнце,день ka,nichi|月 tsuki луна,месяц getsu|火 hi огонь,пламя ka|水 mizu вода sui|木 ki дерево moku|金 kane деньги,золото,металл kin|土 tsuchi земля,почва,грунт do,to|山 yama гора san|川 kawa река|人 hito человек,люди jin,nin|口 kuchi рот ku|目 me глаз,глаза|手 te рука,руки,кисть|足 ashi нога,ноги,ступня|耳 mimi ухо,уши|女 onna женщина|男 otoko мужчина|子 ko ребёнок,дитя,дети shi|母 haha мама,мать bo|父 chichi папа,отец fu|車 kuruma машина,автомобиль|雨 ame дождь u|本 hon книга|何 nani что,какой nan|上 ue верх,над,наверху,сверху,вверх|下 shita низ,под,внизу,снизу,вниз ge,ka|中 naka внутри,середина,в,центр,внутренность|外 soto снаружи,вне,наружу,улица|右 migi право,справа,правый,направо u|左 hidari лево,слева,левый,налево sa|北 kita север|南 minami юг|東 higashi восток|西 nishi запад|国 kuni страна,государство|駅 eki станция,вокзал|店 mise магазин,лавка|道 michi дорога,путь,улица|花 hana цветок,цветы|魚 sakana рыба|空 sora небо,пустой kara|友 tomo друг,друзья|時 toki время,час ji|年 toshi год,лет nen|今 ima сейчас,теперь|名 na имя,название|円 en иена,йена,иены|万 man десять_тысяч,10000|半 han половина|分 fun минута,минуты bun,pun,wa|週 shuu неделя|前 mae перед,впереди,до,раньше zen|後 ato после,потом,позже,сзади go,ushiro,kou|毎 mai каждый|天 ten небо,небеса ama|気 ki дух,энергия,настроение ke|電 den электричество|語 go язык,слово,речь|間 aida промежуток,между,интервал kan,ma|白 shiro белый,белое,белый_цвет haku|大 ookii большой,крупный dai,tai 大きい|小 chiisai маленький,малый shou 小さい|高 takai высокий,дорогой kou 高い|安 yasui дешёвый,недорогой an 安い|新 atarashii новый shin 新しい|古 furui старый ko 古い|長 nagai длинный,долгий chou 長い|多 ooi много,многочисленный ta 多い|少 sukunai мало,немного shou 少ない|見 miru смотреть,видеть,увидеть,посмотреть ken 見る|行 iku идти,ехать,пойти,ходить,поехать kou 行く|来 kuru приходить,прийти,приезжать,приехать rai 来る|食 taberu есть,кушать,съесть,поесть shoku 食べる|飲 nomu пить,выпить in 飲む|買 kau покупать,купить bai 買う|聞 kiku слушать,слышать,спрашивать,услышать,спросить bun 聞く|読 yomu читать,прочитать doku 読む|書 kaku писать,написать sho 書く|話 hanasu говорить,разговаривать,рассказывать,поговорить wa 話す|休 yasumu отдыхать,отдохнуть kyuu 休む|出 deru выходить,выйти shutsu 出る|入 hairu входить,войти nyuu,iru 入る|立 tatsu стоять,вставать,встать ritsu 立つ|言 iu сказать,говорить gen 言う|会 au встречаться,встретиться,встречать,встретить kai 会う`
+  .split('|').map(x => { const [s, r, M, alt, w] = x.split(' '), m = M.replace(/_/g, ' ').split(','); return {t: 'j', s, r, w, m: m[0], acc: m, alt: alt ? alt.split(',') : []}; });
 let KT = null;
-function ktDeal() {
+// difficulty per round: kanji on the board, seconds before the rival strikes (0 = never), groups of look-alike kana, h = hiragana too (the rest of the 18 pairs is katakana)
+const KT_LV = [{j: 6, t: 0, a: 0, h: 1}, {j: 7, t: 40, a: 0, h: 1}, {j: 9, t: 35, a: 1}, {j: 11, t: 30, a: 1}, {j: 13, t: 25, a: 1}, {j: 18, t: 20, a: 0}, {j: 18, t: 15, a: 0}, {j: 18, t: 10, a: 0, x: 6}, {j: 18, t: 10, a: 0, x: 12}, {j: 18, t: 10, a: 0, x: 18}]; // 10 s is the floor; from here x = extra kanji that appear during the fight
+const KT_AK = ['シツソンノ', 'クタケワフ', 'ヌスメナ', 'チテラヲ', 'ウワフラ', 'コユヨロ'], KT_AH = ['ぬめのあ', 'れわね', 'さきちら', 'るろそ', 'はほまも', 'いりこに', 'けはほ'];
+function ktDeal(lv = KT_LV[0], seen = []) { // seen: kanji of the last round, used again only if the others run out
   const out = [], used = new Set();
   const take = (list, n) => { for (const p of shuffle(list.slice())) { if (!n) break; const all = [p.r, ...(p.alt || [])];
     if (all.some(r => used.has(r))) continue; all.forEach(r => used.add(r)); out.push(p); n--; } };
-  take(KT_J, 6);
-  take(KT_K.map((s, i) => ({t: 'k', s, r: KT_R[i]})), 6);
-  take(KT_H.map((s, i) => ({t: 'h', s, r: KT_R[i]})), 6);
+  const nj = lv.j + (lv.x || 0); take(KT_J.filter(p => !seen.includes(p)), nj); if (out.length < nj) take(KT_J.filter(p => !out.includes(p)), nj - out.length);
+  const kana = 18 - lv.j, nh = lv.h ? kana >> 1 : 0, nk = kana - nh;
+  const side = (t, S, groups, n) => { const L = S.map((s, i) => ({t, s, r: KT_R[i]})), was = out.length;
+    for (const g of shuffle(groups.slice()).slice(0, lv.a)) take(L.filter(p => g.includes(p.s)), Math.min(3, n - (out.length - was)));
+    take(L, n - (out.length - was)); };
+  side('k', KT_K, KT_AK, nk); side('h', KT_H, KT_AH, nh);
   return out;
 }
-function ktNew() {
-  const pairs = ktDeal();
-  KT = {pairs, tiles: shuffle(pairs.flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}])), hp: 3, left: pairs.length, sel: -1, mis: [], over: '', ask: null, t0: Date.now()};
+// fights in a row (KT_FOES); HP refills, mistakes and the clock carry over; the round reached is kept in localStorage
+const ktSaved = () => { try { return JSON.parse(localStorage.getItem('jl-kt') || 'null') || {}; } catch (e) { return {}; } }, ktSave = v => { try { v ? localStorage.setItem('jl-kt', JSON.stringify(v)) : localStorage.removeItem('jl-kt'); } catch (e) {} };
+function ktNew(stage = 0, prev = null) {
+  if (!KT_FOES[stage]) stage = 0; ktLoad(KT_FOES[stage]); ktLoad(KT_FOES[stage + 1]); if (stage >= KT_EVO - 1) ktLoad(KT_ME2);
+  const lv = KT_LV[Math.min(stage, KT_LV.length - 1)], pairs = ktDeal(lv, prev && prev.pairs || []);
+  KT = {pairs, tiles: shuffle(pairs.slice(0, 18).flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}])), next: pairs.map((p, i) => i).slice(18), hp: 3 + (stage >> 1), hp0: 3 + (stage >> 1), yen: prev && prev.yen || 0, plus: stage && stage % 2 === 0 && !(prev && prev.again), stage, lim: lv.t, wait: 0, inT: performance.now(), dmg: prev ? prev.dmg : 0, sec: prev ? prev.sec : 0, left: pairs.length, sel: -1, mis: prev && prev.mis || [], over: '', ask: null, t0: Date.now()};
   show('kt');
-  $('#ktBody').innerHTML = `<div id="ktAsk" hidden></div><div class="ktgrid" id="ktGrid">${KT.tiles.map((t, i) => { const p = pairs[t.p]; return t.s ? `<button data-kt="${i}" class="${p.t}" lang="ja">${p.s}</button>` : `<button data-kt="${i}"${p.r.length > 5 ? ' class="long"' : ''}>${p.r}</button>`; }).join('')}</div>`;
-  ktSay('Найдите пару: знак и его чтение', ''); ktHud();
-  ktPaint();
+  $('#ktBody').innerHTML = `<div id="ktAsk" hidden></div><div class="ktgrid" id="ktGrid">${KT.tiles.map((t, i) => ktTile(i)).join('')}</div>`;
+  if (stage) $('#ktBody').insertAdjacentHTML('beforeend', '<button id="ktFirst">Начать с 1 раунда</button>');
+  ktSay(lv.t ? `${lv.x ? 'Кандзи прибывают! Удар' : lv.j === 18 ? 'Только кандзи! Удар' : 'Не медлите: удар'} каждые ${lv.t} с без пары` : 'Найдите пару: знак и его чтение', ''); $('#ktTime').hidden = !lv.t; ktHud(); $('#ktName').textContent = `${stage + 1}/${KT_FOES.length} ${KT_FOES[stage].ru}`; $('#ktName').classList.toggle('lng', KT_FOES[stage].ru.length > 10);
+  if (!ktRaf) ktRaf = requestAnimationFrame(ktLoop);
+  // the awakening plays on reaching round 6 (not on a rematch), and once for a player who was already past it
+  let saw = 1; try { saw = localStorage.getItem('jl-kt-evo'); } catch (e) {}
+  if (!gReduce.matches && !ktSkin() && !(prev && prev.again) && (stage === KT_EVO || stage > KT_EVO && !saw)) { const g = KT; g.evo = 1; g.inT = Infinity;
+    ktEvoPlay(() => { try { localStorage.setItem('jl-kt-evo', 1); } catch (e) {} g.evo = 0; g.inT = performance.now(); g.t0 = Date.now(); }); }
+}
+function ktTile(i, nu) { const t = KT.tiles[i], p = KT.pairs[t.p], c = t.s ? p.t : p.r.length > 5 ? 'long' + (p.r.length > 7 ? ' xl' : '') : ''; return `<button data-kt="${i}" class="${c}${nu ? ' nu' : ''}"${t.s ? ' lang="ja"' : ''}>${t.s ? p.s : p.r}</button>`; }
+// reinforcements: after every second cleared pair two new kanji turn up in the four gaps (two at once, so a new pair does not give itself away)
+function ktMore() {
+  if (KT.over || !KT.next.length) return; const gap = KT.tiles.map((t, i) => i).filter(i => KT.tiles[i].gone); if (gap.length < 4) return;
+  const put = shuffle(KT.next.splice(0, 2).flatMap(p => [{p, s: 1}, {p, s: 0}])); shuffle(gap).slice(0, put.length).forEach((i, n) => { KT.tiles[i] = put[n]; $(`[data-kt="${i}"]`).outerHTML = ktTile(i, 1); }); setTimeout(() => sfx('boon'), 260);
 }
 function ktSay(h, c) { const m = $('#ktMsg'); m.innerHTML = h; m.className = c; }
+const ktCost = () => KT.hp > 3 ? '−1 броня' : '−1 HP'; // armour goes first
 function ktHud() {
   const bar = (n, max) => Array.from({length: max}, (_, i) => `<i${i < n ? '' : ' class="off"'}></i>`).join('');
-  $('#ktHp').innerHTML = bar(KT.hp, 3); $('#ktFoe').innerHTML = bar(KT.left, KT.pairs.length);
+  $('#ktHp').innerHTML = bar(Math.min(3, KT.hp), 3) + Array.from({length: KT.hp0 - 3}, (_, i) => `<i class="ar${i + 3 < KT.hp ? '' : ' off'}"></i>`).join(''); $('#ktArm').textContent = KT.hp0 > 3 ? ` 🛡${Math.max(0, KT.hp - 3)}` : ''; $('#ktFoe').innerHTML = bar(KT.left, KT.pairs.length);
 }
-function ktFact(p, hide) { const k = p.t === 'j' && window.wanakana ? wanakana.toHiragana(p.r) : ''; return `<span lang="ja">${p.s}</span> = ${p.r}${k ? ` · <span lang="ja">${k}</span>` : ''}${p.m && !hide ? ' · ' + p.m : ''}`; }
+function ktFact(p, hide) { const k = p.t === 'j' && window.wanakana ? wanakana.toHiragana(p.r) : ''; return `<span lang="ja">${p.w || p.s}</span> = ${p.r}${k ? ` · <span lang="ja">${k}</span>` : ''}${p.m && !hide ? ' · ' + p.m : ''}`; }
 function ktPick(i) {
   if (!KT || KT.over || KT.ask) return;
   const B = n => $(`[data-kt="${n}"]`), a = KT.sel, t = KT.tiles[i];
@@ -1480,24 +1547,29 @@ function ktPick(i) {
   const o = KT.tiles[a]; B(a).classList.remove('sel'); KT.sel = -1;
   if (o.p === t.p) {
     o.gone = t.gone = true; B(a).classList.add('gone'); B(i).classList.add('gone'); KT.left--;
-    const q = KT.pairs[t.p]; if (q.t === 'j') { ktHud(); ktAsk(q); return; }
-    sfx('hit'); ktSay(ktFact(q), 'ok');
-    if (!KT.left) ktEnd('win');
+    const q = KT.pairs[t.p]; if (q.t === 'j') { ktAsk(q); return; }
+    ktHitBy(0, 'jab'); ktSay(ktFact(q), 'ok');
+    if (!KT.left) ktEnd('win'); else ktMore();
   } else {
-    const p = KT.pairs[(t.s ? t : o).p]; KT.hp--; if (!KT.mis.includes(p)) KT.mis.push(p);
-    sfx('hurt'); ktSay('Мимо! ' + ktFact(p, true), 'bad');
+    const p = KT.pairs[(t.s ? t : o).p]; KT.hp--; ktBad(p);
+    ktHitBy(1, 'jab'); ktSay('Мимо! ' + ktFact(p, true), 'bad');
     for (const n of [a, i]) { const e = B(n); e.classList.add('bad'); setTimeout(() => e.classList.remove('bad'), 450); }
     if (!KT.hp) ktEnd('lose');
   }
-  ktHud();
+}
+// remember a mistake; a kanji also goes to the study cards: a new one is added, a known one becomes due now
+function ktBad(p) {
+  if (!KT.mis.includes(p)) KT.mis.push(p);
+  const id = p.t === 'j' && EXP[p.w || p.s], s = ST[id]; if (!F || !byId[id]) return;
+  if (!s) addWord(id); else if (s.card.state !== 0 && s.card.due > new Date()) { s.card = {...s.card, due: new Date()}; saveCard(id); }
 }
 // a matched kanji must also be translated: a wrong or skipped answer costs 1 HP, the pair stays cleared
 function ktAsk(p) {
   KT.ask = p; sfx('ok'); ktSay('Пара верная! Теперь перевод:', 'ok'); $('#ktGrid').hidden = true;
   const a = $('#ktAsk'); a.hidden = false;
-  a.innerHTML = `<div class="ktq" lang="ja">${p.s}</div><div class="ktr">${p.r}</div>
+  a.innerHTML = `<div class="ktq" lang="ja">${p.w || p.s}</div><div class="ktr">${p.r}</div>
     <form id="ktForm" class="gin"><input id="ktIn" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Перевод на русский" aria-label="Перевод на русский"><button class="start" aria-label="Ответить">⚔</button></form>
-    <button id="ktSkip">Не знаю (−1 HP)</button>`;
+    <button id="ktSkip">Не знаю (${ktCost()})</button>`;
   $('#ktIn').focus({preventScroll: true});
 }
 function ktOk(p, v) {
@@ -1508,36 +1580,290 @@ function ktOk(p, v) {
 function ktAnswer(v) {
   const p = KT && KT.ask; if (!p || (v !== null && !norm(v))) return;
   const ok = v !== null && ktOk(p, v); KT.ask = null; $('#ktAsk').hidden = true; $('#ktAsk').innerHTML = ''; $('#ktGrid').hidden = false;
-  if (ok) { sfx('hit'); ktSay(ktFact(p), 'ok'); } else { KT.hp--; if (!KT.mis.includes(p)) KT.mis.push(p); sfx('hurt'); ktSay('Неверно, −1 HP. ' + ktFact(p), 'bad'); }
-  if (!KT.hp) ktEnd('lose'); else if (!KT.left) ktEnd('win');
-  ktHud();
+  if (ok) { ktHitBy(0, 'upper'); ktSay(ktFact(p), 'ok'); } else { const z = ktCost(); KT.hp--; ktBad(p); ktHitBy(1, 'upper'); ktSay(`Неверно, ${z}. ` + ktFact(p), 'bad'); }
+  if (!KT.hp) ktEnd('lose'); else if (!KT.left) ktEnd('win'); else ktMore();
 }
 function ktEnd(r) {
-  const g = KT, sec = Math.round((Date.now() - g.t0) / 1000); g.over = r; ktPaint();
+  const g = KT, sec = g.sec += Math.round((Date.now() - g.t0) / 1000), nx = g.stage + 1; g.over = r;
+  if (r === 'win') { const y = 10 * nx; g.yen += y; earn(y, `${KT_FOES[g.stage].ru}: победа`); }
+  ktSave(r === 'lose' ? {stage: g.stage, dmg: g.dmg, sec, yen: g.yen} : nx < KT_FOES.length ? {stage: nx, dmg: g.dmg, sec, yen: g.yen} : null);
+  const pz = r === 'win' && KT_FOES[g.stage].prize, won = pz && !ktW().own[pz] ? pz : ''; if (won) { ktW().own[won] = true; ktLoad(KT_SKIN[won]); saveWallet(); coinPill(); }
   setTimeout(() => { if (KT !== g) return; sfx(r === 'win' ? 'lvl' : 'die'); ktSay('', '');
-    $('#ktBody').innerHTML = `<div class="ktend"><h3>${r === 'win' ? (g.hp === 3 ? 'PERFECT!' : 'YOU WIN!') : 'K.O.'}</h3>
-      <p>${r === 'win' ? `Все 18 пар за ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : `Собрано пар: ${18 - g.left} из 18`}</p>
+    if (r === 'win' && g.stage + 1 < KT_FOES.length) { ktNew(g.stage + 1, g); return; }
+    $('#ktBody').innerHTML = `<div class="ktend"><h3>${r === 'win' ? (!g.dmg ? 'PERFECT!' : 'YOU WIN!') : 'K.O.'}</h3>
+      <p>${r === 'win' ? `Все ${KT_FOES.length} соперников побеждены за ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : `${KT_FOES[g.stage].ru}: собрано пар ${g.pairs.length - g.left} из ${g.pairs.length}`}</p>
+      ${g.yen ? `<p>Заработано в боях: <b>${g.yen} ¥</b></p>` : ''}
+      ${won ? `<div class="ktprize"><b>НОВЫЙ ОБРАЗ!</b><img src="kt/${won}_pic.webp" alt=""><p>${KT_SKIN[won].ru} · <span lang="ja">${KT_SKIN[won].ja}</span><br>Он уже в рюкзаке 🎒</p><button data-ktwear="${won}">Надеть</button></div>` : ''}
       ${g.mis.length ? `<p>Запомните:</p><div class="mis">${g.mis.map(p => `<span>${ktFact(p)}</span>`).join('')}</div>` : ''}
-      <button class="start" id="ktAgain">Ещё бой</button><button id="ktHomeBtn">На главную</button></div>`;
-  }, 1100);
+      ${(n => n ? `<p>📚 Кандзи в карточках: ${n}. Они ждут вас в занятии на главной.</p>` : '')(g.mis.filter(p => p.t === 'j').length)}
+      <button class="start" id="ktAgain">${r === 'win' ? 'Играть снова' : 'Реванш'}</button><button id="ktHomeBtn">На главную</button></div>`;
+  }, 1600);
 }
-// fighter portraits (tools/kt_fighters.py): still pictures for now, 128x128, both face right and the rival is flipped
-const KT_IMG = ['data:image/png;base64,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', 'data:image/png;base64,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'].map(u => { const i = new Image(); i.onload = () => { ktPaint(); const h = $('#ktHomeCv'); if (h) h.dataset.d = ''; }; i.src = u; return i; });
-function ktStage(x, W, H) {
-  const m = W >> 1;
-  ['#2b1b4d', '#41225c', '#57296b', '#943a6d', '#d85a5a', '#f59a56'].forEach((c, i) => { x.fillStyle = c; x.fillRect(0, i * 18, W, 19); });
+// fighters: the user's art, split by tools/kt_cutout.py into a body and a front arm that swings from the elbow (e)
+const KT_ME = {n: 'hero', w: 524, h: 558, x: 4, e: [481, 337], d: 1, face: [264, 225]};
+const KT_FOES = [{n: 'rival', ru: 'ДЖОРДЖ ДРОЙД', bot: 1, w: 515, h: 549, x: 546, e: [97, 385], d: -1, face: [748, 215]},
+  {n: 'yakuza', ru: 'ЯКУДЗА', w: 528, h: 551, x: 534, e: [62, 365], d: -1, face: [742, 220]},
+  {n: 'rocker', ru: 'РОКЕР', w: 518, h: 547, x: 543, e: [51, 362], d: -1, face: [742, 220]},
+  {n: 'warrior', ru: 'КУНОИТИ', w: 542, h: 589, x: 521, e: [72, 366], d: -1, face: [735, 200]},
+  {n: 'valkyrie', ru: 'ВАЛЬКИРИЯ', w: 556, h: 548, x: 508, e: [67, 379], d: -1, face: [705, 235]},
+  {n: 'boss', ru: 'ОЯБУН', w: 513, h: 553, x: 548, e: [47, 365], d: -1, face: [745, 220]},
+  // four arms: the claw (arm) jabs, the sword (arm2) slashes; made by tools/kt_cutout_oni.py
+  {n: 'oni', ru: 'КИБЕР-ОНИ', bot: 1, w: 602, h: 594, x: 470, e: [184, 415], e2: [147, 300], d: -1, face: [755, 208], mv: {
+    jab: [[0, 0, 0, 0, 0, 1], [125, -30, 0, -4, -48, 1], [200, 128, 0, 4, 6, 1.1], [300, 138, 0, 5, 24, 1.1], [640, 0, 0, 0, 0, 1]],
+    upper: [[0, 0, 0, 0, 0, 1], [130, -34, -8, -6, -24, 1], [200, 120, 6, 5, 98, 1], [330, 132, 4, 7, 132, 1], [640, 0, 0, 0, 0, 1]]}},
+  {n: 'gamer', ru: 'ГЕЙМЕР', w: 532, h: 573, x: 531, e: [52, 332], d: -1, face: [735, 168]},
+  {n: 'duck', ru: 'ПАПАША', w: 485, h: 595, x: 574, e: [63, 391], d: -1, face: [780, 195], mv: { // long paint roller: a shove and an overhead smash
+    jab: [[0, 0, 0, 0, 0, 1], [125, -34, 0, -4, -14, .96], [200, 62, 0, 4, 66, 1.02], [300, 70, 0, 5, 72, 1.02], [640, 0, 0, 0, 0, 1]],
+    upper: [[0, 0, 0, 0, 0, 1], [130, -44, 6, -8, -34, 1], [200, 64, 10, 7, 58, 1.04], [330, 84, 0, 10, 92, 1.04], [640, 0, 0, 0, 0, 1]]}},
+  {n: 'master', ru: 'СЭНСЭЙ', prize: 'suit', w: 540, h: 578, x: 523, e: [64, 333], d: -1, face: [735, 165]}];
+// skins for the hero, won in fights, kept in the backpack: WAL.kt = {own: {id: true}, wear: id}
+const KT_SKIN = {suit: {n: 'suit', ru: 'Чёрный костюм', ja: '黒いスーツ', from: 'Награда за победу над Сэнсэем', w: 521, h: 557, x: 4, e: [463, 369], d: 1, face: [282, 190]}};
+const ktW = () => (WAL.kt = WAL.kt || {own: {}, wear: ''}), ktSkins = () => Object.keys(KT_SKIN).filter(id => ktW().own[id]);
+const ktSkin = () => { const id = ktW().wear, k = id && ktW().own[id] && KT_SKIN[id]; if (k) ktLoad(k); return k || null; };
+function ktWear(id) { ktW().wear = id; ktSkin(); saveWallet(); }
+// ---- the awakening: before round 6 the hero turns into his lightning form. One drawing function of time, so it can be replayed and recorded
+const KT_EVO = 5, KT_EVO_LEN = 6900, KT_ME2 = {n: 'hero2', w: 545, h: 589, x: 2, e: [481, 388], d: 1, face: [280, 194]};
+const ktMe = g => { const k = ktSkin(); return k && k.body && k.arm ? k : g && (g.stage || 0) >= KT_EVO ? KT_ME2 : KT_ME; };
+const ktR = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function ktBolt(x, x0, y0, x1, y1, seed, wob, c, w = 1) { // a jagged pixel bolt
+  const L = Math.hypot(x1 - x0, y1 - y0) || 1, n = Math.max(3, L / 7 | 0), nx = (y0 - y1) / L, ny = (x1 - x0) / L; let a = x0, b = y0; x.fillStyle = c;
+  for (let i = 1; i <= n; i++) { const k = i / n, o = i < n ? (ktR(seed + i) - .5) * wob : 0, p = x0 + (x1 - x0) * k + nx * o, q = y0 + (y1 - y0) * k + ny * o, m = Math.max(Math.abs(p - a), Math.abs(q - b), 1) | 0;
+    for (let j = 0; j <= m; j++) x.fillRect(Math.round(a + (p - a) * j / m), Math.round(b + (q - b) * j / m), w, w); a = p; b = q; }
+}
+function ktGlyph(ch, s) { // a kanji with hard pixels and a red outline
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = s + 4; return c; }, a = mk(), g = a.getContext('2d', {willReadFrequently: true});
+  g.font = `900 ${Math.round(s * .94)}px "Zen Kaku Gothic New","Hiragino Sans",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, s / 2 + 2, s / 2 + 3);
+  const d = g.getImageData(0, 0, s + 4, s + 4); for (let i = 3; i < d.data.length; i += 4) { const v = d.data[i] > 105; d.data[i] = v ? 255 : 0; d.data[i - 3] = 196; d.data[i - 2] = 38; d.data[i - 1] = 46; } g.putImageData(d, 0, 0);
+  const o = mk(), h = o.getContext('2d'); for (const [u, v] of [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [-1, 1], [1, -1], [2, 2]]) h.drawImage(a, u, v);
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff6d0'; g.fillRect(0, 0, s + 4, s + 4); h.drawImage(a, 0, 0); return o;
+}
+const ktFlip = u => Math.floor(2 * u + 13 * u * u); // silhouettes swap faster and faster
+let ktFx = null;
+function ktEvoDraw(cv, T) {
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height, P = Math.max(2, Math.round(Math.min(W, H) / 150)), w = Math.ceil(W / P), h = Math.ceil(H / P), tall = h > w * 1.15;
+  const sh = Math.min(h * (tall ? .7 : .86), w * 1.3) | 0, sy = Math.max(0, (h - sh) / 2 - (tall ? h * .1 : 0)) | 0, by = sy + sh, cx = w / 2;
+  if (!ktFx || ktFx.w !== w || ktFx.h !== h) { const c = () => { const k = document.createElement('canvas'); k.width = w; k.height = h; return k; }, G = (tall ? Math.min((h - by) * .5, w * .36) : Math.min(sh * .46, w * .24)) | 0; ktFx = {w, h, G, a: c(), b: c(), k: [ktGlyph('覚', G), ktGlyph('醒', G)]}; }
+  const f = ktFx.a.getContext('2d'), u = ktFx.b.getContext('2d'), on = (a, b) => T >= a && T < b, seg = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a))), R = ktR, tick = Math.floor(T / 70);
+  const ring = (g, r, c, s) => { g.fillStyle = c; const n = Math.max(24, r * 5 | 0); for (let i = 0; i < n; i++) g.fillRect(Math.round(cx + Math.cos(i / n * 6.2832) * r), Math.round(sy + sh * .5 + Math.sin(i / n * 6.2832) * r), s, s); };
+  f.clearRect(0, 0, w, h); u.clearRect(0, 0, w, h);
+  const charge = seg(800, 2300), after = T >= 4650, duel = on(3200, 4300);
+  // --- behind the hero
+  if (duel || on(4300, 4650)) { f.fillStyle = '#05030a'; f.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { const k = (T / 420 + i / 5) % 1; ring(f, (1 - k) * w * .85, k > .6 ? '#ffe08a' : '#7a3fd0', k > .6 ? 2 : 1); } }
+  else if (after) { f.fillStyle = '#2a1458'; f.fillRect(0, 0, w, h); const c = [cx, sy + sh * .5], N = 16;
+    for (let i = 0; i < N; i++) { const a = i / N * 6.2832 + T / 2600, d = 6.2832 / N * .27; f.fillStyle = i % 2 ? '#6a35bd' : '#ff9a2e'; f.beginPath(); f.moveTo(...c); f.lineTo(c[0] + Math.cos(a - d) * 400, c[1] + Math.sin(a - d) * 400); f.lineTo(c[0] + Math.cos(a + d) * 400, c[1] + Math.sin(a + d) * 400); f.fill(); } }
+  else { ['#0d0719', '#160c2b', '#21123f', '#301a55', '#43246b'].forEach((c, i) => { f.fillStyle = c; f.fillRect(0, sy + sh * i / 5 | 0, w, sh / 5 + 1); });
+    f.fillStyle = '#8f7bc0'; for (let i = 0; i < 40; i++) if (R(i + tick * .0001) > .3) f.fillRect(R(i) * w | 0, sy + R(i + 50) * sh * .7 | 0, 1, 1); }
+  const pw = after ? 1.05 : charge * (on(800, 3200) ? 1 : 0); // the aura: three nested flames made of pixel columns
+  if (pw > 0) for (const [c, s] of [['#8a4be0', 1], ['#ff9a2e', .84], ['#ffe08a', .68]]) { f.fillStyle = c; const hw = w * .5 * s; for (let i = -hw | 0; i < hw; i += 2) { const p = Math.sqrt(Math.max(0, 1 - (i / hw) ** 2)), q = sh * .98 * s * pw * p * (.72 + .28 * R(i * 3.7 + tick * 17 + s * 9)); f.fillRect(Math.round(cx + i), by - q | 0, 2, q + 1); } }
+  if (on(900, 3200)) { for (let i = 0; i < 34; i++) { const k = (T / 520 + R(i)) % 1, a = R(i + 9) * 6.2832, r = (1 - k) * w * .75 + w * .1, l = 3 + 9 * (1 - k); f.fillStyle = i % 3 ? '#ffe08a' : '#fff'; for (let j = 0; j < l; j++) f.fillRect(cx + Math.cos(a) * (r + j) | 0, sy + sh * .5 + Math.sin(a) * (r + j) | 0, 1, 1); } }
+  // --- in front of the hero
+  if (on(900, 4400)) for (let i = 0; i < 26; i++) { const k = (T / (1500 - 700 * charge) + R(i + 3)) % 1, s = 1 + R(i + 5) * 4 | 0; if (T < 900 + i * 45) continue; u.fillStyle = i % 2 ? '#8f5238' : '#5a3350'; u.fillRect(R(i + 70) * w | 0, by - k * sh * .95 - s | 0, s, s); u.fillStyle = '#d88a5a'; u.fillRect(R(i + 70) * w | 0, by - k * sh * .95 - s | 0, s, 1); }
+  const nb = on(700, 3200) ? 1 + charge * 5 | 0 : duel ? 4 : on(4300, 4650) ? 9 : after ? 6 : 0;
+  for (let i = 0; i < nb; i++) { const z = tick * 13 + i * 31; if (R(z) < .25) continue; const a = R(z + 1) * 6.2832, r = w * (.2 + R(z + 2) * .12), X = cx + Math.cos(a) * r, Y = sy + sh * .52 + Math.sin(a) * r * 1.1, l = w * (.12 + R(z + 3) * .3); ktBolt(u, X, Y, X + Math.cos(a) * l, Y + Math.sin(a) * l, z, 13, '#ffb02e', 2); ktBolt(u, X, Y, X + Math.cos(a) * l, Y + Math.sin(a) * l, z, 13, '#fffbe0', 1); }
+  if (on(4300, 4700)) { const k = seg(4300, 4520), pwid = w * (.08 + 1.1 * k * k); for (const [c, s] of [['#8a4be0', 1.5], ['#ffb02e', 1.22], ['#fff', 1]]) { u.fillStyle = c; u.fillRect(cx - pwid * s / 2 | 0, 0, pwid * s | 0, by); } ktBolt(u, cx + 20, 0, cx - 12, by, tick * 7, 60, '#fff', 3); }
+  if (after) { for (const t0 of [4650, 5050, 5350]) { const k = (T - t0) / 520; if (k > 0 && k < 1) { ring(u, ktOut(k) * w * .8, '#fff', k < .5 ? 3 : 2); ring(u, ktOut(k) * w * .72, '#ffb02e', 2); } }
+    const k = (T - 4650) / 900; if (k < 1) for (let i = 0; i < 46; i++) { const a = R(i) * 6.2832, v = w * (.4 + R(i + 4) * .7), s = (1 - k) * (2 + R(i + 8) * 4) | 0; u.fillStyle = ['#ffe08a', '#fff', '#8a4be0', '#ff7a2e'][i % 4]; u.fillRect(cx + Math.cos(a) * v * ktOut(k) | 0, sy + sh * .5 + Math.sin(a) * v * ktOut(k) + 60 * k * k | 0, s, s); }
+    for (let i = 0; i < 22; i++) { const q = (T / 900 + R(i + 40)) % 1; u.fillStyle = i % 2 ? '#ffe08a' : '#ffb02e'; u.fillRect(R(i + 90) * w + Math.sin(q * 9 + i) * 3 | 0, by - q * sh | 0, 1 + (i % 3 === 0), 2); } }
+  // --- compose
+  const stamp = [5050, 5350].reduce((m, t) => Math.max(m, T >= t + 110 ? 1 - (T - t - 110) / 240 : 0), 0), boom = on(4300, 5000) ? 1 - Math.abs(T - 4550) / 450 : 0, am = P * (charge * (T < 3200 ? 1.1 : 0) + (duel ? 1 : 0) + boom * 5 + stamp * 3), dx = Math.round(Math.sin(T / 17) * am), dy = Math.round(Math.cos(T / 13) * am);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.imageSmoothingEnabled = false;
+  const op = ktOut(seg(0, 600)); x.save(); x.beginPath(); x.rect(0, (sy + sh * .5 * (1 - op)) * P, W, sh * P * op); x.clip(); x.translate(dx, dy); x.drawImage(ktFx.a, 0, 0, w * P, h * P);
+  const hero = (m, kind, al, zoom, arm) => { const Z = Math.min(sh * P * .9 / 589, W * 1.02 / 545) * zoom; x.save(); x.translate(W / 2, by * P + P * 2 - m.h * Z / zoom * .5); x.scale(Z, Z); x.translate(-m.w / 2, -m.h / 2); x.globalAlpha = al; x.drawImage(m.body[kind], 0, 0); x.translate(m.e[0], m.e[1]); x.rotate(arm * Math.PI / 180); x.drawImage(m.arm[kind], -m.e[0], -m.e[1]); x.restore(); };
+  x.imageSmoothingEnabled = true;
+  if (T < 3200) { const z = 1 + .22 * charge, tr = Math.sin(T / 23) * 3 * charge; hero(KT_ME, 'n', 1, z, tr - 6 * charge); const dim = .82 * (1 - seg(500, 1500)); if (dim > 0) hero(KT_ME, 'dark', dim, z, tr - 6 * charge); const gl = charge * (.16 + .14 * Math.sin(T / 60)); if (gl > 0) hero(KT_ME, 'white', gl, z, tr - 6 * charge); }
+  else if (T < 4650) { const q = seg(3200, 4300); hero(ktFlip(q) % 2 || T > 4300 ? KT_ME2 : KT_ME, 'white', 1, 1 + .12 * q, 0); }
+  else { const k = ktOut(seg(4650, 5100)), z = 1.5 - .5 * k + .05 * seg(5100, 6900); hero(KT_ME2, 'n', 1, z, -8 + 8 * Math.sin(T / 260)); const wh = 1 - seg(4700, 5150); if (wh > 0) hero(KT_ME2, 'white', wh, z, -8 + 8 * Math.sin(T / 260)); }
+  x.restore();
+  x.imageSmoothingEnabled = false; x.drawImage(ktFx.b, dx, dy, w * P, h * P);
+  if (on(2300, 3200)) { // the anime cut-in: a slanted strip with his eyes
+    const o = Math.min(ktOut(seg(2300, 2440)), 1 - seg(3080, 3200) ** 2), bh = sh * P * .36, yc = (sy + sh * .46) * P, sl = W * .06, a = bh / 2 * o;
+    const strip = e => { x.beginPath(); x.moveTo(0, yc - a - e + sl); x.lineTo(W, yc - a - e - sl); x.lineTo(W, yc + a + e - sl); x.lineTo(0, yc + a + e + sl); x.closePath(); };
+    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, 0, W, H); strip(P * 2); x.fillStyle = '#ffe08a'; x.fill(); x.save(); strip(0); x.clip(); x.fillStyle = '#3a1d6e'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 46; i++) { const l = W * (.2 + R(i) * .6), v = (T * (2.2 + R(i + 2) * 2) * W / 900 + R(i + 1) * W * 2) % (W * 2); x.fillStyle = ['#8a4be0', '#ffb02e', '#fff', '#57309a'][i % 4]; x.fillRect(Math.round((v - l) / P) * P, Math.round((yc - bh * .7 + R(i + 7) * bh * 1.4) / P) * P, l, P * (1 + (i % 3 === 0))); }
+    const q = Math.max(bh / 85, Math.min(W / 190, bh / 58)), X = W / 2 + (1 - ktOut(seg(2300, 2560))) * W * .7 - seg(2560, 3200) * W * .05, j = Math.sin(T / 15) * P * .5; x.drawImage(KT_ME.body.n, X - 292 * q, yc - 150 * q + j, KT_ME.w * q, KT_ME.h * q);
+    const s = seg(2680, 3000), g = Math.sin(s * Math.PI); if (g > 0) for (const ex of [266, 317]) { const gx = X + (ex - 292) * q, gy = yc - 3 * q + j; x.fillStyle = '#fff'; for (let i = -14; i <= 14; i++) { const t = Math.max(1, (1 - Math.abs(i) / 14) * 4 * g | 0) * P * .7; x.fillRect(gx + i * g * P * 1.5 - t / 2, gy - t / 2, t, t); x.fillRect(gx - t / 2, gy + i * g * P * .9 - t / 2, t, t); } }
+    x.restore(); }
+  if (on(4480, 5050)) { x.globalAlpha = T < 4650 ? seg(4480, 4560) : 1 - seg(4650, 5050); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+  ktFx.k.forEach((c, i) => { const t = T - [5050, 5350][i]; if (t < 0) return; const G = c.width, z = 1 + 1.6 * (1 - Math.min(1, t / 110)), X = tall ? cx + (i ? .54 : -.54) * G : w * (i ? .86 : .14), Y = tall ? by + (h - by) * .3 : sy + sh * .45; x.globalAlpha = Math.min(1, t / 60); x.drawImage(c, Math.round(X - G * z / 2) * P + dx, Math.round(Y - G * z / 2) * P + dy, G * z * P, G * z * P); x.globalAlpha = 1; });
+  if (T > 5650) { const s = Math.max(10, Math.round(Math.min(W / 30, H / 22))), Y = tall ? (by + (h - by) * .3 + ktFx.G * .5) * P + s * 1.8 : by * P - s; x.globalAlpha = seg(5650, 5850); x.textAlign = 'center'; x.lineJoin = 'round'; x.lineWidth = s * .5; x.strokeStyle = '#000'; for (const [t, fnt, o, c] of [['かくせい', `700 ${s * 1.25}px "Zen Kaku Gothic New",sans-serif`, 0, '#ffe08a'], ['ПРОБУЖДЕНИЕ', `${s}px "Press Start 2P",monospace`, s * 1.7, '#fff']]) { x.font = fnt; const yy = tall ? Y + o : Y - s * 1.9 + o; x.strokeText(t, W / 2, yy); x.fillStyle = c; x.fillText(t, W / 2, yy); } x.globalAlpha = 1; }
+}
+function ktEvoSnd(ac, dest, n = ac.currentTime) { // all synthesised: rumble, charge, blade, thunder, fanfare, drums
+  const M = ac.createGain(); M.gain.value = .9; M.connect(dest); const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const env = (t, l, v, up) => { const g = ac.createGain(); g.gain.setValueAtTime(up ? .001 : v, n + t); g.gain.exponentialRampToValueAtTime(up ? v : .001, n + t + l); if (up) g.gain.exponentialRampToValueAtTime(.001, n + t + l + .08); g.connect(M); return g; };
+  const tone = (ty, a, b, t, l, v) => { const o = ac.createOscillator(); o.type = ty; o.frequency.setValueAtTime(a, n + t); o.frequency.exponentialRampToValueAtTime(b, n + t + l); o.connect(env(t, l, v)); o.start(n + t); o.stop(n + t + l + .05); };
+  const noise = (ty, a, b, t, l, v, up) => { const s = ac.createBufferSource(), q = ac.createBiquadFilter(); s.buffer = buf; s.loop = true; q.type = ty; q.frequency.setValueAtTime(a, n + t); q.frequency.exponentialRampToValueAtTime(b, n + t + l); s.connect(q); q.connect(env(t, l, v, up)); s.start(n + t); s.stop(n + t + l + .1); };
+  noise('lowpass', 90, 700, .5, 3.8, .3, 1); for (let t = .9, i = 0; t < 2.25; i++) { const k = (t - .9) / 1.35; tone('square', 98 * 2 ** (k * 2) * (i % 2 ? 1.5 : 1), 110 * 2 ** (k * 2), t, .07, .035); t += .15 - .09 * k; }
+  for (const t of [1.1, 1.7, 2.05, 3.5, 3.9]) noise('bandpass', 5200, 1800, t, .16, .16);
+  noise('highpass', 2500, 8000, 2.3, .3, .2); tone('sawtooth', 220, 880, 2.3, .22, .05); tone('triangle', 2637, 3136, 2.72, .4, .07); tone('triangle', 3951, 3951, 2.8, .4, .04);
+  for (let ms = 0, last = -1; ms < 1100; ms += 5) { const c = ktFlip(ms / 1100); if (c !== last) { last = c; tone('square', (c % 2 ? 494 : 330) * 2 ** (ms / 1100), (c % 2 ? 494 : 330) * 2 ** (ms / 1100), 3.2 + ms / 1000, .06, .045); } }
+  noise('lowpass', 6000, 90, 4.32, 1.5, .6); tone('sine', 150, 32, 4.32, .9, .5); tone('sawtooth', 1200, 60, 4.32, .35, .09);
+  [523, 659, 784, 1047, 1319].forEach((q, i) => tone('square', q, q, 4.7 + i * .06, .12, .05));
+  for (const q of [233, 466, 587, 698]) tone('square', q, q, 5.05, .28, .04); for (const q of [131, 262, 523, 659, 784, 1047]) { tone('square', q, q, 5.35, 1.4, .036); tone('sawtooth', q * 1.005, q * 1.005, 5.35, 1.2, .016); }
+  for (const t of [5.05, 5.35]) { tone('sine', 190, 45, t + .1, .35, .5); noise('lowpass', 1800, 200, t + .1, .18, .3); }
+  return () => { try { M.gain.setTargetAtTime(0, ac.currentTime, .04); } catch (e) {} };
+}
+function ktEvoPlay(done) {
+  const box = document.createElement('div'), c = document.createElement('canvas'), tip = document.createElement('span'), q = Math.min(2, window.devicePixelRatio || 1), w0 = performance.now(); let t0 = 0, snd = null, fin = 0; ktFx = null;
+  box.id = 'ktEvo'; box.setAttribute('role', 'button'); box.setAttribute('aria-label', 'Пробуждение героя. Нажмите, чтобы пропустить'); tip.textContent = 'Нажмите, чтобы пропустить'; box.append(c, tip); document.body.append(box); c.width = Math.round(innerWidth * q); c.height = Math.round(innerHeight * q);
+  const end = () => { if (fin) return; fin = 1; removeEventListener('keydown', key); if (snd) snd(); box.classList.add('out'); setTimeout(() => box.remove(), 400); done(); }, key = e => { if (e.key === 'Escape') end(); };
+  addEventListener('keydown', key); box.onclick = () => { if (performance.now() - w0 > 600) end(); };
+  let font = 0; (document.fonts ? Promise.all([document.fonts.load('900 40px "Zen Kaku Gothic New"', '覚醒'), document.fonts.load('20px "Press Start 2P"', 'ПРОБУЖДЕНИЕ')]) : Promise.resolve()).catch(() => 0).then(() => font = 1);
+  const fr = ts => { if (fin) return; const ok = [KT_ME, KT_ME2].every(m => m.body && m.arm);
+    if (!t0 && !(ok && (font || ts - w0 > 1500))) { if (ts - w0 > 5000) end(); else requestAnimationFrame(fr); return; }
+    if (!t0) { t0 = ts; if (!gMute) try { GA = GA || new (window.AudioContext || window.webkitAudioContext)(); snd = ktEvoSnd(GA, GA.destination); } catch (e) {} }
+    if (ts - t0 >= KT_EVO_LEN) { end(); return; } ktEvoDraw(c, ts - t0); requestAnimationFrame(fr); };
+  requestAnimationFrame(fr);
+}
+const KT_S = 0.92, KT_HIT = 200, KT_LEN = 640; let ktRaf = 0;
+function ktTint(im, c) { const k = document.createElement('canvas'); k.width = im.naturalWidth; k.height = im.naturalHeight; const g = k.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = c; g.fillRect(0, 0, k.width, k.height); return k; }
+function ktLoad(f) { if (!f || f.ld) return; f.ld = 1; for (const p of f.e2 ? ['body', 'arm', 'arm2'] : ['body', 'arm']) { const im = new Image(); im.onload = () => { f[p] = {n: im, white: ktTint(im, '#fff'), red: ktTint(im, '#ff2020'), dark: ktTint(im, '#140c1c')}; const c = $('#ktHomeCv'); if (c) c.dataset.d = ''; }; im.src = `kt/${f.n}_${p}.webp`; } }
+ktLoad(KT_ME); ktLoad(KT_FOES[0]); // the others load one round ahead
+const ktBg = {};
+// five stages, a new one every two rounds: sunset pier, neon street, shrine, arcade, dojo
+function ktStage(W, n = 0) { // pixel backdrop, drawn once at a quarter of the size
+  const id = W + '/' + n; if (ktBg[id]) return ktBg[id]; if (n) return ktBg[id] = ktStages[n](W); const c = document.createElement('canvas'), H = 128; c.width = W; c.height = H; const x = c.getContext('2d'), m = W >> 1;
+  ['#2b1b4d', '#41225c', '#57296b', '#943a6d', '#d85a5a', '#f59a56'].forEach((k, i) => { x.fillStyle = k; x.fillRect(0, i * 18, W, 19); });
   x.fillStyle = '#ffe08a'; for (let y = -28; y <= 28; y++) { const w = Math.floor(Math.sqrt(784 - y * y)); if (y < 6 || y % 4) x.fillRect(m - w, 46 + y, w * 2, 1); }
   x.fillStyle = '#3a2058'; for (let i = 0; i < W; i += 2) { const h = 8 + Math.abs((i * 7 % 90) - 45) / 4 + Math.abs((i * 3 % 50) - 25) / 5 | 0; x.fillRect(i, 104 - h, 2, h); }
-  x.fillStyle = '#6b3a2e'; x.fillRect(0, 104, W, H - 104); x.fillStyle = '#8f5238'; x.fillRect(0, 104, W, 2); x.fillStyle = '#4f2822'; for (let y = 110; y < H; y += 6) x.fillRect(0, y, W, 1);
+  x.fillStyle = '#6b3a2e'; x.fillRect(0, 104, W, 24); x.fillStyle = '#8f5238'; x.fillRect(0, 104, W, 2); x.fillStyle = '#4f2822'; for (let y = 110; y < H; y += 6) x.fillRect(0, y, W, 1);
+  return ktBg[id] = c;
 }
-function ktDim(im) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(26,16,40,.72)'; g.fillRect(0, 0, 128, 128); return c; }
-function ktDraw(cv, over) {
-  const x = cv.getContext('2d'), W = cv.width, H = cv.height; x.imageSmoothingEnabled = false; ktStage(x, W, H);
-  KT_IMG.forEach((im, w) => { if (!im.complete || !im.naturalWidth) return; const lost = over && (over === 'win') === (w === 1);
-    x.save(); if (w) { x.translate(W, 0); x.scale(-1, 1); } x.drawImage(lost ? ktDim(im) : im, 0, H - 128); x.restore(); });
+const ktStages = [0, W => { // neon street at night
+  const [c, x, m, R] = ktPix(W); ['#0d0b2b', '#171040', '#261456', '#3d1a6b', '#5a2280'].forEach((k, i) => R(k, 0, i * 20, W, 21));
+  for (let i = 0; i < 40; i++) R('#b9a8ff', ktR(i) * W | 0, ktR(i + 50) * 46 | 0, 1, 1);
+  for (let i = 0, X = -6; X < W; i++) { const w = 16 + (ktR(i + 3) * 14 | 0), h = 46 + (ktR(i + 9) * 44 | 0); R(i % 2 ? '#140c30' : '#1c1140', X, 106 - h, w, h); for (let y = 110 - h; y < 100; y += 5) for (let q = X + 3; q < X + w - 3; q += 4) if (ktR(q * 7 + y) > .52) R(ktR(q + y * 3) > .5 ? '#ffd86b' : '#5fe0ff', q, y, 2, 2); X += w + 1; }
+  const sign = (X, Y, w, h, k, t, z) => { R('#0a0618', X - 1, Y - 1, w + 2, h + 2); R(k, X, Y, w, h); R('#160a26', X + 2, Y + 2, w - 4, h - 4); [...t].forEach((ch, i) => ktTxt(x, ch, z, k, X + w / 2, Y + 3 + i * (z + 2))); };
+  sign(m - 32, 10, 18, 62, '#ff4fa0', 'カラオケ', 12); sign(m + 8, 12, 24, 26, '#4ff0ff', '拳', 18); sign(m - 104, 8, 24, 26, '#ffd23f', '酒', 18); sign(m + 88, 6, 18, 48, '#7dff7a', 'ネオン', 12);
+  R('#171030', 0, 104, W, 24); R('#3b2a66', 0, 104, W, 1); for (let i = 0; i < 46; i++) { const X = ktR(i + 200) * W | 0, k = ['#ff4fa0', '#4ff0ff', '#ffd23f', '#7a4fd0'][i % 4]; x.globalAlpha = .55; R(k, X, 106 + (ktR(i + 300) * 20 | 0), 5 + ktR(i) * 10 | 0, 1); } x.globalAlpha = 1;
+  return c;
+}, W => { // shrine gate, Fuji and cherry trees
+  const [c, x, m, R] = ktPix(W); ['#4aa8d8', '#74c2e2', '#a5d9e8', '#f6cfd8', '#ffb3c0', '#ff9fae'].forEach((k, i) => R(k, 0, i * 17, W, 18));
+  for (let y = 0; y < 56; y++) { const w = 10 + y * 1.55 | 0; R('#5a6aa8', m - w, 44 + y, w * 2, 1); R('#4a578f', m + w * .25 | 0, 44 + y, w * .75 | 0, 1); if (y < 20) { const j = y > 12 ? (y - 12) * 2 : 0; R('#ffffff', m - w + j, 44 + y, w * 2 - j * 2.4 | 0, 1); R('#cfdcf2', m + w * .3 | 0, 44 + y, Math.max(0, w * .7 - j * 1.4) | 0, 1); } }
+  for (let i = 0; i < W; i += 2) { const h = 10 + ktR(i >> 2) * 8 | 0; R('#2f6b58', i, 100 - h, 2, h + 5); }
+  R('#8a1f22', m - 43, 22, 9, 82); R('#d8392f', m - 43, 22, 6, 82); R('#8a1f22', m + 34, 22, 9, 82); R('#d8392f', m + 34, 22, 6, 82); R('#2a1420', m - 44, 98, 11, 6); R('#2a1420', m + 33, 98, 11, 6);
+  R('#d8392f', m - 52, 32, 104, 6); R('#8a1f22', m - 52, 37, 104, 2); R('#d8392f', m - 60, 13, 120, 8); R('#2a1420', m - 64, 9, 128, 5); R('#2a1420', m - 67, 7, 10, 4); R('#2a1420', m + 57, 7, 10, 4); R('#8a1f22', m - 60, 20, 120, 2); R('#2a1420', m - 8, 20, 16, 14); R('#ffd86b', m - 7, 21, 14, 12); ktTxt(x, '神', 11, '#2a1420', m, 21);
+  for (const d of [-1, 1]) { const X0 = d < 0 ? 0 : W; for (let i = 0; i < 24; i++) R('#4a2a30', X0 + d * -i * 2 - 1, 14 + i * .8 | 0, 3, 3); for (let i = 0; i < 70; i++) { const a = ktR(i + (d > 0 ? 90 : 0)), b = ktR(i + 40); R(['#ff8fb4', '#ffc1d6', '#ffe3ec', '#e8648f'][i % 4], X0 - d * (a * 62) | 0, b * (34 - a * 14) | 0, 5, 4); } }
+  R('#b9ad9c', 0, 104, W, 24); R('#e0d6c4', 0, 104, W, 2); for (let y = 0; y < 3; y++) { R('#8d8274', 0, 110 + y * 7, W, 1); for (let X = y % 2 * 10; X < W; X += 22) R('#8d8274', X, 104 + y * 7, 1, 7); } for (let i = 0; i < 30; i++) R('#ffc1d6', ktR(i + 11) * W | 0, 106 + ktR(i + 60) * 20 | 0, 2, 1);
+  return c;
+}, W => { // games arcade
+  const [c, x, m, R] = ktPix(W); R('#150a2c', 0, 0, W, 128); for (let X = 0; X < W; X += 16) R('#1e1040', X, 0, 1, 104); for (let y = 12; y < 104; y += 16) R('#1e1040', 0, y, W, 1);
+  R('#ff3fa4', 0, 4, W, 1); R('#39e6ff', 0, 8, W, 1);
+  const cab = (X, k, i) => { R('#0b0618', X - 1, 47, 30, 58); R(k, X, 48, 28, 56); R('#0b0618', X + 2, 50, 24, 8); R('#ffe08a', X + 3, 51, 22, 6); R('#0b0618', X + 3, 61, 22, 20); R('#10264a', X + 4, 62, 20, 18); R('#221238', X + 1, 83, 26, 6); R('#ff4f4f', X + 5, 84, 3, 3); R('#4fff8a', X + 14, 84, 3, 3); R('#ffd23f', X + 20, 84, 3, 3); R('#120824', X + 4, 92, 20, 12);
+    if (i % 3 === 0) { for (let q = 0; q < 4; q++) R('#7dff7a', X + 6 + q * 4, 65, 3, 2); R('#39e6ff', X + 12, 76, 4, 2); } else if (i % 3 === 1) { R('#ffd23f', X + 7, 67, 6, 6); R('#150a2c', X + 10, 69, 3, 2); for (let q = 0; q < 3; q++) R('#fff', X + 15 + q * 3, 70, 1, 1); } else { R('#ff3fa4', X + 6, 70, 4, 8); R('#39e6ff', X + 17, 70, 4, 8); R('#fff', X + 12, 64, 3, 1); } };
+  ['#b3287a', '#2f6fd0', '#e07a1f', '#2f9f6a', '#7a3fd0', '#c93030', '#2f8fb0', '#b3287a', '#d0a020'].forEach((k, i) => cab(m - 142 + i * 32, k, i));
+  R('#05030d', m - 37, 13, 74, 26); R('#ff3fa4', m - 36, 14, 72, 24); R('#1a0b30', m - 34, 16, 68, 20); ktTxt(x, 'ゲーム', 18, '#39e6ff', m, 17);
+  R('#24103f', 0, 104, W, 24); for (let y = 0; y < 4; y++) for (let X = 0; X < W; X += 12) if ((X / 12 + y) % 2 < 1) R('#4a1f6e', X, 104 + y * 6, 12, 6); R('#ff3fa4', 0, 104, W, 1);
+  return c;
+}, W => { // dojo with a moon window
+  const [c, x, m, R] = ktPix(W); R('#5a3320', 0, 0, W, 104); for (let y = 0; y < 104; y += 8) R('#4b2919', 0, y, W, 1);
+  for (let y = -39; y <= 39; y++) { const w = Math.sqrt(1521 - y * y) | 0; R('#24120c', m - w, 52 + y, w * 2, 1); } for (let y = -36; y <= 36; y++) { const w = Math.sqrt(1296 - y * y) | 0; R(y < -8 ? '#0c1236' : y < 14 ? '#162050' : '#24306b', m - w, 52 + y, w * 2, 1); }
+  for (let y = -15; y <= 15; y++) { const w = Math.sqrt(225 - y * y) | 0; R('#fff4cf', m - 4 - w, 42 + y, w * 2, 1); } R('#e8d6a0', m - 11, 37, 5, 4); R('#e8d6a0', m, 46, 6, 4);
+  for (let y = 0; y < 26; y++) { const lim = Math.sqrt(1296 - (y + 10) ** 2) | 0, w = Math.min(lim, 4 + y * 1.5) | 0; R('#0a0d24', m - w + 6, 62 + y, Math.max(0, Math.min(w + lim - 6, w * 2)) | 0, 1); }
+  for (const d of [-1, 1]) { const X = m + d * 84 - 34; R('#24120c', X, 14, 68, 84); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) R(j < 2 ? '#f0dfb8' : '#e2c893', X + 3 + i * 16, 17 + j * 20, 14, 18); }
+  for (const d of [-1, 1]) { const X = m + d * 46; R('#2a1420', X - 1, 0, 2, 12); R('#2a1420', X - 6, 11, 12, 2); R('#ffb84f', X - 7, 13, 14, 16); R('#ffe9a8', X - 4, 15, 7, 11); R('#2a1420', X - 6, 29, 12, 2); }
+  R('#2d160e', 0, 0, W, 5); R('#8a5230', 0, 5, W, 2); R('#b9a85e', 0, 104, W, 24); R('#d6c67c', 0, 104, W, 2); for (let X = m % 44; X < W; X += 44) R('#3c5a34', X, 104, 2, 24); R('#3c5a34', 0, 115, W, 1); for (let i = 0; i < 60; i++) R('#a3924c', ktR(i + 5) * W | 0, 107 + ktR(i + 77) * 20 | 0, 5, 1);
+  return c;
+}];
+function ktPix(W) { const c = document.createElement('canvas'); c.width = W; c.height = 128; const x = c.getContext('2d'); return [c, x, W >> 1, (k, a, b, w, h) => { x.fillStyle = k; x.fillRect(Math.round(a), Math.round(b), w, h); }]; }
+function ktTxt(x, t, z, k, X, Y) { // text without soft edges, centred on X, top at Y
+  const c = document.createElement('canvas'), w = c.width = Math.ceil(z * t.length + 4), h = c.height = z + 6, g = c.getContext('2d', {willReadFrequently: true}); g.font = `${z > 15 && !/[ァ-ヶ]/.test(t) ? 400 : 800} ${z}px "Hiragino Sans","Noto Sans JP","Zen Maru Gothic",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#fff'; g.fillText(t, w / 2, 2);
+  const d = g.getImageData(0, 0, w, h).data; x.fillStyle = k; for (let i = 3, n = 0; i < d.length; i += 4, n++) if (d[i] > 115) x.fillRect(Math.round(X - w / 2) + n % w, Math.round(Y) - 1 + (n / w | 0), 1, 1);
 }
-function ktPaint() { if (KT) ktDraw($('#ktCv'), KT.over); }
-function ktHome() { const cv = $('#ktHomeCv'); if (!cv.clientHeight) return; const w = Math.round(128 * cv.clientWidth / cv.clientHeight); if (cv.dataset.d === String(w)) return; cv.width = w; ktDraw(cv, ''); cv.dataset.d = w; }
+function ktAir(x, W, n, ts) { // what moves in the stage: rain, petals, screens, embers
+  const R = (k, a, b, w, h) => { x.fillStyle = k; x.fillRect(Math.round(a / 4) * 4, Math.round(b / 4) * 4, w, h); };
+  if (n === 1) { x.globalAlpha = .4; for (let i = 0; i < 34; i++) { const k = (ts / 620 + ktR(i)) % 1; R('#a9c8ff', ktR(i + 30) * (W + 120) - k * 90, k * 470 - 30, 4, 24); } x.globalAlpha = Math.sin(ts / 90) > .93 ? .55 : 0; R('#0d0b2b', W / 2 - 120, 72, 72, 192); }
+  if (n === 2) for (let i = 0; i < 20; i++) { const k = (ts / (5200 + ktR(i) * 3000) + ktR(i + 9)) % 1; x.globalAlpha = .95; R(i % 2 ? '#ffd3e1' : '#ff8fb4', ktR(i + 20) * (W + 200) - k * 260 + Math.sin(ts / 600 + i) * 24, k * 520 - 20, 8, i % 3 ? 8 : 4); }
+  if (n === 3) { for (let i = 0; i < 9; i++) if (ktR(i + Math.floor(ts / 160) * 3) > .6) { x.globalAlpha = .28; R(['#39e6ff', '#ff3fa4', '#ffd23f'][i % 3], W / 2 - 552 + i * 128, 248, 80, 72); } x.globalAlpha = Math.sin(ts / 700) > .8 && Math.sin(ts / 45) > 0 ? .5 : 0; R('#150a2c', W / 2 - 136, 64, 272, 80); }
+  if (n === 4) { x.globalAlpha = .16 + .07 * Math.sin(ts / 170); for (const d of [-184, 184]) for (const q of [60, 40]) { x.fillStyle = '#ffb84f'; x.beginPath(); x.arc(W / 2 + d, 84, q, 0, 7); x.fill(); } for (let i = 0; i < 12; i++) { const k = (ts / 4200 + ktR(i + 3)) % 1; x.globalAlpha = .8 * (1 - k); R('#ffb84f', W / 2 - 420 + ktR(i + 13) * 840 + Math.sin(ts / 500 + i) * 18, 420 - k * 380, 4, 4); } }
+  x.globalAlpha = 1;
+}
+const ktMix = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k)), ktOut = k => 1 - (1 - Math.max(0, Math.min(1, k))) ** 3;
+// keyframes: [ms, forward px, lift, lean deg, arm deg, arm stretch]. Jab for kana, uppercut for a translated kanji.
+const KT_MV = {jab: [[0, 0, 0, 0, 0, 1], [125, -34, 0, -5, -20, .96], [KT_HIT, 150, 0, 5, 52, 1.14], [300, 158, 0, 6, 54, 1.14], [KT_LEN, 0, 0, 0, 0, 1]],
+  upper: [[0, 0, 0, 0, 0, 1], [130, -20, -26, 6, 88, 1], [KT_HIT, 262, 12, -2, 10, 1.1], [330, 268, 18, -5, -4, 1.12], [KT_LEN, 0, 0, 0, 0, 1]]};
+function ktKey(K, t) { let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = (t - a[0]) / (b[0] - a[0]), e = i === 2 ? k * k : ktOut(k); return a.map((v, n) => ktMix(v, b[n], e)); }
+// wounds of the hero: a growing set of marks painted on the body, n = 0..8. Places (px of the sprite): eye, cheek, nose, mouth, brow, chest, coat
+const KT_HURT = {hero: {eye: [262, 152], cheek: [246, 180], nose: [299, 176], mouth: [292, 203], brow: [296, 112], chest: [232, 262], coat: [330, 300]}, hero2: {eye: [338, 172], cheek: [262, 208], nose: [306, 196], mouth: [298, 222], brow: [300, 136], chest: [238, 285], coat: [168, 262], glass: 1}, suit: {eye: [268, 134], cheek: [250, 166], nose: [298, 158], mouth: [296, 192], brow: [300, 100], chest: [214, 270], coat: [300, 330]}};
+function ktHurt(f, n) {
+  if (!n || !KT_HURT[f.n]) return f.body.n; f.hurt = f.hurt || {}; if (f.hurt[n]) return f.hurt[n];
+  const im = f.body.n, c = document.createElement('canvas'), M = KT_HURT[f.n]; c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.lineCap = 'round'; x.lineJoin = 'round';
+  const bruise = ([X, Y], a, b, q = .62) => { for (const [z, k] of [[1, '#8a2a5a'], [.72, '#5a1f5e'], [.4, '#3a1440']]) { x.globalAlpha = q * (z === 1 ? .6 : .7); x.fillStyle = k; x.beginPath(); x.ellipse(X, Y, a * z, b * z, .2, 0, 7); x.fill(); } x.globalAlpha = 1; };
+  const line = (p, w, k) => { x.strokeStyle = k; x.lineWidth = w; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+  const cut = ([X, Y], dx, dy, w = 5) => { const p = [[X, Y], [X + dx * .5 + 2, Y + dy * .5 - 2], [X + dx, Y + dy]]; line(p, w + 4, '#5a0c14'); line(p, w, '#e0242e'); }, drip = ([X, Y], l, b = 3) => { const p = [[X, Y], [X + b, Y + l * .5], [X + b * .6, Y + l]]; line(p, 8, '#6a0d16'); line(p, 5, '#d81f2c'); };
+  const marks = [
+    () => { bruise(M.cheek, 21, 15, .5); cut([M.cheek[0] - 15, M.cheek[1] - 6], 30, 11); cut([M.cheek[0] - 10, M.cheek[1] + 7], 21, 8, 3); },
+    () => drip(M.nose, 17),
+    () => { if (M.glass) { const [X, Y] = M.eye; for (const [a, b] of [[-19, -10], [15, -13], [13, 12], [-12, 14], [-3, -17]]) line([[X, Y], [X + a * .55 + 2, Y + b * .5], [X + a, Y + b]], 2.5, '#f2f6ff'); } else bruise(M.eye, 25, 18); },
+    () => { drip([M.brow[0] + 14, M.brow[1] + 4], 22, 2); cut([M.brow[0] - 8, M.brow[1] - 14], 23, 19, 4); },
+    () => drip(M.mouth, 24, -4),
+    () => { bruise(M.chest, 27, 19, .55); cut([M.chest[0] - 25, M.chest[1] - 13], 46, 25, 6); cut([M.chest[0] - 25, M.chest[1] + 5], 36, 20, 4); },
+    () => { const [X, Y] = M.coat; for (const [a, b, l] of [[0, 0, 44], [13, 25, 36], [-9, 46, 30]]) { x.fillStyle = '#1c0f14'; x.beginPath(); x.moveTo(X + a - l / 2 - 4, Y + b + 11); x.lineTo(X + a + 3, Y + b - 9); x.lineTo(X + a + l / 2 + 4, Y + b - 14); x.lineTo(X + a + 6, Y + b + 9); x.fill(); x.fillStyle = '#e39a68'; x.beginPath(); x.moveTo(X + a - l / 2 + 2, Y + b + 8); x.lineTo(X + a + 2, Y + b - 5); x.lineTo(X + a + l / 2 - 1, Y + b - 11); x.lineTo(X + a + 4, Y + b + 5); x.fill(); cut([X + a - 4, Y + b + 2], 10, -5, 2); } },
+    () => { bruise([M.mouth[0] - 36, M.mouth[1] + 6], 19, 14); drip([M.cheek[0] + 2, M.cheek[1] + 6], 26, 4); cut([M.chest[0] + 6, M.chest[1] + 32], 24, -15, 4); }];
+  marks.slice(0, n).forEach(q => q()); return f.hurt[n] = c;
+}
+function ktFighter(x, f, o) {
+  const d = f.d; if (!f.body || !f.arm || f.e2 && !f.arm2) return;
+  const px = f.x + f.w * KT_S / 2, py = 552;
+  x.save(); x.translate(px + d * o.x + (o.off || 0), py - o.y); x.rotate(d * o.rot * Math.PI / 180); x.scale(KT_S, KT_S * (o.sy || 1)); x.translate(-f.w / 2, -f.h);
+  const limb = (im, e, deg, st) => { x.save(); x.translate(e[0], e[1]); x.rotate(d * deg * Math.PI / 180); x.scale(1, st); x.drawImage(im, -e[0], -e[1]); x.restore(); };
+  const put = (k, al) => { x.globalAlpha = al; x.drawImage(k === 'n' ? ktHurt(f, o.hurt) : f.body[k], 0, 0);
+    if (f.e2) { const q = o.arm2 === undefined ? o.arm * .6 : o.arm2; if (o.trail && k === 'n') for (const i of [3, 2, 1]) { x.globalAlpha = .34 - i * .08; limb(f.arm2.white, f.e2, q - i * 15, 1); } x.globalAlpha = al; limb(f.arm2[k], f.e2, q, 1); }
+    limb(f.arm[k], f.e, o.arm, o.st || 1); };
+  put('n', 1); if (o.white) put('white', o.white); if (o.red) put('red', o.red); if (o.dark) put('dark', o.dark);
+  x.restore(); x.globalAlpha = 1;
+}
+function ktBoom(x, X, Y, t, big) { // star flash, then flying chunks
+  const k = t / 330; if (k < 0 || k > 1) return; const R = (big ? 130 : 95) * (0.55 + 0.45 * ktOut(k * 2)), px = 4;
+  if (k < .42) for (const [r, c] of [[R, '#ff7a2e'], [R * .72, '#ffe08a'], [R * .42, '#fff']]) { x.fillStyle = c; x.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * 6.283 + .2, q = i % 2 ? r * .42 : r * (i % 4 ? .8 : 1); x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.fill(); }
+  for (let i = 0; i < (big ? 22 : 14); i++) { const a = i * 2.4, v = 90 + (i * 53 % 130), s = Math.round((1 - k) * (i % 3 ? 4 : 6)) * px; if (s < 2) continue;
+    x.fillStyle = ['#fff', '#ffe08a', '#ff7a2e'][i % 3]; x.fillRect(Math.round((X + Math.cos(a) * v * ktOut(k)) / px) * px - s / 2, Math.round((Y + Math.sin(a) * v * ktOut(k) + 90 * k * k) / px) * px - s / 2, s, s); }
+}
+function ktDraw(cv, g, ts) {
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height, calm = gReduce.matches || !g, foe = KT_FOES[g && g.stage || 0], me = ktMe(g), inn = g && g.inT ? (ts - g.inT) / 1300 : 1; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
+  const A = g && g.act, t = A ? ts - A.t : 1e9, on = t < KT_LEN, hit = t - KT_HIT, o = [0, 1].map(w => { const s = calm ? 0 : Math.sin(ts / 420 + w * 1.7); return {x: 0, y: 0, rot: 0, arm: s * 2, sy: 1 + s * .006, st: 1}; });
+  if (on) { const a = o[A.who], v = o[1 - A.who];
+    if (!gReduce.matches) { const K = ktKey(((A.who ? foe : me).mv || KT_MV)[A.mv], t); a.x = K[1] + (A.mv === 'upper' && A.who ? Math.max(0, K[1]) * .15 : 0); a.y = K[2]; a.rot = K[3]; a.arm = K[4]; a.st = K[5];
+      if (A.who && foe.e2) { a.arm2 = 0; if (A.mv === 'upper') { a.arm2 = K[4]; a.arm = K[4] * .12; a.trail = t > 145 && t < 290; } }
+      if (hit > 0) { const k = Math.min(1, hit / (KT_LEN - KT_HIT)), p = k < .22 ? ktOut(k / .22) : 1 - ktOut((k - .22) / .78); v.x = -p * (A.mv === 'upper' ? 78 : 56); v.rot = -p * (A.mv === 'upper' ? 10 : 8); v.arm = -p * 24; if (hit < 110) v.off = Math.sin(hit / 9) * 7; } }
+    if (hit > 0) { if (hit < 70) v.white = .85; else v.red = Math.max(0, .55 * (1 - (hit - 70) / 330)); } }
+  if (g && g.hp0) { const lost = Math.max(0, g.hp0 - g.hp - (A && A.who && hit < 0 ? 1 : 0)); o[0].hurt = Math.min(8, Math.ceil(lost / (g.hp0 - 1) * 8)); // wounds show when the blow lands; a battered hero stoops and breathes hard
+    const q = calm ? 0 : o[0].hurt / 8; if (q && !on && !g.over) { o[0].rot -= 2.5 * q; o[0].arm -= 8 * q; o[0].y -= (3 + 3 * Math.sin(ts / 170)) * q * 1.6; o[0].sy -= .012 * q; } }
+  if (inn < .5 && !calm) o[1].x -= 520 * (1 - ktOut(inn * 2)); // the new opponent steps in
+  if (g && g.over) { const L = g.over === 'win' ? 1 : 0, k = (ts - A.t - 380) / 750; // the loser drops out of the fight, the winner pumps the fist
+    if (k > 0) { const l = o[L], q = Math.min(1, k), e = q * q; l.x = -70 * ktOut(q); l.y = -300 * e + (q < 1 ? 0 : 0); l.rot = -20 * ktOut(q); l.arm = 70 * e; l.sy = 1; l.white = 0; l.dark = .62 * e;
+      if (k > .7) { const n = o[1 - L]; n.arm2 = undefined; const b = calm ? 0 : Math.abs(Math.sin(ts / 260)); n.x = n.rot = 0; n.y = b * 12; n.arm = -6 - b * 10; } } }
+  let sx = 0, sy = 0; if (on && hit > 0 && hit < 260 && !gReduce.matches) { const m = (A.mv === 'upper' ? 20 : 13) * (1 - hit / 260); sx = Math.round(Math.sin(hit / 11) * m); sy = Math.round(Math.cos(hit / 8) * m * .6); }
+  x.imageSmoothingEnabled = false; const bn = Math.min(4, (g && g.stage || 0) >> 1); x.drawImage(ktStage(Math.ceil(W / 4), bn), sx / 2 - 12, sy / 2 - 6, W + 24, H + 12); if (!calm) ktAir(x, W, bn, ts); x.imageSmoothingEnabled = true;
+  x.save(); x.translate(sx, sy);
+  for (const w of A && A.who === 0 ? [1, 0] : [0, 1]) { x.save(); if (w) x.translate(W - 1024, 0); ktFighter(x, w ? foe : me, o[w]); x.restore(); }
+  if (g && g.stage >= KT_EVO && !calm && g.over !== 'lose') { x.save(); x.scale(4, 4); const n = Math.floor(ts / 85), mx = (270 + o[0].x) / 4, my = (290 - o[0].y) / 4; // sparks of the awakened form
+    for (let i = 0; i < 3; i++) { const z = n * 13 + i * 31; if (ktR(z) < .45) continue; const a = ktR(z + 1) * 6.2832, R = 44 + ktR(z + 2) * 14, X = mx + Math.cos(a) * R, Y = my + Math.sin(a) * R, q = a + 1 + ktR(z + 3), l = 12 + ktR(z + 4) * 22; ktBolt(x, X, Y, X + Math.cos(q) * l, Y + Math.sin(q) * l, z, 10, '#ffb02e', 2); ktBolt(x, X, Y, X + Math.cos(q) * l, Y + Math.sin(q) * l, z, 10, '#fffbe0', 1); }
+    if (on && !A.who && hit > 0 && hit < 300) for (let i = 0; i < 4; i++) { const z = n * 7 + i * 17, a = i * 1.57 + ktR(z) * 1.2, l = 30 + ktR(z + 1) * 30, X = foe.face[0] / 4, Y = foe.face[1] / 4; ktBolt(x, X, Y, X + Math.cos(a) * l, Y + Math.sin(a) * l, z, 16, '#ffe08a', 2); ktBolt(x, X, Y, X + Math.cos(a) * l, Y + Math.sin(a) * l, z, 16, '#fff', 1); }
+    x.restore(); }
+  if (g && !g.over && g.left <= 6 && !calm && !foe.bot) { // a tired human sweats
+    for (let i = 0; i < 4; i++) { const k = (ts / 1100 + i / 4) % 1; x.globalAlpha = 1 - k; x.fillStyle = i % 2 ? '#8fdcf5' : '#e8fbff'; x.fillRect(Math.round((690 + i * 52 + (i - 1.5) * 34 * k) / 4) * 4, Math.round((80 + (i % 2) * 22 - 50 * k + 110 * k * k) / 4) * 4, 8, 12); } x.globalAlpha = 1; }
+  if (g && !g.over && g.left <= 6 && !calm && foe.bot) { // a badly damaged machine spits sparks and smoke from the shoulder
+    for (let i = 0; i < 5; i++) { const k = (ts / 1500 + i / 5) % 1; x.globalAlpha = .4 * (1 - k); x.fillStyle = '#b9b2c8'; const s = 12 + 28 * k; x.fillRect(Math.round((905 + Math.sin(i * 9 + k * 4) * 22) / 4) * 4, Math.round((196 - k * 170) / 4) * 4, s, s); } x.globalAlpha = 1;
+    if (Math.sin(ts / 130) > .55) for (let i = 0; i < 6; i++) { x.fillStyle = i % 2 ? '#ffe08a' : '#ff7a2e'; x.fillRect(890 + (i * 37 + (ts / 40 | 0) * 23) % 70, 200 + (i * 53 + (ts / 40 | 0) * 31) % 70, 8, 8); } }
+  if (on && hit > 0) { const [X, Y] = (A.who ? me : foe).face; ktBoom(x, X, Y, hit, A.mv === 'upper');
+    const k = hit / (KT_LEN - KT_HIT); x.globalAlpha = Math.min(1, 2 - 2 * k); x.font = '44px "Press Start 2P", monospace'; x.textAlign = 'center'; x.lineWidth = 12; x.strokeStyle = '#140c1c'; x.fillStyle = A.ar ? '#7fd0ff' : A.who ? '#ff5a5a' : '#ffe08a'; const Z = Math.max(70, Y - 70 - 60 * ktOut(k)), q = X + (A.who ? -120 : 130); x.strokeText('−1', q, Z); x.fillText('−1', q, Z); x.globalAlpha = 1; }
+  x.restore();
+  if (inn < 1) { x.save(); x.globalAlpha = Math.min(1, (1 - inn) * 4); x.textAlign = 'center'; x.lineWidth = 16; x.strokeStyle = '#140c1c'; x.fillStyle = '#ffe08a'; x.font = '60px "Press Start 2P", monospace'; const q = inn < .6 ? (g.stage === KT_FOES.length - 1 ? 'FINAL BOSS' : `ROUND ${g.stage + 1}`) : 'FIGHT!'; x.strokeText(q, W / 2, 290); x.fillText(q, W / 2, 290); if (g.plus) { x.font = '34px "Press Start 2P", monospace'; x.fillStyle = '#7fd0ff'; x.strokeText('+1 БРОНЯ', W / 2, 350); x.fillText('+1 БРОНЯ', W / 2, 350); } x.restore(); }
+  const low = g && !g.over && g.hp === 1, hurt = on && A.who === 1 && hit > 0 ? .32 * (1 - hit / (KT_LEN - KT_HIT)) : 0, r = Math.max(hurt, low ? (calm ? .25 : .2 + .12 * Math.sin(ts / 260)) : 0);
+  if (r > 0) { const v = x.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .58); v.addColorStop(0, 'rgba(200,0,20,0)'); v.addColorStop(1, `rgba(200,0,20,${r * 1.6 > 1 ? 1 : r * 1.6})`); x.fillStyle = v; x.fillRect(0, 0, W, H); }
+}
+// start a blow now; sound and health bars land together with the fist
+function ktHitBy(who, mv) { const g = KT; g.wait = 0; if (who) g.dmg++; g.act = {who, mv, t: performance.now(), ar: who && g.hp >= 3}; setTimeout(() => { if (KT !== g) return; sfx(who ? 'hurt' : 'hit'); if (mv === 'upper') sfx('zap'); ktHud(); }, KT_HIT); }
+// the rival's attack bar: stands still during the round banner, while a kanji is being translated and while the app is in the background
+let ktPrev = 0;
+function ktTick(ts) {
+  const g = KT, dt = Math.min(250, Math.max(0, ts - ktPrev)); ktPrev = ts; if (!g.lim) return;
+  if (!g.over && !g.ask && ts - g.inT > 1300) g.wait += dt;
+  const k = Math.min(1, g.wait / (g.lim * 1000)), e = $('#ktTime'); e.firstElementChild.style.transform = `scaleX(${g.over ? 0 : 1 - k})`; e.classList.toggle('hot', k > .75);
+  if (k >= 1 && !g.over) { const z = ktCost(); g.hp--; ktHitBy(1, 'jab'); ktSay(`Слишком долго! ${z}`, 'bad'); if (!g.hp) ktEnd('lose'); }
+}
+function ktLoop(ts) { if (!KT || $('#kt').hidden) { ktRaf = 0; return; } ktTick(ts); if (!KT.evo) ktDraw($('#ktCv'), KT, ts); ktRaf = requestAnimationFrame(ktLoop); }
+function ktHome() { const cv = $('#ktHomeCv'); if (!cv.clientHeight || ![KT_ME, KT_FOES[0]].every(f => f.body && f.arm)) return; const w = Math.round(512 * cv.clientWidth / cv.clientHeight); const d = w + ktMe(null).n; if (cv.dataset.d === d) return; cv.width = w; ktDraw(cv, null, 0); cv.dataset.d = d; }
 
 let dunRaf = 0, dunT0 = 0, dunWords = [];
 function dunStart() { const cv = $('#dunCv'); if (cv && cv.clientHeight) { cv.height = 80; cv.width = Math.round(80 * cv.clientWidth / cv.clientHeight); } dunWords = gPool().pool.map(c => c.expr).slice(0, 30); if (!dunRaf) { dunT0 = performance.now(); dunRaf = requestAnimationFrame(dunDraw); } }
@@ -1954,13 +2280,19 @@ document.addEventListener('click', e => {
   if (['pPlay', 'pReplay', 'pSlow', 'pSubs'].includes(b.id)) { playerCmd(b.id); return; }
   if (b.id === 'dlAll') { downloadAll(b); return; }
   if (b.id === 'coinBtn' || b.id === 'shopBtn' || b.id === 'shopBtn2') { rs = null; renderShop(); show('shop'); return; }
+  if (b.dataset.ktwear !== undefined) { ktWear(b.dataset.ktwear); if (!$('#bag').hidden) renderBag(); else { b.textContent = 'Надето ✓'; b.disabled = true; } return; }
+  if (b.id === 'bagBtn') { rs = null; show('bag'); renderBag(); return; }
+  if (b.id === 'bagBack') { renderHome(); show('home'); return; }
+  if (b.id === 'bagShop') { renderShop(); show('shop'); return; }
   if (b.id === 'shopBack') { renderHome(); show('home'); return; }
   if (b.dataset.buy) { buyItem(b.dataset.buy); return; }
   if (b.dataset.give) { giveItem(b.dataset.give); return; }
   if ('wearShop' in b.dataset) { setWear(b.dataset.ch2, b.dataset.wearShop); renderShop(); return; }
   if ('wear' in b.dataset) { setWear(CUR, b.dataset.wear); renderRen(); return; }
   if (b.id === 'gameBtn') { openGame(); return; }
-  if (b.id === 'ktBtn' || b.id === 'ktAgain') { ktNew(); return; }
+  if (b.id === 'ktBtn') { const v = ktSaved(); ktNew(v.stage || 0, v.stage ? v : null); return; }
+  if (b.id === 'ktFirst') { ktSave(null); ktNew(); return; }
+  if (b.id === 'ktAgain') { KT && KT.over === 'lose' ? ktNew(KT.stage, {dmg: KT.dmg, sec: KT.sec, yen: KT.yen, again: 1}) : ktNew(); return; }
   if (b.id === 'ktBack' || b.id === 'ktHomeBtn') { KT = null; renderHome(); show('home'); return; }
   if (b.id === 'ktMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = gMute ? '🔇' : '🔊'; return; }
   if (b.id === 'ktSkip') { ktAnswer(null); return; }
@@ -2038,7 +2370,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-0dab440da9', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-a1a3d60f82', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }
