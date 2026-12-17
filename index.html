@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4efe4,#14120f);--paper:light-dark(#fffdf8,#1e1b17);--ink:light-dark(#1d1a16,#efe8da);--mute:light-dark(#6f675b,#a59c8d);--line:light-dark(#e2d9c8,#352f28);--red:#d23b2a;--red2:light-dark(#b02c1d,#ff7a66);--indigo:light-dark(#22305a,#9db0e6);--soft:light-dark(#f8e5df,#3a1f1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--paper);min-height:44px;padding:8px 16px}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{display:flex;align-items:center;gap:12px;padding:14px 20px;max-width:760px;margin:0 auto}
@@ -26,6 +26,7 @@ header{display:flex;align-items:center;gap:12px;padding:14px 20px;max-width:760p
 header h1{font-size:17px;margin:0;font-weight:700;flex:1}
 .sync{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 @media(max-width:520px){header{flex-wrap:wrap;gap:8px 10px}header h1{white-space:nowrap}.sync{flex:1 1 100%;order:3}}
+@media(max-width:360px){header{padding:12px 14px;gap:8px 6px}.mark{width:34px;height:34px}header h1{font-size:15px}.coins{padding:4px 9px}.glst{top:60px!important}.glst span:nth-child(n+2){display:none}}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block}
 .sync.ok i{background:#3f8f5a}.sync.warn i{background:#d9a21b}
 main{max-width:760px;margin:0 auto;padding:0 16px 48px}
@@ -50,7 +51,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:stretch}
 .bars i{display:block;background:var(--indigo);border-radius:3px 3px 0 0;min-height:2px}
 .bars i.a{background:var(--red);border-radius:0}
-.bars small{font-size:11px;color:var(--mute);text-align:center;margin-top:3px}
+.bars small{white-space:nowrap;letter-spacing:-.02em;font-size:11px;color:var(--mute);text-align:center;margin-top:3px}
 .prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -59,8 +60,9 @@ main{max-width:760px;margin:0 auto;padding:0 16px 48px}
 .top{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .top .prog{flex:1}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center;min-height:360px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.card>*{max-width:100%}
 .tag{font-size:12px;color:var(--mute);letter-spacing:.02em}
-.big{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:800;font-size:clamp(48px,12vw,76px);line-height:1.15;margin:14px 0 4px}
+.big{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:800;font-size:min(clamp(48px,12vw,76px),calc((min(100vw,760px) - 80px)/var(--n,1)));line-height:1.15;margin:14px 0 4px}
 .reading{color:var(--red2);font-size:26px;font-weight:500}
 .meaning{font-size:22px;font-weight:500}
 .sent{font-size:clamp(20px,4.6vw,26px);line-height:2.1;margin-top:4px}
@@ -136,7 +138,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .cc.legend{border:3px solid transparent;background:linear-gradient(#0d0d10,#0d0d10) padding-box,linear-gradient(135deg,#fff3b0,#f5c542,#b8860b,#fff3b0,#f5c542) border-box;box-shadow:0 0 26px rgba(245,197,66,.7)}.cc.legend .rar{background:linear-gradient(90deg,#b8860b,#f5c542);color:#2a1d00}
 .cc.legend:before{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);pointer-events:none;z-index:2}
 .cc.epic:after,.cc.legend:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%)}
-.cc.locked{color:var(--mute);border:2px dashed var(--line);box-shadow:none;background:#16161b;justify-content:center}.cc.locked b,.cc.locked small{position:relative;color:#cfcfd6}.cc.locked .em{flex:0;margin-bottom:6px;color:#fff}.cc.locked{padding:0 6px 10px}
+.cc.locked{color:var(--mute);border:2px dashed var(--line);box-shadow:none;background:#16161b;justify-content:center}.cc.locked b,.cc.locked small{position:relative;color:#cfcfd6}.cc.locked .em{flex:0;margin:16px 0 6px;color:#fff}@media(max-width:360px){.cc .rar{font-size:9px;padding:2px 5px}}.cc.locked{padding:0 6px 10px}
 .cc .sil{filter:blur(9px) brightness(.4) saturate(.5);transform:scale(1.15)}
 .cc.locked.rare{border-color:#5aa9ff}.cc.locked.epic{border-color:#b27bff}.cc.locked.legend{border:2px dashed #f5c542;background:#16161b}.cc.locked:before,.cc.locked:after{display:none}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -163,7 +165,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .renh img{width:120px;height:100%;min-height:150px;object-fit:cover;object-position:top;display:block}
 .renh div{padding:18px;display:grid;gap:8px;align-content:center}.renh h3{margin:0;font-family:"Shippori Mincho",serif;font-size:24px}
 .renh p{margin:0;color:#b9bcc4;font-size:15px}.renh button{justify-self:start;background:#eee;color:#15171c;border:0;font-weight:700}
-.meter{display:flex;gap:3px}.meter i{flex:1}.meter i{height:8px;border-radius:4px;background:rgba(127,127,127,.3)}
+.meter,.renh .meter{display:flex;gap:3px;padding:0}.meter i{flex:1}.meter i{height:8px;border-radius:4px;background:rgba(127,127,127,.3)}
 .meter i.on{background:#e2574c}.meter i.part{background:linear-gradient(90deg,#e2574c var(--p),rgba(127,127,127,.3) var(--p))}
 .renbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;margin-top:12px;align-items:start}
 @media(max-width:640px){.renbox{grid-template-columns:minmax(0,1fr)}.portrait img{aspect-ratio:auto;height:42vh;object-position:center 15%}}
@@ -180,7 +182,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:10px 4px 4px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:center}
 .gal figure.lock{display:grid;place-items:center;color:var(--mute);font-family:"Shippori Mincho",serif;font-size:28px}
-.gal figure.lock figcaption{color:var(--mute);background:none}
+.gal figure.lock{place-items:start center;padding-top:14%;line-height:1.1}.gal figure.lock figcaption{color:var(--mute);background:none;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.3;padding:0 2px 6px}@media(max-width:520px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rq{display:grid;gap:10px}.plus{font-weight:700;color:#e2574c}
 .gramh{background:#2a1f3a;color:#f1ecf7;border-radius:22px;padding:22px;display:grid;gap:12px;margin-top:14px;position:relative;overflow:hidden}
 .gramh:after{content:"文法";position:absolute;right:-4px;bottom:-30px;font-family:"Shippori Mincho",serif;font-weight:800;font-size:110px;line-height:1;color:rgba(255,255,255,.07);pointer-events:none}
@@ -189,9 +191,11 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .glist{display:grid;gap:10px;margin-top:12px}
 .gitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px}
 .gitem .gj{font-family:"Shippori Mincho",serif;font-size:22px;min-width:64px}.gitem small{display:block;color:var(--mute);font-size:13px}
+.gitem .mnn{min-width:30px;text-align:center}.gitem.gr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.gitem.gr .gj{min-width:0;font-size:20px;line-height:1.4}.gitem.gr .gj{grid-area:1/1}.gitem.gr .gs{grid-area:1/2;align-self:start;line-height:28px}.gitem.gr .gtx{grid-column:1/-1}.gitem b{line-height:1.4}.gitem small{line-height:1.5;margin-top:2px}
 .gitem .gs{font-size:13px;color:var(--mute);white-space:nowrap}.gitem.done .gs{color:light-dark(#22603a,#9fd8b0);font-weight:700}
 .expl2{display:grid;gap:12px}.expl2 p{margin:0;line-height:1.6}
 .expl2 table{border-collapse:collapse;width:100%;font-size:15px}.expl2 td,.expl2 th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.lng,.sent,.opts button{word-break:normal}.expl2 p ruby,.expl2 td ruby{line-height:1}.expl2 p:has(ruby){line-height:1.9}@media(max-width:520px){.aone{padding:18px 14px}.expl2 table{font-size:14px}.expl2 td,.expl2 th{padding:6px}}@media(max-width:360px){.expl2 table{font-size:13px}.expl2 td{overflow-wrap:anywhere}}
 .expl2 th{background:light-dark(#efe7f6,#2b2433);font-weight:600}
 .exr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .exr .jl{font-size:21px;line-height:1.9}.exr .rl{font-size:14px;color:var(--mute)}
@@ -230,6 +234,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .ktgrid button{min-width:0;min-height:0;height:clamp(44px,7.1vh,60px);padding:0;border:0;border-radius:4px;background:#f0e6ff;color:#1b1426;font-size:16px;font-weight:700;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);touch-action:manipulation}
 .ktgrid button.h{background:#ffb3c7}.ktgrid button.k{background:#8fdcf5}.ktgrid button.j{background:#ffe08a}.ktgrid button[lang=ja]{font-family:"Zen Kaku Gothic New",sans-serif;font-size:27px}
 .ktgrid button.long{font-size:12.5px}.ktgrid button.xl{font-size:10.5px;letter-spacing:-.2px}.ktgrid button.sel{outline:4px solid #fff;outline-offset:-1px;background:#c4262e;color:#fff;position:relative;z-index:1}.ktprize{border:3px solid #ffe08a;padding:12px;margin:12px 0;display:grid;justify-items:center;gap:8px;background:#2a1250}.ktprize b{font-family:"Press Start 2P",monospace;font-size:14px;color:#ffe08a}.ktprize img{width:min(210px,60%);animation:ktnu .6s steps(8)}.ktprize p{margin:0;color:#fff}.ktprize button{width:100%}.kskin{display:flex;gap:14px;align-items:center;margin-top:10px;padding:10px;border-radius:14px;border:2px solid #f5c542;background:var(--bg)}.kskin img{width:120px;flex:none;border-radius:10px;background:linear-gradient(#3a1a5e,#b0506a)}.kskin>div{flex:1;display:grid;gap:6px}.kskin p{margin:0;font-size:13px;color:var(--mute)}.kskin.on{outline:3px solid var(--ink);outline-offset:1px}.ktgrid button.nu{animation:ktnu .45s steps(6)}@keyframes ktnu{0%{transform:scaleX(0);filter:brightness(3)}60%{transform:scaleX(1);filter:brightness(2)}}@media(prefers-reduced-motion:reduce){.ktgrid button.nu{animation:none}}.ktgrid button.gone{visibility:hidden}.ktgrid button.bad{background:#5a1420;color:#fff}
+@media(max-width:360px){.ktgrid button{font-size:13px}.ktgrid button.long{font-size:10.5px}.ktgrid button.xl{font-size:9px;letter-spacing:-.4px}}.ktgrid button{white-space:nowrap}
 @media(min-width:700px){.ktbox{max-width:420px}.ktgrid button{height:clamp(44px,6.6vh,62px)}}
 #ktAsk{display:grid;gap:8px;text-align:center;padding:4px 4px 10px}#ktAsk[hidden],#ktGrid[hidden]{display:none}.ktq{font-size:64px;line-height:1.1;font-weight:700;color:#ffe08a}.ktr{font-weight:700;font-size:18px}#ktIn{font-size:18px}#ktForm .start{padding:8px 18px}
 #ktTime{height:8px;margin-top:6px;background:#2a2033;border-radius:2px;overflow:hidden}#ktTime[hidden]{display:none}#ktTime i{display:block;height:100%;background:#ffb02e;transform-origin:left}#ktTime.hot i{background:#ff3b3b}
@@ -245,13 +250,13 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 #gpanel .start{background:#ffd86b;color:#1b1426;box-shadow:0 4px 0 #b8902a;border-radius:4px;font-family:inherit}
 #gpanel button{font-family:inherit;border-radius:4px}#gpanel button:not(.start){background:#2e2440;color:#f0e6ff;border:2px solid #4a3d60}
 .gcenter{text-align:center}.gbig2{font-size:26px;color:#ffd86b}
-.gq2{text-align:center;justify-items:center}.gkan{font-size:64px;line-height:1.1;color:#fff;text-shadow:3px 3px 0 #7b4bb5}
+.gq2{text-align:center;justify-items:center}.gkan{font-size:min(64px,calc((min(100vw,760px) - 76px)/var(--n,1)));line-height:1.1;color:#fff;text-shadow:3px 3px 0 #7b4bb5}
 .gtime{width:100%;height:10px;background:#140c1c;border:2px solid #4a3d60}.gtime i{display:block;height:100%;width:100%;background:#4fd36a}.gtime i.crit{background:#7fe0ff}.gtime i.low{background:#e8434b}
 #gpanel .gin{width:100%}#gpanel .gin input{background:#140c1c;color:#fff;border:2px solid #4a3d60;border-radius:4px;font-family:"Zen Kaku Gothic New",sans-serif}
 .gskip{min-height:36px;padding:4px 14px;font-size:14px}
 .gverd{font-size:17px}.gverd.ok{color:#7fe08a}.gverd.no{color:#ff8a8a}
 .gboons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gboons button{display:grid;gap:2px;padding:10px;text-align:center;min-height:96px}.gboons b{font-size:18px;color:#ffd86b}.gboons small{color:#a898c0}
-@media(max-width:520px){.gboons{grid-template-columns:1fr}.gkan{font-size:52px}}
+@media(max-width:520px){.gboons{grid-template-columns:1fr}.gkan{font-size:min(52px,calc((100vw - 76px)/var(--n,1)))}}
 .gmiss{display:grid;gap:2px;font-size:15px;max-height:200px;overflow:auto}
 .minis{position:absolute;right:20px;top:30px;width:300px;height:150px;pointer-events:none}
 .minis div{position:absolute;top:0;width:98px;height:128px;border-radius:10px;background:#fffdf8;color:#1d1a16;box-shadow:0 8px 20px rgba(0,0,0,.35);display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:8px 6px}
@@ -260,7 +265,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .minis small{font-size:9.5px;color:#8a8170;letter-spacing:.04em}.minis .ln{width:70%;height:2px;background:#d23b2a;margin-top:4px}
 .minis div:before{content:attr(data-n);position:absolute;left:8px;top:6px;font-size:10px;font-weight:700;color:#d23b2a}
 .hero>*:not(.minis){position:relative;z-index:1}.hero .nums{max-width:calc(100% - 330px)}
-@media(max-width:640px){.minis{transform:scale(.5);transform-origin:bottom right;right:14px;top:auto;bottom:112px}.hero .nums{max-width:none}.hero h2{max-width:60%}}
+@media(max-width:640px){.minis{transform:scale(.5);transform-origin:bottom right;right:14px;top:auto;bottom:112px}.hero .nums{max-width:calc(100% - 150px);gap:14px 24px}.hero h2{max-width:60%;font-size:clamp(26px,8vw,32px)}}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .tl{position:relative;overflow:hidden;aspect-ratio:1;border:0;border-radius:22px;padding:0;color:#fff;text-align:left;display:block;width:100%;min-height:0;transition:transform .15s}
 .tl:hover{transform:translateY(-2px)}.tl:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -284,9 +289,9 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .tl-shop{background:#33171c url(shopkeeper.png) center/cover;image-rendering:pixelated;color:#ffe9b0}.tl-shop .tl-ic{text-shadow:0 2px 0 #2b1216,0 0 8px #2b1216}.tl-shop .tlb{background:linear-gradient(transparent,rgba(40,14,8,.8) 55%);color:#fff}
 .tl-ic{position:absolute;left:16px;top:14px;font-size:24px;font-weight:700;display:flex;align-items:baseline;gap:4px}.tl-ic b{font-size:40px;line-height:1}.tl-ic i{font-style:normal;opacity:.7;font-size:18px}
 .tl-gram{background:linear-gradient(160deg,#3b2a55,#1f1630)}.tl-gram:before{content:"文法";position:absolute;right:-6px;top:-20px;font-family:"Shippori Mincho",serif;font-weight:800;font-size:96px;line-height:1;color:rgba(255,255,255,.08)}
-.glst{position:absolute;left:16px;right:16px;top:84px;display:grid;gap:5px;font-size:14px;color:#e6dcf5}.glst span{display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glst em{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.12);flex:none}.glst .ok em{background:#7fd48a;color:#12301a}.glst .nx{color:#fff;font-weight:700}.glst .nx em{background:#c9a6ff;color:#1f1630}
+.glst{position:absolute;left:16px;right:16px;top:84px;display:grid;gap:5px;font-size:14px;color:#e6dcf5}.glst span{display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glst u{text-decoration:none;overflow:hidden;text-overflow:ellipsis}.glst em{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.12);flex:none}.glst .ok em{background:#7fd48a;color:#12301a}.glst .nx{color:#fff;font-weight:700}.glst .nx em{background:#c9a6ff;color:#1f1630}
 .gbar{position:absolute;left:16px;right:16px;top:66px;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}.gbar i{display:block;height:100%;border-radius:3px;background:#c9a6ff}
-@media(max-width:520px){.glst{top:66px;left:12px;font-size:11.5px;gap:3px}.glst span:nth-child(n+3){display:none}.tl-gram .tlb small{display:none}.tlb{padding:10px 12px}.tlb b{font-size:16px}.tlb small{font-size:11.5px;-webkit-line-clamp:2}.tl-ic b{font-size:30px}.gbar{top:54px}.dun-sub{display:none}.dun-go{font-size:10px}}
+@media(max-width:520px){.glst{top:66px;left:12px;font-size:11.5px;gap:3px}.glst span:nth-child(n+3){display:none}.tl-gram .tlb small{display:none}.tlb{padding:10px 12px}.tlb b{font-size:16px}.tlb small{font-size:11.5px;-webkit-line-clamp:2}.tl-ic b{font-size:30px}.gbar{top:54px}.dun-sub{display:none}.dun-go{font-size:10px}.dun-vs{left:63%;top:10px}.dun-t i{position:absolute;left:0;top:calc(clamp(180px,34vw,250px) - 56px);white-space:nowrap}}
 @media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}}}
 
@@ -461,7 +466,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 </main>
 
 <main id="shop" hidden>
-  <div class="top"><button id="shopBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Магазин подарков · 贈り物</h3><span class="muted" id="shopBal"></span></div>
+  <div class="top"><button id="shopBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Магазин · 贈り物</h3><span class="muted" id="shopBal"></span></div>
   <div id="shopBody"></div>
 </main>
 
@@ -512,7 +517,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 <script>
 {
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/〜(?=[^\s<・])/g, '〜\u2060'); // the wave stays with its ending
 let NEW_PER_DAY = (() => { try { return Number(localStorage.getItem('jl-npd')) || 8; } catch (e) { return 8; } })();
 const LS = 'jl-progress-v1';
 const F = window.FSRS;
@@ -819,6 +824,7 @@ function startSession() {
 }
 
 function ansForm(ph) { return `<form class="ansf" id="ansF"><input id="ansIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ru" enterkeyhint="done" placeholder="${esc(ph)}" aria-label="${esc(ph)}"></form>`; }
+const noteOf = c => { const t = String(c.note || '').replace(/^ошибка в тесте(\s*\(N\d\))?:?\s*/i, ''); return t && t[0].toUpperCase() + t.slice(1); };
 const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 function alts(m) { return [...String(m).replace(/\([^)]*\)/g, ' ').split(/[,;\/]/), String(m).replace(/[()]/g, ' ')].map(norm).filter(Boolean); }
 function lev(a, b) {
@@ -850,24 +856,24 @@ function verdictHTML(c, v, t) {
 }
 
 function frontHTML(c) {
-  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.src ? SRC[c.src] : c.deck)}</div><div class="big">${esc(c.expr)}</div><div class="muted">Чтение и значение?</div>${ansForm('Перевод на русский')}`;
+  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.src ? SRC[c.src] : c.deck)}</div><div class="big" style="--n:${c.expr.length}">${esc(c.expr)}</div><div class="muted">Чтение и значение?</div>${ansForm('Перевод на русский')}`;
   if (c.kind === 'listen') return `<div class="tag">Аудирование</div><button class="listen" data-a="${esc(c.sentAudio)}" aria-label="Воспроизвести фразу">▶</button><div class="row"><button class="play" data-a="${esc(c.sentAudio)}" data-r="0.75">Медленнее</button></div><div class="muted" style="margin-top:8px">Что это значит?</div>${ansForm('Перевод фразы на русский')}`;
   return `<div class="tag">Грамматика · заполните пропуск</div><div class="sent" style="margin-top:28px">${c.front}</div><div class="en">${esc(c.en)}</div>`;
 }
 function backHTML(c) {
-  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.src ? SRC[c.src] : c.deck)}</div><div class="big">${esc(c.expr)}</div>
+  if (c.kind === 'read') return `<div class="tag">Слова · ${esc(c.src ? SRC[c.src] : c.deck)}</div><div class="big" style="--n:${c.expr.length}">${esc(c.expr)}</div>
     <div class="reading">${esc(c.reading)}</div><div class="meaning">${esc(c.meaning)}</div>
     <div class="row">${c.wordAudio ? `<button class="play" data-a="${esc(c.wordAudio)}">▶ Слово</button>` : ''}${c.sentAudio ? `<button class="play" data-a="${esc(c.sentAudio)}">▶ Фраза</button>` : ''}</div>
     ${c.sent ? `<hr><div class="sent">${c.sent}</div><div class="en">${esc(c.en)}</div>` : ''}${c.src ? `<div class="muted" style="margin-top:8px;font-size:13px">${esc(c.deck)}</div>` : ''}
     ${c.img ? `<div class="photo"><img src="media/${esc(c.img)}" alt="${esc(c.meaning)}"><small>${esc(c.credit)}</small></div>` : ''}
-    ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`;
+    ${noteOf(c) ? `<div class="note">${esc(noteOf(c))}</div>` : ''}`;
   if (c.kind === 'listen') return `<div class="tag">Аудирование</div><div class="row" style="margin-top:12px"><button class="play" data-a="${esc(c.sentAudio)}">▶ Ещё раз</button><button class="play" data-a="${esc(c.sentAudio)}" data-r="0.75">Медленнее</button></div>
     <div class="sent" style="margin-top:10px">${c.sent}</div><div class="en">${esc(c.en)}</div><hr>
     <div class="meaning">${esc(c.expr)} <span class="reading" style="font-size:20px">${esc(c.reading)}</span></div><div class="muted">${esc(c.meaning)}</div>
     ${c.img ? `<div class="photo"><img src="media/${esc(c.img)}" alt="${esc(c.meaning)}"><small>${esc(c.credit)}</small></div>` : ''}`;
   return `<div class="tag">Грамматика</div><div class="sent" style="margin-top:28px">${c.back}</div><div class="en">${esc(c.en)}</div>
     <div class="row"><button class="play" data-a="${esc(c.audio)}">▶ Фраза</button></div>
-    <div class="pat">${esc(c.pattern)}</div><div class="expl">${esc(c.expl)}</div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`;
+    <div class="pat">${esc(c.pattern)}</div><div class="expl">${esc(c.expl)}</div>${noteOf(c) ? `<div class="note">${esc(noteOf(c))}</div>` : ''}`;
 }
 
 function fmt(ms) {
@@ -951,7 +957,10 @@ function finish() {
   show('done');
 }
 
-const ruby = s => esc(s).replace(/(^|\s)([^\s\[\]]+)\[([^\]]+)\]/g, '$1<ruby>$2<rt>$3</rt></ruby>').replace(/ /g, '');
+const RUBY = /([々〆一-鿿]+)\[([ぁ-んァ-ヶー・\/]+)\]/g; // the reading goes over the kanji only, never over kana before them
+const furi = s => esc(s).replace(RUBY, '<ruby>$1<rt>$2</rt></ruby>'); // Russian text with Japanese inside: keeps its spaces
+// no visible spaces: a line may break where they were, not inside a word and not after the polite お / ご; a long piece breaks by the usual Japanese rules
+const ruby = s => String(s ?? '').replace(/([おご]) (?=[々〆一-鿿])/g, '$1').split(' ').map(w => { const h = furi(w); return w.replace(RUBY, '$1').length > 9 ? `<span class="lng">${h}</span>` : h; }).join('<wbr>');
 const mmss = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
 const QK = ['q', 'blank', 'vocab'];
 const RAR = {3: ['common', 'Обычная'], 6: ['rare', 'Редкая'], 9: ['epic', 'Эпическая'], 12: ['legend', 'Легендарная']};
@@ -1385,7 +1394,7 @@ function gNextFight() { G.mon = gMakeMon(); G.state = 'enter'; gHud(); sfx(G.mon
 function gAsk2() {
   if (!G || G.state === 'dead' || $('#game').hidden) return;
   const w = G.word = gWord(); G.state = 'ask'; G.t0 = performance.now(); G.busy = false;
-  $('#gpanel').innerHTML = `<div class="gp gq2"><div class="gkan" lang="ja">${esc(w.expr)}</div>${ST[w.id] ? '' : `<div class="muted">новое слово · ${esc(w.reading)}</div>`}
+  $('#gpanel').innerHTML = `<div class="gp gq2"><div class="gkan" lang="ja" style="--n:${w.expr.length}">${esc(w.expr)}</div>${ST[w.id] ? '' : `<div class="muted">новое слово · ${esc(w.reading)}</div>`}
     <div class="gtime"><i id="gTbar"></i></div>
     <form id="gForm2" class="gin"><input id="gIn2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ru" enterkeyhint="done" placeholder="Перевод на русский" aria-label="Перевод на русский"><button class="start" style="padding:8px 18px">⚔</button></form>
     <button id="gSkip" class="gskip">Не знаю</button></div>`;
@@ -1406,7 +1415,7 @@ async function gAnswer(typed) {
   const good = v === 'ok' || v === 'close';
   const head = {ok: '✓ Верно', close: '≈ Почти верно — половина урона', no: '✗ Не совпало', skip: '✗ Не знаю', time: '⌛ Время вышло'}[v];
   $('#gpanel').innerHTML = `<div class="gp gq2"><div class="gverd ${good ? 'ok' : 'no'}">${head}${typed && v !== 'ok' ? ` · вы написали: «${esc(typed)}»` : ''}</div>
-    <div class="gkan" lang="ja">${esc(w.expr)}</div><div class="reading">${esc(w.reading)}</div><div class="meaning">${esc(w.meaning)}</div><button id="gCont" class="gskip">Дальше ↵</button></div>`;
+    <div class="gkan" lang="ja" style="--n:${w.expr.length}">${esc(w.expr)}</div><div class="reading">${esc(w.reading)}</div><div class="meaning">${esc(w.meaning)}</div><button id="gCont" class="gskip">Дальше ↵</button></div>`;
   play(w.wordAudio);
   if (good) {
     G.right++;
@@ -1481,7 +1490,7 @@ function renderTiles() {
     $('#gramN').textContent = d; $('#gramN').nextElementSibling.textContent = '/' + n; $('#gramBar').style.width = (d / n * 100) + '%';
     $('#gramSub').textContent = nx ? 'Объяснение, примеры и упражнения' : 'Все уроки пройдены';
     const i0 = Math.max(0, Math.min(GJ.lessons.length - 5, GJ.lessons.indexOf(nx) - 1));
-    $('#gramList').innerHTML = GJ.lessons.slice(i0, i0 + 5).map((x, i) => { const ok = GR[x.id] && GR[x.id].done; return `<span class="${ok ? 'ok' : x === nx ? 'nx' : ''}"><em>${ok ? '✓' : i0 + i + 1}</em>${esc(x.ru)}</span>`; }).join(''); }
+    $('#gramList').innerHTML = GJ.lessons.slice(i0, i0 + 5).map((x, i) => { const ok = GR[x.id] && GR[x.id].done; return `<span class="${ok ? 'ok' : x === nx ? 'nx' : ''}"><em>${ok ? '✓' : i0 + i + 1}</em><u>${esc(x.ru)}</u></span>`; }).join(''); }
   const W = gStats(); $('#gameSub').textContent = W.runs ? `Рекорд: этаж ${W.best} · монстров: ${W.kills}` : 'Переводи кандзи — бей монстров';
   dunStart();
 }
@@ -1932,7 +1941,7 @@ function renderMinnaHome() {
   const nx = L.find(x => !dn(x)); $('#mnSub').textContent = nx ? `Следующий: урок ${nx.n} · ${nx.ru}` : 'Все 50 уроков пройдены!';
 }
 function renderMinnaList() {
-  GSRC = 'minna'; $('#gramH').textContent = 'みんなの日本語 · Минна но нихонго';
+  GSRC = 'minna'; $('#gramH').textContent = 'Минна но нихонго';
   const L = MJ.lessons, d = L.filter(x => GR[x.id] && GR[x.id].done).length;
   $('#gramPts').textContent = `${d} из ${L.length}`;
   const item = (x, i) => { const g = GR[x.id] || {};
@@ -1945,14 +1954,14 @@ function renderGramList() {
   const n = GJ.lessons.length, d = GJ.lessons.filter(x => GR[x.id] && GR[x.id].done).length;
   $('#gramPts').textContent = `${d} из ${n}`;
   $('#gramBody').innerHTML = `<p class="muted" style="margin:12px 0 0">Урок засчитан, если с первой попытки верно 6 из 8. Ошибки повторяются в конце урока. Грамматические карточки урока 🔒 попадают в колоду только после того, как урок пройден.</p><div class="glist">${GJ.lessons.map((x, i) => { const g = GR[x.id] || {};
-    return `<button class="gitem${g.done ? ' done' : ''}" data-gl="${i}"><span class="gj">${esc(x.ja)}</span><span><b>${i + 1}. ${esc(x.ru)}</b><small>${esc(x.why)}${(x.cards || []).length ? ` · ${g.done ? '🔓' : '🔒'} карточек: ${x.cards.length}` : ''}</small></span><span class="gs">${g.done ? '✓ ' + g.best + '/8' : g.tries ? 'лучшее ' + g.best + '/8' : 'новый'}</span></button>`; }).join('')}</div>`;
+    return `<button class="gitem gr${g.done ? ' done' : ''}" data-gl="${i}"><span class="gj" lang="ja">${esc(x.ja).replace(/・/g, '・<wbr>')}</span><span class="gtx"><b>${i + 1}. ${esc(x.ru)}</b><small>${esc(x.why)}${(x.cards || []).length ? ` · ${g.done ? '🔓' : '🔒'} карточек: ${x.cards.length}` : ''}</small></span><span class="gs">${g.done ? '✓ ' + g.best + '/8' : g.tries ? 'лучшее ' + g.best + '/8' : 'новый'}</span></button>`; }).join('')}</div>`;
 }
 function openLesson(i) {
   const x = GL()[i]; gs = {i, x};
   $('#gramPts').textContent = `Урок ${x.n || i + 1}`;
-  $('#gramBody').innerHTML = `<div class="aone"><h3 style="margin:0;font-family:'Shippori Mincho',serif;font-size:28px">${x.n ? '<small style="font-size:15px;color:var(--mute)">第' + x.n + '課 </small>' : ''}${ruby(x.ja)}</h3><h4 style="margin:0">${esc(x.ru)}</h4>
-    <div class="expl2">${x.explain.map(b => b.p ? `<p>${esc(b.p)}</p>`
-      : b.table ? `<table>${b.table.map((r, k) => `<tr>${r.map(c => k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>`
+  $('#gramBody').innerHTML = `<div class="aone"><h3 style="margin:0;font-family:'Shippori Mincho',serif;font-size:clamp(22px,6.4vw,28px);line-height:1.6">${x.n ? '<small style="font-size:15px;color:var(--mute)">第' + x.n + '課 </small>' : ''}${ruby(x.ja).replace(/・/g, '・<wbr>')}</h3><h4 style="margin:0">${esc(x.ru)}</h4>
+    <div class="expl2">${x.explain.map(b => b.p ? `<p>${furi(b.p)}</p>`
+      : b.table ? `<table>${b.table.map((r, k) => `<tr>${r.map(c => k ? `<td>${furi(c)}</td>` : `<th>${furi(c)}</th>`).join('')}</tr>`).join('')}</table>`
       : `<div class="exr"><button class="play" data-a="${esc(b.audio)}" aria-label="Послушать">▶</button><div><div class="jl">${ruby(b.ex)}</div><div class="rl">${esc(b.ru)}</div></div></div>`).join('')}</div>
     <button class="start" id="gStart" style="background:#7a5fb0;color:#fff;border:0">К упражнениям · 8 заданий</button></div>`;
 }
@@ -2370,7 +2379,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-a1a3d60f82', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-32e6195024', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }
