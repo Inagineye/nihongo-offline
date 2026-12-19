@@ -240,7 +240,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 #ktTime{height:8px;margin-top:6px;background:#2a2033;border-radius:2px;overflow:hidden}#ktTime[hidden]{display:none}#ktTime i{display:block;height:100%;background:#ffb02e;transform-origin:left}#ktTime.hot i{background:#ff3b3b}
 #ktEvo{position:fixed;inset:0;z-index:200;background:#000;cursor:pointer;touch-action:manipulation;transition:opacity .35s}#ktEvo.out{opacity:0;pointer-events:none}#ktEvo canvas{display:block;width:100%;height:100%}#ktEvo span{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;color:#9a8fb5;font-size:13px}
 #ktFirst{display:block;margin:12px auto 2px;min-height:36px;padding:4px 14px;font-size:14px}#ktName{white-space:nowrap}
-.ktend{text-align:center;display:grid;gap:12px;padding:14px 8px}.ktend h3{margin:0;font-family:"Press Start 2P",monospace;font-size:26px;color:#ffd86b}.ktend p{margin:0}.ktend .mis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ktend .start{width:100%}.ktend .mis>span{background:#2e2440;border-radius:4px;padding:4px 10px}
+.ktend{text-align:center;display:grid;gap:12px;padding:14px 8px}.ktend h3{margin:0;font-family:"Press Start 2P",monospace;font-size:26px;color:#ffd86b}.ktend p{margin:0}.ktend .mis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ktend .start{width:100%}.ktend .mis>span{background:#2e2440;border-radius:4px;padding:4px 10px}.ktmenu{display:grid;gap:10px;padding:4px 0 10px}.ktmode{display:grid;gap:7px;text-align:left;padding:14px 16px;border:3px solid #f0e6ff;background:#2a1a44;border-radius:4px;box-shadow:4px 4px 0 #000;color:#e6dcf5;min-height:0}.ktmode b{font:18px/1.2 "Press Start 2P",monospace;color:#ffd86b}.ktmode span{font-size:14px;line-height:1.45}.ktmode em{font-style:normal;font-size:13px;color:#7fd0ff;font-weight:700}.ktmode.nov{background:#15352a}.ktmode.nov b{color:#9df0ae}.ktbar .ktinf{flex:1;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#ffb02e 0 8px,#ffcf6b 8px 16px);color:#140c1c;font:900 15px/1 system-ui,sans-serif;overflow:hidden}.ktend .ktpr{font-family:"Press Start 2P",monospace;font-size:12px;color:#9df0ae;line-height:1.7}
 #game [lang=ja],.gkan{font-family:"DotGothic16","Zen Kaku Gothic New",monospace}
 .gbox{background:#140c1c;border-radius:6px;padding:8px;box-shadow:0 0 0 4px #3a2f4a}
 #gcv{width:100%;aspect-ratio:192/112;image-rendering:pixelated;display:block;background:#140c1c}
@@ -1523,15 +1523,17 @@ function ktNew(stage = 0, prev = null) {
   if (!KT_FOES[stage]) stage = 0; ktLoad(KT_FOES[stage]); ktLoad(KT_FOES[stage + 1]); if (stage >= KT_EVO - 1) ktLoad(KT_ME2);
   const lv = KT_LV[Math.min(stage, KT_LV.length - 1)], pairs = ktDeal(lv, prev && prev.pairs || []);
   KT = {pairs, tiles: shuffle(pairs.slice(0, 18).flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}])), next: pairs.map((p, i) => i).slice(18), hp: 3 + (stage >> 1), hp0: 3 + (stage >> 1), yen: prev && prev.yen || 0, plus: stage && stage % 2 === 0 && !(prev && prev.again), stage, lim: lv.t, wait: 0, inT: performance.now(), dmg: prev ? prev.dmg : 0, sec: prev ? prev.sec : 0, left: pairs.length, sel: -1, mis: prev && prev.mis || [], over: '', ask: null, t0: Date.now()};
-  show('kt');
+  show('kt'); $('.kthud').style.display = '';
   $('#ktBody').innerHTML = `<div id="ktAsk" hidden></div><div class="ktgrid" id="ktGrid">${KT.tiles.map((t, i) => ktTile(i)).join('')}</div>`;
   if (stage) $('#ktBody').insertAdjacentHTML('beforeend', '<button id="ktFirst">Начать с 1 раунда</button>');
   ktSay(lv.t ? `${lv.x ? 'Кандзи прибывают! Удар' : lv.j === 18 ? 'Только кандзи! Удар' : 'Не медлите: удар'} каждые ${lv.t} с без пары` : 'Найдите пару: знак и его чтение', ''); $('#ktTime').hidden = !lv.t; ktHud(); $('#ktName').textContent = `${stage + 1}/${KT_FOES.length} ${KT_FOES[stage].ru}`; $('#ktName').classList.toggle('lng', KT_FOES[stage].ru.length > 10);
   if (!ktRaf) ktRaf = requestAnimationFrame(ktLoop);
   // the awakening plays on reaching round 6 (not on a rematch), and once for a player who was already past it
   let saw = 1; try { saw = localStorage.getItem('jl-kt-evo'); } catch (e) {}
-  if (!gReduce.matches && !ktSkin() && !(prev && prev.again) && (stage === KT_EVO || stage > KT_EVO && !saw)) { const g = KT; g.evo = 1; g.inT = Infinity;
-    ktEvoPlay(() => { try { localStorage.setItem('jl-kt-evo', 1); } catch (e) {} g.evo = 0; g.inT = performance.now(); g.t0 = Date.now(); }); }
+  const g = KT, go = () => { g.evo = 0; g.inT = performance.now(); g.t0 = Date.now(); }, evo = !gReduce.matches && !ktSkin() && !(prev && prev.again) && (stage === KT_EVO || stage > KT_EVO && !saw);
+  const awake = () => evo ? ktEvoPlay(() => { try { localStorage.setItem('jl-kt-evo', 1); } catch (e) {} go(); }) : go();
+  if (!gReduce.matches && !(prev && prev.again) && !window.ktNoLad) { g.evo = 1; g.inT = Infinity; ktLadPlay(stage, awake); } // the tower first, on every new fight (not on a rematch)
+  else if (evo) { g.evo = 1; g.inT = Infinity; awake(); }
 }
 function ktTile(i, nu) { const t = KT.tiles[i], p = KT.pairs[t.p], c = t.s ? p.t : p.r.length > 5 ? 'long' + (p.r.length > 7 ? ' xl' : '') : ''; return `<button data-kt="${i}" class="${c}${nu ? ' nu' : ''}"${t.s ? ' lang="ja"' : ''}>${t.s ? p.s : p.r}</button>`; }
 // reinforcements: after every second cleared pair two new kanji turn up in the four gaps (two at once, so a new pair does not give itself away)
@@ -1544,6 +1546,7 @@ const ktCost = () => KT.hp > 3 ? '−1 броня' : '−1 HP'; // armour goes f
 function ktHud() {
   const bar = (n, max) => Array.from({length: max}, (_, i) => `<i${i < n ? '' : ' class="off"'}></i>`).join('');
   $('#ktHp').innerHTML = bar(Math.min(3, KT.hp), 3) + Array.from({length: KT.hp0 - 3}, (_, i) => `<i class="ar${i + 3 < KT.hp ? '' : ' off'}"></i>`).join(''); $('#ktArm').textContent = KT.hp0 > 3 ? ` 🛡${Math.max(0, KT.hp - 3)}` : ''; $('#ktFoe').innerHTML = bar(KT.left, KT.pairs.length);
+  if (KT.nov) { $('#ktFoe').innerHTML = '<b class="ktinf" aria-label="бесконечно">∞</b>'; $('#ktArm').textContent = ` ★${KT.score}`; }
 }
 function ktFact(p, hide) { const k = p.t === 'j' && window.wanakana ? wanakana.toHiragana(p.r) : ''; return `<span lang="ja">${p.w || p.s}</span> = ${p.r}${k ? ` · <span lang="ja">${k}</span>` : ''}${p.m && !hide ? ' · ' + p.m : ''}`; }
 function ktPick(i) {
@@ -1556,7 +1559,8 @@ function ktPick(i) {
   const o = KT.tiles[a]; B(a).classList.remove('sel'); KT.sel = -1;
   if (o.p === t.p) {
     o.gone = t.gone = true; B(a).classList.add('gone'); B(i).classList.add('gone'); KT.left--;
-    const q = KT.pairs[t.p]; if (q.t === 'j') { ktAsk(q); return; }
+    const q = KT.pairs[t.p]; if (KT.nov) { ktHitBy(0, 'jab'); ktSay(ktFact(q), 'ok'); ktNovMore(); return; }
+    if (q.t === 'j') { ktAsk(q); return; }
     ktHitBy(0, 'jab'); ktSay(ktFact(q), 'ok');
     if (!KT.left) ktEnd('win'); else ktMore();
   } else {
@@ -1593,6 +1597,7 @@ function ktAnswer(v) {
   if (!KT.hp) ktEnd('lose'); else if (!KT.left) ktEnd('win'); else ktMore();
 }
 function ktEnd(r) {
+  if (KT.nov) { ktNovEnd(KT); return; }
   const g = KT, sec = g.sec += Math.round((Date.now() - g.t0) / 1000), nx = g.stage + 1; g.over = r;
   if (r === 'win') { const y = 10 * nx; g.yen += y; earn(y, `${KT_FOES[g.stage].ru}: победа`); }
   ktSave(r === 'lose' ? {stage: g.stage, dmg: g.dmg, sec, yen: g.yen} : nx < KT_FOES.length ? {stage: nx, dmg: g.dmg, sec, yen: g.yen} : null);
@@ -1829,6 +1834,7 @@ function ktBoom(x, X, Y, t, big) { // star flash, then flying chunks
 }
 function ktDraw(cv, g, ts) {
   const x = cv.getContext('2d'), W = cv.width, H = cv.height, calm = gReduce.matches || !g, foe = KT_FOES[g && g.stage || 0], me = ktMe(g), inn = g && g.inT ? (ts - g.inT) / 1300 : 1; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
+  if (g && g.kg) { ktKg(x, W, H, g, gReduce.matches ? 0 : ts - g.kg); return; }
   const A = g && g.act, t = A ? ts - A.t : 1e9, on = t < KT_LEN, hit = t - KT_HIT, o = [0, 1].map(w => { const s = calm ? 0 : Math.sin(ts / 420 + w * 1.7); return {x: 0, y: 0, rot: 0, arm: s * 2, sy: 1 + s * .006, st: 1}; });
   if (on) { const a = o[A.who], v = o[1 - A.who];
     if (!gReduce.matches) { const K = ktKey(((A.who ? foe : me).mv || KT_MV)[A.mv], t); a.x = K[1] + (A.mv === 'upper' && A.who ? Math.max(0, K[1]) * .15 : 0); a.y = K[2]; a.rot = K[3]; a.arm = K[4]; a.st = K[5];
@@ -1838,7 +1844,7 @@ function ktDraw(cv, g, ts) {
   if (g && g.hp0) { const lost = Math.max(0, g.hp0 - g.hp - (A && A.who && hit < 0 ? 1 : 0)); o[0].hurt = Math.min(8, Math.ceil(lost / (g.hp0 - 1) * 8)); // wounds show when the blow lands; a battered hero stoops and breathes hard
     const q = calm ? 0 : o[0].hurt / 8; if (q && !on && !g.over) { o[0].rot -= 2.5 * q; o[0].arm -= 8 * q; o[0].y -= (3 + 3 * Math.sin(ts / 170)) * q * 1.6; o[0].sy -= .012 * q; } }
   if (inn < .5 && !calm) o[1].x -= 520 * (1 - ktOut(inn * 2)); // the new opponent steps in
-  if (g && g.over) { const L = g.over === 'win' ? 1 : 0, k = (ts - A.t - 380) / 750; // the loser drops out of the fight, the winner pumps the fist
+  if (g && g.over) { const L = g.over === 'win' ? 1 : 0, k = A ? (ts - A.t - 380) / 750 : 2; // the loser drops out of the fight, the winner pumps the fist
     if (k > 0) { const l = o[L], q = Math.min(1, k), e = q * q; l.x = -70 * ktOut(q); l.y = -300 * e + (q < 1 ? 0 : 0); l.rot = -20 * ktOut(q); l.arm = 70 * e; l.sy = 1; l.white = 0; l.dark = .62 * e;
       if (k > .7) { const n = o[1 - L]; n.arm2 = undefined; const b = calm ? 0 : Math.abs(Math.sin(ts / 260)); n.x = n.rot = 0; n.y = b * 12; n.arm = -6 - b * 10; } } }
   let sx = 0, sy = 0; if (on && hit > 0 && hit < 260 && !gReduce.matches) { const m = (A.mv === 'upper' ? 20 : 13) * (1 - hit / 260); sx = Math.round(Math.sin(hit / 11) * m); sy = Math.round(Math.cos(hit / 8) * m * .6); }
@@ -1857,7 +1863,7 @@ function ktDraw(cv, g, ts) {
   if (on && hit > 0) { const [X, Y] = (A.who ? me : foe).face; ktBoom(x, X, Y, hit, A.mv === 'upper');
     const k = hit / (KT_LEN - KT_HIT); x.globalAlpha = Math.min(1, 2 - 2 * k); x.font = '44px "Press Start 2P", monospace'; x.textAlign = 'center'; x.lineWidth = 12; x.strokeStyle = '#140c1c'; x.fillStyle = A.ar ? '#7fd0ff' : A.who ? '#ff5a5a' : '#ffe08a'; const Z = Math.max(70, Y - 70 - 60 * ktOut(k)), q = X + (A.who ? -120 : 130); x.strokeText('−1', q, Z); x.fillText('−1', q, Z); x.globalAlpha = 1; }
   x.restore();
-  if (inn < 1) { x.save(); x.globalAlpha = Math.min(1, (1 - inn) * 4); x.textAlign = 'center'; x.lineWidth = 16; x.strokeStyle = '#140c1c'; x.fillStyle = '#ffe08a'; x.font = '60px "Press Start 2P", monospace'; const q = inn < .6 ? (g.stage === KT_FOES.length - 1 ? 'FINAL BOSS' : `ROUND ${g.stage + 1}`) : 'FIGHT!'; x.strokeText(q, W / 2, 290); x.fillText(q, W / 2, 290); if (g.plus) { x.font = '34px "Press Start 2P", monospace'; x.fillStyle = '#7fd0ff'; x.strokeText('+1 БРОНЯ', W / 2, 350); x.fillText('+1 БРОНЯ', W / 2, 350); } x.restore(); }
+  if (inn < 1) { x.save(); x.globalAlpha = Math.min(1, (1 - inn) * 4); x.textAlign = 'center'; x.lineWidth = 16; x.strokeStyle = '#140c1c'; x.fillStyle = '#ffe08a'; x.font = '60px "Press Start 2P", monospace'; const q = inn < .6 ? (g.nov ? 'НОВИЧОК' : g.stage === KT_FOES.length - 1 ? 'FINAL BOSS' : `ROUND ${g.stage + 1}`) : 'FIGHT!'; x.strokeText(q, W / 2, 290); x.fillText(q, W / 2, 290); if (g.plus) { x.font = '34px "Press Start 2P", monospace'; x.fillStyle = '#7fd0ff'; x.strokeText('+1 БРОНЯ', W / 2, 350); x.fillText('+1 БРОНЯ', W / 2, 350); } x.restore(); }
   const low = g && !g.over && g.hp === 1, hurt = on && A.who === 1 && hit > 0 ? .32 * (1 - hit / (KT_LEN - KT_HIT)) : 0, r = Math.max(hurt, low ? (calm ? .25 : .2 + .12 * Math.sin(ts / 260)) : 0);
   if (r > 0) { const v = x.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .58); v.addColorStop(0, 'rgba(200,0,20,0)'); v.addColorStop(1, `rgba(200,0,20,${r * 1.6 > 1 ? 1 : r * 1.6})`); x.fillStyle = v; x.fillRect(0, 0, W, H); }
 }
@@ -1872,6 +1878,185 @@ function ktTick(ts) {
   if (k >= 1 && !g.over) { const z = ktCost(); g.hp--; ktHitBy(1, 'jab'); ktSay(`Слишком долго! ${z}`, 'bad'); if (!g.hp) ktEnd('lose'); }
 }
 function ktLoop(ts) { if (!KT || $('#kt').hidden) { ktRaf = 0; return; } ktTick(ts); if (!KT.evo) ktDraw($('#ktCv'), KT, ts); ktRaf = requestAnimationFrame(ktLoop); }
+// ---- mode menu: the 10-fighter tower or НОВИЧОК (kana only, an endless Droid)
+const ktBest = () => { try { return +localStorage.getItem('jl-kt-nov') || 0; } catch (e) { return 0; } };
+function ktMenu() {
+  KT = null; show('kt'); ktSay('', ''); $('#ktTime').hidden = true; $('.kthud').style.display = 'none';
+  const v = ktSaved(), best = ktBest();
+  $('#ktBody').innerHTML = `<div class="ktmenu">
+    <button class="ktmode" id="ktTower"><b>БАШНЯ</b><span>${KT_FOES.length} соперников, от Дройда до Сэнсэя. Хирагана, катакана, кандзи и таймер. Награды в иенах.</span><em>${v.stage ? `Продолжить: раунд ${v.stage + 1}` : 'Начать восхождение'}</em></button>
+    ${v.stage ? '<button id="ktFirst">Башня с 1 раунда</button>' : ''}
+    <button class="ktmode nov" id="ktNov"><b>НОВИЧОК</b><span>Только хирагана и катакана. Дройд бессмертен, у вас 3 HP. Сколько пар вы соберёте?</span><em>${best ? `Рекорд: ${best}` : 'Без кандзи и без наград'}</em></button></div>`;
+  const draw = n => { if (KT || $('#kt').hidden) return; ktDraw($('#ktCv'), null, 0); if (n) setTimeout(() => draw(n - 1), 250); }; draw(12);
+}
+// n kana pairs whose readings are not on the board (two tiles reading "ka" could not be told apart)
+function ktKana(n) {
+  const used = new Set(KT.tiles.filter(t => !t.gone).map(t => KT.pairs[t.p].r)), out = [];
+  for (const i of shuffle(KT_R.map((r, i) => i))) { if (out.length >= n) break; if (used.has(KT_R[i])) continue; used.add(KT_R[i]); const h = Math.random() < .5; out.push({t: h ? 'h' : 'k', s: (h ? KT_H : KT_K)[i], r: KT_R[i]}); }
+  return out;
+}
+function ktNov() {
+  ktLoad(KT_FOES[0]);
+  KT = {nov: 1, pairs: [], tiles: [], next: [], hp: 3, hp0: 3, yen: 0, stage: 0, lim: 20, wait: 0, inT: performance.now(), dmg: 0, sec: 0, left: 99, score: 0, sel: -1, mis: [], over: '', ask: null, t0: Date.now()};
+  KT.pairs = ktKana(18); KT.tiles = shuffle(KT.pairs.flatMap((p, i) => [{p: i, s: 1}, {p: i, s: 0}]));
+  show('kt'); $('.kthud').style.display = '';
+  $('#ktBody').innerHTML = `<div id="ktAsk" hidden></div><div class="ktgrid" id="ktGrid">${KT.tiles.map((t, i) => ktTile(i)).join('')}</div>`;
+  ktSay('Только кана. Дройд бессмертен: держитесь как можно дольше', ''); $('#ktTime').hidden = false; ktHud(); $('#ktName').textContent = KT_FOES[0].ru; $('#ktName').classList.add('lng');
+  if (!ktRaf) ktRaf = requestAnimationFrame(ktLoop);
+}
+// a cleared pair: new kana fill the gaps two pairs at a time, the clock tightens from 20 s to 10 s (never below)
+function ktNovMore() {
+  KT.score++; KT.left = 99; KT.lim = Math.max(10, 20 - (KT.score / 6 | 0)); ktHud();
+  const gap = KT.tiles.map((t, i) => i).filter(i => KT.tiles[i].gone); if (gap.length < 4) return;
+  const add = ktKana(2), i0 = KT.pairs.length; KT.pairs.push(...add);
+  const put = shuffle(add.flatMap((p, n) => [{p: i0 + n, s: 1}, {p: i0 + n, s: 0}])); shuffle(gap).slice(0, 4).forEach((i, n) => { KT.tiles[i] = put[n]; $(`[data-kt="${i}"]`).outerHTML = ktTile(i, 1); }); setTimeout(() => sfx('boon'), 260);
+}
+function ktNovEnd(g) {
+  const sec = Math.round((Date.now() - g.t0) / 1000), best = ktBest(); g.over = 'lose'; g.rec = g.score > best; g.best = Math.max(best, g.score);
+  if (g.rec) try { localStorage.setItem('jl-kt-nov', g.score); } catch (e) {}
+  setTimeout(() => { if (KT !== g) return; sfx('lvl'); setTimeout(ktWah, 350); ktSay('', ''); $('#ktTime').hidden = true; g.kg = performance.now();
+    $('#ktBody').innerHTML = `<div class="ktend"><h3>СЧЁТ: ${g.score}</h3><p class="ktpr">📸 Сделай скриншот. Гордись!</p>
+      <p>${g.rec && best ? '<b>Новый рекорд!</b> Было: ' + best : g.rec ? '<b>Первый рекорд!</b>' : 'Рекорд: ' + g.best} · время ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</p>
+      ${g.mis.length ? `<p>Запомните:</p><div class="mis">${g.mis.map(p => `<span>${ktFact(p)}</span>`).join('')}</div>` : ''}
+      <button class="start" id="ktNovAgain">Ещё раз</button><button id="ktMenuBtn">Выбрать режим</button><button id="ktHomeBtn">На главную</button></div>`;
+  }, 1600);
+}
+function ktWah() { // the kids burst into tears: three wobbling square-wave wails
+  if (gMute) return;
+  try { GA = GA || new (window.AudioContext || window.webkitAudioContext)(); const n = GA.currentTime;
+    for (const [f, d] of [[620, 0], [780, .3], [540, .55]]) { const o = GA.createOscillator(), v = GA.createOscillator(), vg = GA.createGain(), g = GA.createGain(); o.type = 'square'; o.frequency.setValueAtTime(f, n + d); o.frequency.linearRampToValueAtTime(f * .72, n + d + 1.1); v.frequency.value = 7; vg.gain.value = f * .05; v.connect(vg); vg.connect(o.frequency);
+      g.gain.setValueAtTime(.001, n + d); g.gain.exponentialRampToValueAtTime(.028, n + d + .08); g.gain.exponentialRampToValueAtTime(.001, n + d + 1.2); o.connect(g); g.connect(GA.destination); o.start(n + d); v.start(n + d); o.stop(n + d + 1.25); v.stop(n + d + 1.25); } } catch (e) {}
+}
+// ---- after a НОВИЧОК death: the hero poses as the champion of a kindergarten, the only grown-up there, while the kids cry
+const ktKgBg = {}; let ktKgFx = null;
+function ktKgRoom(bw) {
+  if (ktKgBg[bw]) return ktKgBg[bw]; const [c, x, m, r] = ktPix(bw);
+  r('#f7e2b0', 0, 0, bw, 92); for (let y = 4; y < 72; y += 8) for (let a = (y / 8 % 2) * 4; a < bw; a += 8) r('#ebcb8c', a, y, 1, 1); // wallpaper dots
+  r('#6fb3a6', 0, 72, bw, 2); r('#9fd3c7', 0, 74, bw, 16); for (let a = 3; a < bw; a += 12) r('#8cc6b9', a, 76, 6, 12); r('#e0b77a', 0, 90, bw, 2);
+  const mat = ['#ff9aa2', '#ffd27a', '#9ad0ff', '#a6e3a1']; for (let row = 0; row < 4; row++) for (let col = -1; col * 16 < bw + 16; col++) { r(mat[(row + col + 8) % 4], col * 16 + (row % 2) * 8, 92 + row * 9, 16, 9); r('rgba(0,0,0,.06)', col * 16 + (row % 2) * 8, 100 + row * 9, 16, 1); }
+  r('#8b6b4a', 0, 5, bw, 1); ['#ff5d73', '#ffd23f', '#3bceac', '#5aa9e6', '#b388eb'].forEach(() => 0);
+  for (let i = 0; i * 11 < bw; i++) { const k = ['#ff5d73', '#ffd23f', '#3bceac', '#5aa9e6', '#b388eb'][i % 5]; for (let j = 0; j < 5; j++) r(k, i * 11 + 1 + j, 6 + j, 9 - 2 * j, 1); } // bunting
+  const wx = 8, wy = 38; r('#ff9ec4', wx - 5, wy - 3, 6, 40); r('#ff9ec4', wx + 39, wy - 3, 6, 40); r('#fff', wx, wy, 40, 34); r('#8fd3ff', wx + 2, wy + 2, 36, 30); r('#bfe6ff', wx + 2, wy + 24, 36, 8);
+  r('#ffe066', wx + 26, wy + 5, 6, 8); r('#ffe066', wx + 25, wy + 6, 8, 6); r('#fff', wx + 5, wy + 19, 12, 4); r('#fff', wx + 8, wy + 17, 6, 2); r('#fff', wx + 19, wy, 2, 34); r('#fff', wx, wy + 16, 40, 2); for (const a of [wx - 5, wx + 39]) r('#e67aa8', a + 2, wy - 3, 1, 40);
+  const sx = bw - 68, sy = 13; r('#c2410c', sx - 1, sy - 1, 62, 18); r('#ff7aa8', sx, sy, 60, 16); ktTxt(x, 'ようちえん', 11, '#fff', sx + 30, sy + 2); r('#8b6b4a', sx + 8, sy - 7, 1, 6); r('#8b6b4a', sx + 51, sy - 7, 1, 6);
+  [[bw - 66, 38, 0], [bw - 45, 42, 1], [bw - 23, 37, 2]].forEach(([a, b, k]) => { r('#fff', a, b, 16, 13); r('#d9d2c5', a, b + 13, 16, 1); r('#e5484d', a + 7, b - 1, 2, 2);
+    if (k === 0) { r('#ffb703', a + 3, b + 2, 4, 4); r('#2a9d8f', a + 1, b + 9, 14, 2); r('#2a9d8f', a + 9, b + 6, 2, 3); }
+    if (k === 1) { r('#e63946', a + 4, b + 6, 8, 6); r('#e63946', a + 5, b + 4, 6, 2); r('#e63946', a + 6, b + 3, 4, 1); r('#457b9d', a + 7, b + 9, 2, 3); }
+    if (k === 2) { r('#333', a + 7, b + 2, 2, 2); r('#333', a + 7, b + 4, 2, 5); r('#333', a + 4, b + 5, 8, 1); r('#333', a + 6, b + 9, 1, 3); r('#333', a + 9, b + 9, 1, 3); r('#ffd23f', a + 6, b + 1, 4, 1); } });
+  r('#d9824a', 2, 99, 42, 4); r('#b5652f', 2, 103, 42, 1); r('#b5652f', 5, 103, 3, 13); r('#b5652f', 37, 103, 3, 13); r('#e63946', 9, 97, 5, 2); r('#2a9d8f', 17, 97, 4, 2); r('#ffb703', 25, 97, 5, 2); r('#fff', 30, 96, 9, 3);
+  return ktKgBg[bw] = c;
+}
+const KT_KIDS = [{x: .04, f: 125, pose: 'rub', skin: '#f6c9a4', hair: '#3b2a20', smock: '#7ec8f0', hat: 1}, {x: .17, f: 127, pose: 'sit', skin: '#f1c09a', hair: '#1f1a17', smock: '#ff9ec4', hat: 0},
+  {x: .30, f: 123, pose: 'stand', skin: '#f6d0ae', hair: '#5a3a24', smock: '#7ec8f0', hat: 1}, {x: .60, f: 127, pose: 'sit', skin: '#e9b48a', hair: '#1f1a17', smock: '#7ec8f0', hat: 1},
+  {x: .75, f: 124, pose: 'stand', skin: '#f6c9a4', hair: '#2a1f1a', smock: '#ffd27a', hat: 0}, {x: .89, f: 126, pose: 'rub', skin: '#f1c09a', hair: '#4a2f1d', smock: '#7ec8f0', hat: 1}];
+function ktKid(r, X, F, o, t, i) { // a crying pupil in a smock; F is the floor row under the feet
+  const sit = o.pose === 'sit', sob = Math.floor(t / 170 + i) % 2, Y = F - (sit ? 22 : 26) + (o.pose === 'stand' ? sob : 0), Xs = X + (o.pose === 'rub' ? sob : 0), k = (a, b, w, h, c) => r(c, Xs + a, Y + b, w, h);
+  const D = '#3a2424', shoe = ['#e5484d', '#3b6fd4', '#2a9d8f'][i % 3];
+  if (sit) { k(-3, 20, 7, 2, o.skin); k(10, 20, 7, 2, o.skin); k(-4, 19, 2, 3, shoe); k(16, 19, 2, 3, shoe); }
+  else { k(3, 21, 3, 3, o.skin); k(8, 21, 3, 3, o.skin); k(3, 24, 3, 1, '#fff'); k(8, 24, 3, 1, '#fff'); k(2, 25, 4, 1, shoe); k(8, 25, 4, 1, shoe); }
+  k(1, 12, 12, sit ? 8 : 9, o.smock); k(1, sit ? 19 : 20, 12, 1, 'rgba(0,0,0,.18)'); k(4, 12, 6, 1, '#fff'); k(3, 14, 3, 3, '#ff6b9a'); k(4, 15, 1, 1, '#fff'); // collar and the tulip name tag
+  k(2, 3, 10, 8, o.skin); k(1, 4, 12, 6, o.skin); k(3, 11, 8, 1, o.skin);
+  if (o.hat) { k(1, -2, 12, 3, '#ffd43b'); k(-1, 1, 16, 2, '#ffd43b'); k(-1, 2, 16, 1, '#e0a800'); k(1, 3, 3, 2, o.hair); k(10, 3, 3, 2, o.hair); }
+  else { k(1, 0, 12, 4, o.hair); k(0, 2, 2, 5, o.hair); k(12, 2, 2, 5, o.hair); k(-2, 4, 2, 4, o.hair); k(14, 4, 2, 4, o.hair); k(-1, 3, 1, 1, '#ff5d73'); k(14, 3, 1, 1, '#ff5d73'); }
+  k(3, 6, 1, 1, D); k(4, 5, 2, 1, D); k(6, 6, 1, 1, D); k(8, 6, 1, 1, D); k(9, 5, 2, 1, D); k(11, 6, 1, 1, D); // eyes squeezed shut
+  k(2, 8, 2, 1, '#ff9aa8'); k(10, 8, 2, 1, '#ff9aa8');
+  const op = 2 + sob; k(5, 8, 4, op, '#7a1f2b'); k(6, 7 + op, 2, 1, '#ff6b7a'); k(5, 8, 4, 1, '#fff6f0'); // a wailing mouth
+  if (o.pose === 'rub') { k(0, 9, 2, 4, o.smock); k(12, 9, 2, 4, o.smock); k(2, 5, 4, 3, o.skin); k(8, 5, 4, 3, o.skin); k(2, 7, 4, 1, 'rgba(0,0,0,.15)'); k(8, 7, 4, 1, 'rgba(0,0,0,.15)'); }
+  else { k(-1, 13, 2, 6, o.smock); k(13, 13, 2, 6, o.smock); k(-1, 19, 2, 2, o.skin); k(13, 19, 2, 2, o.skin); }
+  for (let j = 0; j < 3; j++) { const y = 7 + ((t / 70 | 0) + j * 3 + i) % 8; k(2, y, 1, 2, '#5cc8ff'); k(11, y, 1, 2, '#5cc8ff'); } // tears run down
+  for (let j = 0; j < 4; j++) { const p = (t / 650 + j / 4 + i * .13) % 1, a = 2 + p * 9, b = p * p * 13 - 3 * p; k(-a | 0, 6 + b | 0, 1, 1, '#8fdcff'); k(13 + a | 0, 6 + b | 0, 1, 1, '#8fdcff'); } // and spray out, anime style
+}
+function ktKg(x, W, H, g, t) {
+  const bw = Math.ceil(W / 4), me = ktMe(g), b = Math.abs(Math.sin(t / 260)), sc = 4;
+  x.imageSmoothingEnabled = false; x.drawImage(ktKgRoom(bw), 0, 0, bw * sc, 128 * sc); x.imageSmoothingEnabled = true;
+  const hx = Math.round(W / 2 - me.w * KT_S / 2) - me.x, o = {x: 0, y: b * 10, rot: -2, arm: -14 - b * 12, sy: 1, st: 1, hurt: 0};
+  ktFighter(x, {...me, x: me.x + hx}, o);
+  if (!ktKgFx || ktKgFx.width !== bw) { ktKgFx = document.createElement('canvas'); ktKgFx.width = bw; ktKgFx.height = 128; }
+  const f = ktKgFx.getContext('2d'), r = (k, a, c, w, h) => { f.fillStyle = k; f.fillRect(Math.round(a), Math.round(c), w, h); }; f.clearRect(0, 0, bw, 128);
+  const [cx, cy] = [me.face[0] + hx, me.face[1] - o.y]; // a paper crown the kids made
+  const X = Math.round(cx / sc) - 9, Y = Math.round(cy / sc) - 31; r('#e0a800', X, Y + 6, 18, 4); r('#ffd43b', X, Y + 5, 18, 4); for (let j = 0; j < 4; j++) { r('#ffd43b', X + j * 5, Y + 2, 3, 3); r('#ffd43b', X + j * 5 + 1, Y, 1, 2); }
+  r('#e5484d', X + 3, Y + 6, 2, 2); r('#3bceac', X + 8, Y + 6, 2, 2); r('#5aa9e6', X + 13, Y + 6, 2, 2);
+  x.imageSmoothingEnabled = false; x.drawImage(ktKgFx, 0, 0, bw * sc, 128 * sc); x.imageSmoothingEnabled = true;
+  const kw = Math.ceil(W / 6), kh = Math.ceil(H / 6); f.clearRect(0, 0, bw, 128); // the kids and the toy are drawn bigger, at a sixth of the size
+  const rx = Math.round(kw * .45), ry = kh - 10; r('#8d99ae', rx, ry, 9, 7); r('#5c677d', rx, ry + 7, 9, 1); r('#ff3b3b', rx + 2, ry + 2, 2, 2); r('#5c677d', rx - 2, ry + 3, 2, 2); // the broken toy robot
+  r('#8d99ae', rx + 13, ry + 2, 7, 6); r('#ff3b3b', rx + 14, ry + 4, 1, 1); r('#5c677d', rx + 18, ry, 1, 2); r('#c7ccd6', rx + 10, ry + 5, 2, 1); if ((t / 300 | 0) % 3 === 0) { r('#ffe08a', rx + 11, ry + 1, 1, 1); r('#ffe08a', rx + 9, ry - 1, 1, 1); }
+  KT_KIDS.forEach((k, i) => ktKid(r, Math.round(kw * k.x), kh - 3 - (127 - k.f), k, t, i));
+  x.imageSmoothingEnabled = false; x.drawImage(ktKgFx, 0, 0, kw, kh, 0, 0, kw * 6, kh * 6); x.imageSmoothingEnabled = true;
+  const say = (s, z, c, X, Y) => { x.font = `${z}px "Press Start 2P", monospace`; x.textAlign = 'left'; x.lineJoin = 'round'; x.lineWidth = z * .32; x.strokeStyle = '#140c1c'; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
+  say('СЧЁТ', 26, '#fff', 26, 52); say(String(g.score), 64, '#ffd86b', 26, 126); if (g.rec && (t / 400 | 0) % 2 === 0) say('РЕКОРД!', 22, '#9df0ae', 26, 164);
+}
+// ---- the tower (a climbing ladder in the spirit of old arcade fighters): before every fight the hero's portrait climbs to the next floor
+const KT_LAD = 3500, ktPor = {}; let ktLadFx = null;
+const ktIO = k => (k = Math.max(0, Math.min(1, k))) < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+function ktPortrait(f) { // a 40 px portrait cut from the fighter art: n = normal, g = grey (beaten), d = silhouette (still ahead)
+  const o = ktPor[f.n]; if (o) return o.n ? o : null; const p = ktPor[f.n] = {}, im = new Image();
+  im.onload = () => { const s = 40, mk = () => { const c = document.createElement('canvas'); c.width = c.height = s; return c; }, lx = (f.face[0] - f.x) / KT_S, ly = (f.face[1] - (552 - f.h * KT_S)) / KT_S, R = 125;
+    const n = mk(), g = n.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.drawImage(im, lx - R, ly - R * 1.22, 2 * R, 2 * R, 0, 0, s, s);
+    const gr = mk(), d = g.getImageData(0, 0, s, s); for (let i = 0; i < d.data.length; i += 4) { const v = (d.data[i] * .3 + d.data[i + 1] * .59 + d.data[i + 2] * .11) * .6; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; } gr.getContext('2d').putImageData(d, 0, 0);
+    const dk = mk(), k = dk.getContext('2d'); k.drawImage(n, 0, 0); k.globalCompositeOperation = 'source-atop'; k.fillStyle = '#0b0614'; k.fillRect(0, 0, s, s); Object.assign(p, {n, g: gr, d: dk}); };
+  im.src = `kt/${f.n}_body.webp`; return null;
+}
+function ktLadDraw(cv, T, st, me) {
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height, P = Math.max(2, Math.round(Math.min(W, H) / 160)), w = Math.ceil(W / P), h = Math.ceil(H / P);
+  if (!ktLadFx || ktLadFx.width !== w || ktLadFx.height !== h) { ktLadFx = document.createElement('canvas'); ktLadFx.width = w; ktLadFx.height = h; }
+  const f = ktLadFx.getContext('2d'), r = (k, a, b, c, d) => { f.fillStyle = k; f.fillRect(Math.round(a), Math.round(b), c, d); }, seg = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
+  const B = 40, S = B + 12, TW = B + 14, N = KT_FOES.length, tl = Math.max(B + 14, (w - TW) >> 1), Y = i => -(i + 1) * S; // world y grows down, the ground is at 0
+  const cl = seg(550, 1900), arr = T >= 1900, y0 = st ? Y(st - 1) : S * .1, ty = y0 + (Y(st) - y0) * ktIO(cl) - (cl > 0 && cl < 1 ? Math.abs(Math.sin(cl * Math.PI * (st ? 4 : 5))) * 5 : 0);
+  const cam = ty - h * .56, sh = arr && T < 2200 ? Math.round(Math.sin(T / 14) * 3 * (1 - (T - 1900) / 300)) : 0, sy = v => Math.round(v - cam) + sh;
+  ['#0d0719', '#140b27', '#1c1036', '#261546', '#331b58'].forEach((c, i) => r(c, 0, h * i / 5, w, h / 5 + 1));
+  for (let i = 0; i < 70; i++) if (ktR(i * 3.1) > .25 && (ktR(i + (T / 400 | 0) * .37) > .1)) r(ktR(i + 9) > .8 ? '#fff6d0' : '#8f7bc0', ktR(i) * w, ktR(i + 50) * h * .8, 1, 1);
+  const mx = w * .82, my = h * .16, mr = Math.max(6, Math.min(w, h) * .08 | 0); for (let a = -mr; a <= mr; a++) { const q = Math.sqrt(mr * mr - a * a) | 0; r('#ffd9a0', mx - q, my + a, 2 * q, 1); } r('#f0bf84', mx - mr * .3, my - mr * .2, mr * .35, mr * .3); r('#f0bf84', mx + mr * .2, my + mr * .3, mr * .25, mr * .2);
+  const ry = h * .62 - cam * .12; for (let a = 0; a < w; a++) { const q = ry + Math.sin(a / 9) * 6 + Math.sin(a / 23 + 1) * 10; r('#170d2a', a, q, 1, h - q); } // far mountains drift down as the hero climbs
+  const top = Y(N - 1) - S * .5, gy = sy(0); // the stone tower
+  { const a = Math.max(-2, sy(top)), b = Math.min(h, gy); if (b > a) { r('#3b2f4a', tl, a, TW, b - a); r('#57486b', tl, a, 2, b - a); r('#221a2c', tl + TW - 2, a, 2, b - a);
+    for (let y = a - ((a - sh + cam) % 6 + 6) % 6; y < b; y += 6) { const row = Math.round((y - sh + cam) / 6); r('#2a2036', tl + 2, y, TW - 4, 1); for (let c = (row % 2) * 5 + 2; c < TW - 2; c += 10) r('#2a2036', tl + c, y, 1, 6); } } }
+  { const q = sy(top); for (let j = 0; j < 3; j++) { const wd = TW + 22 - j * 9; r('#7a1520', tl + TW / 2 - wd / 2, q - j * 6, wd, 2); r('#c4262e', tl + TW / 2 - wd / 2 + 2, q - j * 6 - 3, wd - 4, 3); } r('#ffd86b', tl + TW / 2 - 1, q - 24, 2, 7); r('#ffd86b', tl + TW / 2 - 2, q - 19, 4, 2); }
+  if (gy < h) { r('#120a1f', 0, gy, w, h - gy); r('#4a3d5c', tl - 8, gy, TW + 16, 4); r('#2e2440', tl - 8, gy + 4, TW + 16, 2);
+    for (const a of [tl - 14, tl + TW + 12]) { r('#5a4636', a, gy - 14, 2, 14); const fl = T / 90 | 0; for (let j = 0; j < 6; j++) r(j % 2 ? '#ffd86b' : '#ff7a2e', a - 1 + ktR(fl + j) * 4, gy - 16 - ktR(fl * 3 + j) * 7, 1 + (j % 2), 2); } }
+  const nums = [];
+  for (let i = 0; i < N; i++) { const c = sy(Y(i)); if (c < -B || c > h + B) continue; const X = tl + 7, T0 = c - B / 2, p = ktPortrait(KT_FOES[i]), cur = i === st, beat = i < st;
+    const fr = beat ? '#6b6275' : cur ? (arr ? ((T / 150 | 0) % 2 ? '#ffd86b' : '#ff9a2e') : '#8a7aa8') : '#2e2440';
+    r('#0b0614', X - 3, T0 - 3, B + 6, B + 6); r(fr, X - 2, T0 - 2, B + 4, B + 4); r('#1a1028', X, T0, B, B);
+    if (p) f.drawImage(beat ? p.g : cur && arr ? p.n : p.d, X, T0);
+    if (cur && arr && T < 2150) { f.globalAlpha = 1 - (T - 1900) / 250; r('#fff', X, T0, B, B); f.globalAlpha = 1; }
+    if (beat) for (let j = 0; j < B; j++) { r('#140c1c', X + j - 1, T0 + j, 4, 2); r('#140c1c', X + B - j - 2, T0 + j, 4, 2); r('#e02a3a', X + j, T0 + j, 2, 1); r('#e02a3a', X + B - j - 1, T0 + j, 2, 1); }
+    nums.push([i, c]); }
+  { const p = ktPortrait(me), X = tl - B - 9, T0 = sy(ty) - B / 2; r('#0b0614', X - 3, T0 - 3, B + 6, B + 6); r('#58b8ff', X - 2, T0 - 2, B + 4, B + 4); r('#1a1028', X, T0, B, B); if (p) f.drawImage(p.n, X, T0);
+    for (let j = 0; j < 4; j++) r('#58b8ff', X + B + 3 + j, T0 + B / 2 - 4 + j, 1, 8 - 2 * j); // the arrow to the floor he is on
+    if (arr && T < 2300) for (let j = 0; j < 8; j++) { const k = (T - 1900) / 400; r('#cfc4e6', X + B / 2 + Math.cos(j) * (B * .5 + k * 14), T0 + B + 2 - k * 6 + Math.sin(j * 2) * 2, 1, 1); } }
+  x.imageSmoothingEnabled = false; x.drawImage(ktLadFx, 0, 0, w * P, h * P); x.imageSmoothingEnabled = true;
+  const say = (s, z, c, X, Yy, al = 'center') => { x.font = `${z}px "Press Start 2P", monospace`; x.textAlign = al; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = Math.max(4, z * .3); x.strokeStyle = '#140c1c'; x.strokeText(s, X, Yy); x.fillStyle = c; x.fillText(s, X, Yy); };
+  const z1 = Math.round(Math.min(W / 10, H / 14)); say('БАШНЯ', z1, '#ffd86b', W / 2, H * .06 + z1 * .8); say(`ЭТАЖ ${st + 1} ИЗ ${N}`, Math.round(z1 * .36), '#cfc4e6', W / 2, H * .06 + z1 * 1.75);
+  for (const [i, c] of nums) say(String(i + 1), Math.round(P * 9), i < st ? '#6b6275' : i === st ? '#ffd86b' : '#4a3d66', (tl + TW + 5) * P, (c + 1) * P, 'left');
+  if (arr) { const k = ktOut(seg(1950, 2180)), z = Math.round(Math.min(W * .86 / Math.max(6, KT_FOES[st].ru.length), H / 13)), by = H * .82;
+    x.globalAlpha = Math.min(1, k * 2); x.fillStyle = 'rgba(11,6,20,.78)'; x.fillRect(0, by - z * 1.9, W, z * 3.3); x.globalAlpha = 1;
+    x.save(); x.translate(W / 2, by); x.scale(3 - 2 * k, 3 - 2 * k); x.globalAlpha = k; say(st === N - 1 ? 'ФИНАЛЬНЫЙ БОСС' : `РАУНД ${st + 1}`, Math.round(z * .42), st === N - 1 ? '#ff5a5a' : '#7fd0ff', 0, -z * 1.05); say(KT_FOES[st].ru, z, '#fff', 0, z * .25); x.restore(); x.globalAlpha = 1; }
+}
+function ktLadSnd(ac, dest, n = ac.currentTime) { // synthesised: wind, footsteps up the stairs, a gong, the name slam
+  const M = ac.createGain(); M.gain.value = .85; M.connect(dest); const buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const env = (t, l, v, up) => { const g = ac.createGain(); g.gain.setValueAtTime(up ? .001 : v, n + t); g.gain.exponentialRampToValueAtTime(up ? v : .001, n + t + l); if (up) g.gain.exponentialRampToValueAtTime(.001, n + t + l + .5); g.connect(M); return g; };
+  const tone = (ty, a, b, t, l, v) => { const o = ac.createOscillator(); o.type = ty; o.frequency.setValueAtTime(a, n + t); o.frequency.exponentialRampToValueAtTime(b, n + t + l); o.connect(env(t, l, v)); o.start(n + t); o.stop(n + t + l + .05); };
+  const noise = (ty, a, b, t, l, v, up) => { const s = ac.createBufferSource(), q = ac.createBiquadFilter(); s.buffer = buf; s.loop = true; q.type = ty; q.frequency.setValueAtTime(a, n + t); q.frequency.exponentialRampToValueAtTime(b, n + t + l); s.connect(q); q.connect(env(t, l, v, up)); s.start(n + t); s.stop(n + t + l + .6); };
+  noise('bandpass', 300, 900, 0, 1.8, .12, 1); tone('triangle', 55, 52, 0, 3.2, .1);
+  for (let i = 0; i < 7; i++) { const t = .6 + i * .19; tone('square', 150 + i * 20, 70, t, .07, .055); noise('lowpass', 900, 200, t, .05, .12); }
+  for (const [q, v] of [[98, .3], [198, .14], [302, .08], [447, .05]]) tone('sine', q, q * .985, 1.9, 2.3, v); noise('bandpass', 1400, 400, 1.9, .6, .22);
+  tone('square', 330, 110, 2.0, .2, .07); noise('lowpass', 3000, 200, 2.0, .22, .2);
+  return () => { try { M.gain.setTargetAtTime(0, ac.currentTime, .04); } catch (e) {} };
+}
+function ktLadPlay(st, done) {
+  const box = document.createElement('div'), c = document.createElement('canvas'), tip = document.createElement('span'), q = Math.min(2, window.devicePixelRatio || 1), w0 = performance.now(), me = ktMe({stage: Math.max(0, st - 1)}); let t0 = 0, snd = null, fin = 0;
+  KT_FOES.forEach(ktPortrait); ktPortrait(me);
+  box.id = 'ktEvo'; box.setAttribute('role', 'button'); box.setAttribute('aria-label', `Башня: раунд ${st + 1}, ${KT_FOES[st].ru}. Нажмите, чтобы продолжить`); tip.textContent = 'Нажмите, чтобы продолжить'; box.append(c, tip); document.body.append(box);
+  c.width = Math.round(innerWidth * q); c.height = Math.round(innerHeight * q);
+  const end = () => { if (fin) return; fin = 1; removeEventListener('keydown', key); if (snd) snd(); box.classList.add('out'); setTimeout(() => box.remove(), 400); done(); }, key = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') end(); };
+  addEventListener('keydown', key); box.onclick = () => { if (performance.now() - w0 > 400) end(); };
+  let font = 0; (document.fonts ? document.fonts.load('20px "Press Start 2P"', 'БАШНЯ') : Promise.resolve()).catch(() => 0).then(() => font = 1);
+  const fr = ts => { if (fin) return; const ok = [me, KT_FOES[st]].every(f => ktPortrait(f));
+    if (!t0 && !((ok && font) || ts - w0 > 1500)) { requestAnimationFrame(fr); return; }
+    if (!t0) { t0 = ts; if (!gMute) try { GA = GA || new (window.AudioContext || window.webkitAudioContext)(); snd = ktLadSnd(GA, GA.destination); } catch (e) {} }
+    if (ts - t0 >= KT_LAD) { end(); return; } ktLadDraw(c, ts - t0, st, me); requestAnimationFrame(fr); };
+  requestAnimationFrame(fr);
+}
 function ktHome() { const cv = $('#ktHomeCv'); if (!cv.clientHeight || ![KT_ME, KT_FOES[0]].every(f => f.body && f.arm)) return; const w = Math.round(512 * cv.clientWidth / cv.clientHeight); const d = w + ktMe(null).n; if (cv.dataset.d === d) return; cv.width = w; ktDraw(cv, null, 0); cv.dataset.d = d; }
 
 let dunRaf = 0, dunT0 = 0, dunWords = [];
@@ -2299,9 +2484,12 @@ document.addEventListener('click', e => {
   if ('wearShop' in b.dataset) { setWear(b.dataset.ch2, b.dataset.wearShop); renderShop(); return; }
   if ('wear' in b.dataset) { setWear(CUR, b.dataset.wear); renderRen(); return; }
   if (b.id === 'gameBtn') { openGame(); return; }
-  if (b.id === 'ktBtn') { const v = ktSaved(); ktNew(v.stage || 0, v.stage ? v : null); return; }
+  if (b.id === 'ktBtn' || b.id === 'ktMenuBtn') { ktMenu(); return; }
+  if (b.id === 'ktTower') { const v = ktSaved(); ktNew(v.stage || 0, v.stage ? v : null); return; }
+  if (b.id === 'ktNov' || b.id === 'ktNovAgain') { ktNov(); return; }
   if (b.id === 'ktFirst') { ktSave(null); ktNew(); return; }
   if (b.id === 'ktAgain') { KT && KT.over === 'lose' ? ktNew(KT.stage, {dmg: KT.dmg, sec: KT.sec, yen: KT.yen, again: 1}) : ktNew(); return; }
+  if (b.id === 'ktBack' && KT) { ktMenu(); return; }
   if (b.id === 'ktBack' || b.id === 'ktHomeBtn') { KT = null; renderHome(); show('home'); return; }
   if (b.id === 'ktMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = gMute ? '🔇' : '🔊'; return; }
   if (b.id === 'ktSkip') { ktAnswer(null); return; }
@@ -2379,7 +2567,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-32e6195024', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-40171bffc6', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }
