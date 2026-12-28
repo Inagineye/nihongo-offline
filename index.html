@@ -221,6 +221,14 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:10px 0}
 .fits{display:flex;gap:6px;flex-wrap:wrap}.fits button{min-height:36px;padding:4px 12px;font-size:14px}.fits button.on{background:var(--ink);color:var(--bg)}
 .gameh{background:#1b1426;color:#f0e6ff;border-radius:22px;padding:18px 22px;margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .gameh h3{margin:0;font-size:22px;flex:1 1 100%;font-family:inherit}.gameh h3 span{font-family:"DotGothic16",monospace}.gameh p{margin:0;flex:1;color:#cbbbe6}.gameh button{background:#ffd86b;color:#1b1426;border:0;font-weight:700;font-family:inherit;border-radius:4px;box-shadow:0 4px 0 #b8902a}
+.tl.tl-dt{grid-column:1/-1;aspect-ratio:auto;height:clamp(160px,30vw,220px);border-radius:8px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#0c0a22;margin:0 6px 10px 0;width:calc(100% - 6px)}
+#dtHomeCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.dt-t{position:absolute;left:14px;top:14px;z-index:2;display:grid;gap:8px;text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000}.dt-t b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(17px,4.6vw,28px);line-height:1.2;color:#fff}.dt-t i{font:400 20px/1 "DotGothic16",monospace;color:#ffd86b}
+.dt-sub{position:absolute;left:14px;bottom:14px;z-index:2;max-width:calc(100% - 170px);font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000}
+.dtbox{max-width:min(560px,max(340px,68vh));margin:0 auto;display:grid;gap:10px}#dtHead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}#dtHead>b{font:400 12px/1.4 "Press Start 2P",monospace}#dtHead>span{flex:1;white-space:nowrap}#dtHead em{display:flex;gap:4px}#dtHead em i{width:12px;height:12px;border:2px solid var(--mute);border-radius:50%}#dtHead em .now{border-color:var(--red);border-width:4px}#dtHead em .s0{background:var(--mute)}#dtHead em .s1,#dtHead em .s2,#dtHead em .s3{background:var(--red);border-color:var(--red)}
+.dtphoto{background:#fffdf6;padding:8px 8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.28)}#dtCv{display:block;width:100%;aspect-ratio:256/184;image-rendering:pixelated;touch-action:pan-y;cursor:zoom-in}
+#dtBody{display:grid;gap:10px}.dtnote{background:#fff3c9;color:#2a2018;padding:10px 14px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px}.dtnote small{color:#75603a;font-size:13px}.dtnote #dtTr{min-height:36px;padding:2px 12px;font-size:14px;background:transparent;border-color:#c9b27a;color:#2a2018}.dtnote p{grid-column:1/-1;margin:0;font-size:19px;line-height:1.4;font-weight:700}.dtnote p[lang=ja]{line-height:1.9;font-weight:500}.dtnote #dtRu{font-size:15px;font-weight:400;color:#75603a}.dtnote small i{font-style:normal;color:#2a2018}.dtgap{letter-spacing:.06em;white-space:nowrap;color:#b3202c;font-weight:700}#dt.neg #dtHead>b{background:#111;color:#fff;padding:3px 7px}#dt.neg .dtnote{background:#1b1d2b;color:#f4f1ff}#dt.neg .dtnote small,#dt.neg .dtnote #dtRu{color:#b9b3dc}#dt.neg .dtnote small i{color:#fff}#dt.neg .dtgap{color:#7ff0ff}#dt.neg .dtnote #dtTr{color:#f4f1ff;border-color:#5d5a86}#dt.neg #dtCv{cursor:pointer}#dt.neg .dtfin .dtlist u{color:#8a5a08}#dtForm.off{opacity:.45}
+#dtForm{margin:0}#dtIn{font-size:18px}#dtMsg{display:grid;gap:4px;font-size:16px}#dtMsg:empty{display:none}#dtMsg.ok,#dtMsg.no,#dtMsg.mid{padding:10px 14px;border-radius:12px;background:var(--soft)}#dtMsg.ok{background:light-dark(#e2f1e2,#1d2f20)}#dtMsg.mid{background:light-dark(#fff0cc,#33290f)}#dtMsg .dtw{font-size:34px;font-weight:700;line-height:1.7}#dtMsg small{color:var(--mute);font-size:13px}.dtst{color:#d99a14;font-size:20px;line-height:1}.dtst i,.dtlist u i{opacity:.25;font-style:normal}
+.dtrow{display:flex;gap:10px}.dtrow button{flex:1}.dtfin{grid-template-columns:1fr;gap:8px}.dtfin h3{margin:0;font:400 17px/1.4 "Press Start 2P",monospace}.dtfin p{font-size:16px;font-weight:400}.dtlist{display:grid;gap:6px}.dtlist button{display:grid;grid-template-columns:20px auto 1fr auto;align-items:center;gap:10px;text-align:left;background:#fffaf0;border-color:#e2cf98;color:#2a2018;padding:6px 12px}.dtlist em{font-style:normal;color:#75603a}.dtlist b{font-size:19px;line-height:1.7}.dtlist span{font-size:15px}.dtlist u{text-decoration:none;color:#b87a08;white-space:nowrap}
 .tl.tl-kt{grid-column:1/-1;aspect-ratio:auto;height:clamp(170px,32vw,230px);border-radius:8px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#1b1030;margin:0 6px 10px 0;width:calc(100% - 6px)}
 .tl-kt .dun-go{right:auto;left:50%;margin-left:-58px;width:116px;text-align:center;white-space:nowrap}
 #ktHomeCv{position:absolute;inset:0;width:100%;height:100%}
@@ -387,6 +395,8 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
       <span class="dun-sub" id="gameSub"></span><span class="dun-go">▶ ИГРАТЬ</span></button>
     <button class="tl tl-kt" id="ktBtn" aria-label="Katakekken — играть"><canvas id="ktHomeCv" width="1024" height="512"></canvas>
       <span class="kt-t">KATAKEKKEN</span><span class="dun-go">▶ ИГРАТЬ</span></button>
+    <button class="tl tl-dt" id="dtBtn" aria-label="Детектив — играть"><canvas id="dtHomeCv" width="256" height="110"></canvas>
+      <span class="dt-t"><b>ДЕТЕКТИВ</b><i lang="ja">探偵</i></span><span class="dt-sub" id="dtSub"></span><span class="dun-go">▶ ИГРАТЬ</span></button>
     <button class="tl tl-shop" id="shopBtn"><span class="tl-ic">¥ <b id="shopCoins">0</b></span><span class="tlb"><b>贈り物 · Магазин</b><small id="shopSub"></small></span></button>
     <button class="tl tl-gram" id="gramBtn"><span class="tl-ic"><b id="gramN">0</b><i>/10</i></span><span class="gbar"><i id="gramBar"></i></span><span class="glst" id="gramList"></span><span class="tlb"><b>文法 · Грамматика</b><small id="gramSub"></small></span></button>
   </div>
@@ -487,6 +497,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
   </div>
 </main>
 
+<main id="dt" hidden>
+  <div class="top"><button id="dtBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">Детектив · <span lang="ja">探偵</span></h3><button id="dtMute" aria-label="Звук" style="min-height:36px;padding:4px 12px">🔊</button></div>
+  <div class="dtbox"><div id="dtHead"></div><div class="dtphoto"><canvas id="dtCv" width="768" height="552" aria-label="Фото с места дела: предметы и люди"></canvas></div><div id="dtBody"></div></div>
+</main>
+
 <main id="people" hidden>
   <div class="top"><button id="pplBack" aria-label="Назад">←</button><h3 style="margin:0;flex:1">出会い · Персонажи</h3></div>
   <div id="chars"></div>
@@ -575,7 +590,7 @@ function walSpent() { const g = gearW().own; let n = 0; for (const id in g) if (
   for (const id in WAL.inv) if (WAL.inv[id]) { const x = SHOP.find(i => i.id === id); if (!x) return null; n += x.price; } return n; }
 function walMerge(o) {
   if (!o) return; const g = gearW(), og = o.gear || {};
-  WAL.inv = {...o.inv, ...WAL.inv}; WAL.given = {...o.given, ...WAL.given}; g.own = {...og.own, ...g.own}; g.wear = {...og.wear, ...g.wear}; if (o.kt) { const k = WAL.kt; WAL.kt = {own: {...o.kt.own, ...(k && k.own)}, wear: k ? k.wear : o.kt.wear || ''}; } WAL.earned = Math.max(WAL.earned || 0, o.earned || 0);
+  WAL.inv = {...o.inv, ...WAL.inv}; WAL.given = {...o.given, ...WAL.given}; g.own = {...og.own, ...g.own}; g.wear = {...og.wear, ...g.wear}; if (o.kt) { const k = WAL.kt; WAL.kt = {own: {...o.kt.own, ...(k && k.own)}, wear: k ? k.wear : o.kt.wear || ''}; } if (o.dt) { const d = WAL.dt || {}; WAL.dt = {...o.dt, ...d, n: Math.max(d.n || 0, o.dt.n || 0), perf: Math.max(d.perf || 0, o.dt.perf || 0), v: dtOr(d.v, o.dt.v)}; } WAL.earned = Math.max(WAL.earned || 0, o.earned || 0);
   for (const [k, v] of Object.entries(o.stories || {})) { const c = (WAL.stories = WAL.stories || {})[k] || {}; WAL.stories[k] = {...v, ...c, best: Math.max(c.best || 0, v.best || 0), done: !!(c.done || v.done)}; }
   const n = walSpent(); if (n !== null) WAL.coins = Math.max(0, WAL.earned - n);
 }
@@ -650,6 +665,7 @@ async function init() {
   try { STO = (await (await fetch('stories.json', {cache: 'no-cache'})).json()).stories || []; } catch (e) { STO = []; }
   try { const aj = await (await fetch('anime.json', {cache: 'no-cache'})).json(); ANIME = aj.scenes || []; SHOWS = aj.shows || {}; } catch (e) { ANIME = []; }
   for (const c of CARDS) { byId[c.id] = c; if (c.kind === 'read') readOf[c.expr] = c.id; }
+  try { DTJ = await (await fetch('dt_words.json', {cache: 'no-cache'})).json(); } catch (e) { DTJ = {w: [], d: {}}; }
   try { WA = await (await fetch('word_audio.json', {cache: 'no-cache'})).json(); } catch (e) { WA = {}; }
   buildExtra();
   if (!sched) banner('Не загрузился планировщик повторений, поэтому занятие не начнётся. Перезагрузите страницу.');
@@ -680,11 +696,11 @@ async function init() {
 }
 
 const LESSON_OF = {};
-let WA = {}; const EXP = {};
+let WA = {}, DTJ = {w: [], d: {}}; const EXP = {};
 const unruby = s => String(s || '').replace(/([^\s\[\]]+?)\[[^\]]+\]/g, '$1').replace(/ /g, '');
 const rkana = s => String(s || '').replace(/[^\s\[\]]+?\[([^\]]+)\]/g, '$1').replace(/ /g, '');
 const hid = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
-const SRC = {minna: 'Минна', anime: 'Аниме', story: 'Истории', kt: 'Katakekken'};
+const SRC = {minna: 'Минна', anime: 'Аниме', story: 'Истории', kt: 'Katakekken', dt: 'Детектив'};
 // words from Minna lessons (join the deck when the lesson is passed), anime scenes and stories (join with «В колоду»)
 function buildExtra() {
   const have = new Set(CARDS.filter(c => c.kind === 'read').map(c => c.expr)), add = [];
@@ -704,6 +720,9 @@ function buildExtra() {
   // Katakekken kanji: the card joins the deck when the player misses it in a fight (ktBad)
   for (const p of KT_J) { const w = p.w || p.s, k = window.wanakana ? wanakana.toHiragana(p.r) : p.r;
     put({id: 'k' + hid(w), kind: 'read', src: 'kt', deck: 'Игра · Katakekken', expr: w, reading: k, meaning: p.acc.filter(m => !/^(\d+|в|до)$/.test(m)).join(', '), wordAudio: WA[k], sent: '', en: ''}); }
+  // Detective: hard words of a case join the deck (dtReveal)
+  for (const w of Object.values(DT_WORDS)) if (!w.p) put({id: 'd' + hid(w.w), kind: 'read', src: 'dt', deck: 'Игра · Детектив', expr: w.w, reading: w.k, meaning: w.ru, wordAudio: WA[w.k], sent: '', en: ''});
+  dtBank(); for (const w of DTB) if (!w.w.startsWith('～') && !w.w.endsWith('～')) put({id: 'd' + hid(w.w), kind: 'read', src: 'dt', deck: `Игра · Детектив · N${w.lv}`, expr: w.w, reading: w.k, meaning: w.ru, wordAudio: WA[w.k], sent: ruby(w.q.includes('＿') ? w.q.replace(/ ?＿ ?/g, ' ' + w.ja + ' ') : w.q), en: ''});
   for (const c of add) { CARDS.push(c); byId[c.id] = c; }
 }
 const isNewSt = c => !ST[c.id] || ST[c.id].card.state === 0;
@@ -730,9 +749,9 @@ function newCards() {
   // a listening card only after its word has been learned on an earlier day
   const heard = c => { const r = ST[readOf[c.expr]]; return r && r.card.state === 2 && r.card.last_review && ymd(new Date(r.card.last_review)) !== td; };
   const pools = {r: fresh.filter(c => c.kind === 'read' && !c.src), g: fresh.filter(c => c.kind === 'grammar'), l: fresh.filter(c => c.kind === 'listen' && heard(c)),
-    x: [...fresh.filter(c => c.src && c.src !== 'kt' && ST[c.id]), ...fresh.filter(c => c.src && !ST[c.id])]};
-  // kanji missed in Katakekken come first and even when the daily limit is used up
-  const out = fresh.filter(c => c.src === 'kt').slice(0, 12), pat = ['x', 'r', 'g', 'r', 'x', 'l'];
+    x: [...fresh.filter(c => c.src && c.src !== 'kt' && c.src !== 'dt' && ST[c.id]), ...fresh.filter(c => c.src && !ST[c.id])]};
+  // words missed in Katakekken and Detective come first and even when the daily limit is used up
+  const out = fresh.filter(c => c.src === 'kt' || c.src === 'dt').slice(0, 12), pat = ['x', 'r', 'g', 'r', 'x', 'l'];
   let i = 0;
   while (out.length < room && (pools.r.length || pools.g.length || pools.l.length || pools.x.length)) {
     const k = pat[i++ % pat.length];
@@ -793,7 +812,7 @@ function renderHome() {
   $('#aniSub').textContent = ANIME.length ? `Сцены и фразы · собрано ${ch} из ${all}` + (nx ? ` · ${nx.c.name}: ещё ${nx.left}` : '') : 'Сцены скоро появятся.';
 }
 
-function show(view) { for (const v of ['home', 'study', 'done', 'anime', 'aone', 'ren', 'gram', 'shop', 'bag', 'game', 'kt', 'people', 'story']) $('#' + v).hidden = v !== view; window.scrollTo(0, 0); }
+function show(view) { for (const v of ['home', 'study', 'done', 'anime', 'aone', 'ren', 'gram', 'shop', 'bag', 'game', 'kt', 'dt', 'people', 'story']) $('#' + v).hidden = v !== view; window.scrollTo(0, 0); }
 
 // audio lives in a few packs (packs/index.json: file -> [pack, offset, length]); falls back to media/<file>
 let PKI = null, playTok = 0; const PKB = {}, PKU = {};
@@ -1492,8 +1511,582 @@ function renderTiles() {
     const i0 = Math.max(0, Math.min(GJ.lessons.length - 5, GJ.lessons.indexOf(nx) - 1));
     $('#gramList').innerHTML = GJ.lessons.slice(i0, i0 + 5).map((x, i) => { const ok = GR[x.id] && GR[x.id].done; return `<span class="${ok ? 'ok' : x === nx ? 'nx' : ''}"><em>${ok ? '✓' : i0 + i + 1}</em><u>${esc(x.ru)}</u></span>`; }).join(''); }
   const W = gStats(); $('#gameSub').textContent = W.runs ? `Рекорд: этаж ${W.best} · монстров: ${W.kills}` : 'Переводи кандзи — бей монстров';
-  dunStart();
+  dunStart(); dtHomeTile();
 }
+// ---------- Detective: a pixel picture, a clue about the place, the answer is the Japanese reading
+const DT_W = 256, DT_H = 184;
+// id | word[reading] | other accepted readings | ru nominative | genitive | instrumental | colour (* = painted at random, - = no single colour)
+const DT_WORDS = `window|窓[まど]||окно|окна|окном|-
+clock|時計[とけい]||часы|часов|часами|-
+picture|絵[え]|しゃしん|картина|картины|картиной|-
+calendar|カレンダー||календарь|календаря|календарём|-
+mirror|鏡[かがみ]|ミラー|зеркало|зеркала|зеркалом|-
+map|地図[ちず]||карта|карты|картой|-
+board|黒板[こくばん]||школьная доска|школьной доски|школьной доской|-
+door|ドア|とびら,と|дверь|двери|дверью|-
+shelf|本棚[ほんだな]|たな|книжный шкаф|книжного шкафа|книжным шкафом|-
+fridge|冷蔵庫[れいぞうこ]||холодильник|холодильника|холодильником|-
+tv|テレビ||телевизор|телевизора|телевизором|-
+bed|ベッド||кровать|кровати|кроватью|*
+sofa|ソファー|ソファ|диван|дивана|диваном|*
+chair|椅子[いす]||стул|стула|стулом|*
+table|テーブル|つくえ|стол|стола|столом|-
+desk|机[つくえ]|テーブル|стол|стола|столом|-
+bench|ベンチ|いす|скамейка|скамейки|скамейкой|-
+book|本[ほん]||книга|книги|книгой|*
+pencil|鉛筆[えんぴつ]||карандаш|карандаша|карандашом|yellow
+eraser|消[け]しゴム||ластик|ластика|ластиком|-
+scissors|はさみ||ножницы|ножниц|ножницами|*
+key|鍵[かぎ]|キー|ключ|ключа|ключом|yellow
+umbrella|傘[かさ]||зонт|зонта|зонтом|*
+bag|鞄[かばん]|バッグ|сумка|сумки|сумкой|*
+hat|帽子[ぼうし]||шляпа|шляпы|шляпой|*
+shoes|靴[くつ]|シューズ|туфли|туфель|туфлями|*
+glasses|眼鏡[めがね]|サングラス|очки|очков|очками|-
+camera|カメラ||фотоаппарат|фотоаппарата|фотоаппаратом|-
+phone|電話[でんわ]||телефон|телефона|телефоном|*
+paper|新聞[しんぶん]||газета|газеты|газетой|-
+letter|手紙[てがみ]|ふうとう|письмо|письма|письмом|-
+wallet|財布[さいふ]||кошелёк|кошелька|кошельком|*
+box|箱[はこ]|だんボール,ダンボール|коробка|коробки|коробкой|-
+glass|コップ|グラス,みず,おみず|стакан|стакана|стаканом|-
+coffee|コーヒー|カップ,コーヒーカップ|кофе|чашки кофе|чашкой кофе|-
+lamp|ランプ|でんき,スタンド,ライト|лампа|лампы|лампой|*
+pc|パソコン|コンピューター,コンピュータ,ノートパソコン|компьютер|компьютера|компьютером|-
+guitar|ギター||гитара|гитары|гитарой|orange
+ball|ボール|サッカーボール|мяч|мяча|мячом|-
+doll|人形[にんぎょう]|ぬいぐるみ,くま|кукла|куклы|куклой|-
+flower|花[はな]|おはな|цветок|цветка|цветком|*
+apple|りんご||яблоко|яблока|яблоком|red
+banana|バナナ||бананы|бананов|бананами|yellow
+mikan|みかん|オレンジ|мандарин|мандарина|мандарином|orange
+melon|西瓜[すいか]||арбуз|арбуза|арбузом|-
+carrot|人参[にんじん]||морковь|моркови|морковью|orange
+egg|卵[たまご]||яйцо|яйца|яйцом|-
+bread|パン|しょくパン|хлеб|хлеба|хлебом|-
+milk|牛乳[ぎゅうにゅう]|ミルク|молоко|молока|молоком|-
+fish|魚[さかな]||рыба|рыбы|рыбой|-
+meat|肉[にく]|おにく|мясо|мяса|мясом|-
+cake|ケーキ||торт|торта|тортом|-
+plate|皿[さら]|おさら|тарелка|тарелки|тарелкой|-
+knife|ナイフ|ほうちょう|нож|ножа|ножом|-
+ice|アイスクリーム|アイス,ソフトクリーム|мороженое|мороженого|мороженым|-
+cat|猫[ねこ]||кошка|кошки|кошкой|-
+dog|犬[いぬ]||собака|собаки|собакой|-
+rabbit|兎[うさぎ]||кролик|кролика|кроликом|-
+bird|鳥[とり]|ことり|птица|птицы|птицей|-
+crab|蟹[かに]||краб|краба|крабом|red
+car|車[くるま]|じどうしゃ|машина|машины|машиной|*
+bus|バス||автобус|автобуса|автобусом|*
+bike|自転車[じてんしゃ]||велосипед|велосипеда|велосипедом|*
+tree|木[き]|やしのき|дерево|дерева|деревом|-
+house|家[いえ]|うち,おうち|дом|дома|домом|-
+signal|信号[しんごう]|しんごうき|светофор|светофора|светофором|-
+post|ポスト||почтовый ящик|почтового ящика|почтовым ящиком|red
+vend|自動販売機[じどうはんばいき]|じはんき|торговый автомат|торгового автомата|торговым автоматом|-
+sun|太陽[たいよう]|ひ,おひさま|солнце|солнца|солнцем|-
+cloud|雲[くも]||облако|облака|облаком|-
+plane|飛行機[ひこうき]||самолёт|самолёта|самолётом|-
+balloon|風船[ふうせん]||воздушный шарик|воздушного шарика|воздушным шариком|*
+ship|船[ふね]||корабль|корабля|кораблём|-
+island|島[しま]||остров|острова|островом|-
+shirt|シャツ|ワイシャツ,Tシャツ,ティーシャツ|рубашка|рубашки|рубашкой|*
+pants|ズボン|パンツ,ジーンズ|брюки|брюк|брюками|-
+skirt|スカート||юбка|юбки|юбкой|*
+coat|コート|オーバー,うわぎ|пальто|пальто|пальто|*
+sweater|セーター||свитер|свитера|свитером|*
+tie|ネクタイ||галстук|галстука|галстуком|*
+gloves|手袋[てぶくろ]||перчатки|перчаток|перчатками|*
+socks|靴下[くつした]|ソックス|носки|носков|носками|*
+ring|指輪[ゆびわ]|リング|кольцо|кольца|кольцом|yellow
+hanky|ハンカチ|ハンカチーフ|носовой платок|носового платка|носовым платком|*
+case|スーツケース|トランク|чемодан|чемодана|чемоданом|*
+train|電車[でんしゃ]|れっしゃ,きしゃ|поезд|поезда|поездом|-
+ticket|切符[きっぷ]|チケット|билет|билета|билетом|-
+mag|雑誌[ざっし]||журнал|журнала|журналом|-
+taxi|タクシー||такси|такси|такси|yellow
+spoon|スプーン|さじ|ложка|ложки|ложкой|-
+fork|フォーク||вилка|вилки|вилкой|-
+hashi|箸[はし]|おはし|палочки для еды|палочек для еды|палочками для еды|red
+bowl|茶碗[ちゃわん]|ごはん,おちゃわん|чашка риса|чашки риса|чашкой риса|-
+vase|花瓶[かびん]||ваза|вазы|вазой|*
+bento|お 弁当[べんとう]|べんとう|обед бэнто|обеда бэнто|обедом бэнто|-
+grape|ぶどう||виноград|винограда|виноградом|purple
+stove|ストーブ||печка|печки|печкой|-
+radio|ラジオ|ラジカセ|радио|радио|радио|*
+piano|ピアノ||пианино|пианино|пианино|-
+note|ノート||тетрадь|тетради|тетрадью|*
+pen|ペン|ボールペン,まんねんひつ|ручка|ручки|ручкой|*
+stamp|切手[きって]||почтовая марка|почтовой марки|почтовой маркой|-
+money|お 金[かね]|おさつ,いちまんえん|деньги|денег|деньгами|-
+soap|石鹸[せっけん]||мыло|мыла|мылом|-
+bin|ごみ箱[ばこ]||мусорное ведро|мусорного ведра|мусорным ведром|-
+moon|月[つき]|おつきさま|луна|луны|луной|-
+star|星[ほし]|おほしさま|звезда|звезды|звездой|yellow
+mount|山[やま]|ふじさん|гора|горы|горой|-
+boy|男[おとこ]の 子[こ]|こども,しょうねん,おとこ|мальчик|мальчика|мальчиком|p
+girl|女[おんな]の 子[こ]|こども,しょうじょ,おんな|девочка|девочки|девочкой|p
+man|男[おとこ]の 人[ひと]|おとこ,おじさん,だんせい,おとこのかた|мужчина|мужчины|мужчиной|p
+woman|女[おんな]の 人[ひと]|おんな,おばさん,じょせい,おんなのかた|женщина|женщины|женщиной|p
+granny|おばあさん|そぼ,おばあちゃん|бабушка|бабушки|бабушкой|p
+grandpa|おじいさん|そふ,おじいちゃん|дедушка|дедушки|дедушкой|p
+cop|お 巡[まわ]りさん|けいかん,けいさつかん,けいさつ|полицейский|полицейского|полицейским|p
+cook|コック|コックさん,りょうりにん,シェフ|повар|повара|поваром|p`
+  .split('\n').reduce((o, l) => { const [id, ja, alt, ru, gen, ins, col] = l.split('|'), w = unruby(ja), k = rkana(ja); o[id] = {id, ja, w, k, alt: alt ? alt.split(',') : [], ru, gen, ins, col, p: col === 'p'}; return o; }, {});
+const DT_COL = {red: ['#d8443c', '#9c2632', '#f78f7c'], yellow: ['#f2c53d', '#c28a1f', '#ffe791'], purple: ['#8b4fd0', '#5a2c94', '#bd8cf2'], pink: ['#f08ab4', '#bd5583', '#ffc0d8'], blue: ['#3f7fd6', '#28529a', '#86b6f4'], green: ['#4ca45a', '#2c6e40', '#8fd48e']};
+const DT_CRU = {red: ['красного', 'красным', '赤[あか]い'], yellow: ['жёлтого', 'жёлтым', '黄色[きいろ]い'], purple: ['фиолетового', 'фиолетовым', '紫[むらさき]の'], pink: ['розового', 'розовым', 'ピンクの']};
+function dtPen(x) { // hard-edged pixels only
+  const R = (c, a, b, w, h) => { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), Math.round(w), Math.round(h)); };
+  const E = (c, cx, cy, rx, ry) => { for (let y = Math.ceil(cy - ry); y <= cy + ry; y++) { const q = rx * Math.sqrt(Math.max(0, 1 - ((y - cy) / ry) ** 2)), a = Math.round(cx - q), b = Math.round(cx + q); R(c, a, y, Math.max(1, b - a), 1); } };
+  const P = (c, ...p) => { const ys = p.filter((v, i) => i % 2), y0 = Math.floor(Math.min(...ys)), y1 = Math.ceil(Math.max(...ys)); for (let y = y0; y < y1; y++) { const Y = y + .5, X = []; for (let i = 0; i < p.length; i += 2) { const ax = p[i], ay = p[i + 1], bx = p[(i + 2) % p.length], by = p[(i + 3) % p.length]; if ((ay <= Y) !== (by <= Y)) X.push(ax + (Y - ay) / (by - ay) * (bx - ax)); } X.sort((a, b) => a - b); for (let i = 0; i + 1 < X.length; i += 2) { const a = Math.round(X[i]); R(c, a, y, Math.max(1, Math.round(X[i + 1]) - a), 1); } } };
+  const L = (c, x0, y0, x1, y1, w = 1) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) | 0 || 1; for (let i = 0; i <= n; i++) R(c, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, w, w); };
+  return {R, E, P, L};
+}
+const dtWho = (o) => [o.w || 22, o.h, ({R, E, P, L}) => { // people: one body, different clothes and hair
+  const w = o.w || 22, m = w / 2, H = o.h, kid = H < 50, hr = kid ? 8 : 7, hy = hr + 2 + (o.up || 0), by = hy + hr - 1, ly = kid ? H - 13 : H - 20, s = o.skin || '#f4c9a0';
+  if (o.long) { R(o.hair, m - hr - 1, hy - 2, hr * 2 + 2, o.long); }
+  if (o.skirt) { R(s, m - 4, ly, 3, H - ly - 2); R(s, m + 1, ly, 3, H - ly - 2); } else { R(o.leg, m - 5, ly - 2, 4, H - ly); R(o.leg, m + 1, ly - 2, 4, H - ly); }
+  R(o.shoe || '#3a2c2c', m - 6, H - 3, 5, 3); R(o.shoe || '#3a2c2c', m + 1, H - 3, 5, 3);
+  R(o.top2 || o.top, m - 9, by + 2, 3, kid ? 9 : 14); R(o.top2 || o.top, m + 6, by + 2, 3, kid ? 9 : 14); R(s, m - 9, by + (kid ? 10 : 15), 3, 3); R(s, m + 6, by + (kid ? 10 : 15), 3, 3);
+  o.skirt ? P(o.top, m - 6, by, m + 6, by, m + 9, ly + 5, m - 9, ly + 5) : R(o.top, m - 6, by, 12, ly - by + 1);
+  if (o.coat) { R(o.coat, m - 1, by, 2, ly - by); }
+  if (o.apron) { R(o.apron, m - 5, by + 7, 10, ly - by - 2); }
+  if (o.belt) R(o.belt, m - 6, ly - 3, 12, 2);
+  if (o.tie) R(o.tie, m - 1, by + 1, 2, 8);
+  E(s, m, hy, hr, hr); R('#2a1c22', m - 4, hy, 2, 2); R('#2a1c22', m + 2, hy, 2, 2); R('#c9756a', m - 1, hy + 4, 3, 1); R('#f0a088', m - 6, hy + 2, 2, 1); R('#f0a088', m + 4, hy + 2, 2, 1);
+  if (o.hair) { for (let y = 0; y < hr - 1; y++) { const q = Math.sqrt(Math.max(0, (hr + 1) ** 2 - (hr + .5 - y) ** 2)); R(o.hair, m - q, hy - hr - 1 + y, q * 2, 1); } R(o.hair, m - hr - 1, hy - 3, 3, o.long ? 7 : 4); R(o.hair, m + hr - 2, hy - 3, 3, o.long ? 7 : 4); }
+  if (o.bun) E(o.hair, m, 3, 4, 3);
+  if (o.tails) { E(o.hair, m - hr - 1, hy + 4, 2, 5); E(o.hair, m + hr + 1, hy + 4, 2, 5); }
+  if (o.glass) { R('#40506a', m - 5, hy - 1, 4, 1); R('#40506a', m + 1, hy - 1, 4, 1); R('#40506a', m - 5, hy + 2, 4, 1); R('#40506a', m + 1, hy + 2, 4, 1); R('#40506a', m - 1, hy, 2, 1); }
+  if (o.beard) { E(o.beard, m, hy + 6, 5, 3); R('#c9756a', m - 1, hy + 5, 3, 1); }
+  if (o.cap) { R(o.cap, m - hr, hy - hr - 1, hr * 2, 5); R('#1b2438', m - hr - 1, hy - 4, hr * 2 + 2, 2); R('#f2c53d', m - 1, hy - hr, 3, 3); }
+  if (o.toque) { E('#fff', m, 5, 9, 5); R('#fff', m - 6, 6, 12, 7); R('#d9dce6', m - 6, 12, 12, 1); }
+}];
+// sprites: [width, height, painter(pen, colour)]
+const DT_S = {
+  window: [44, 40, ({R, P, E}) => { R('#8a5a34', 0, 0, 44, 40); R('#a8d8f4', 3, 3, 38, 32); R('#dff2fc', 3, 3, 38, 9); E('#fff', 13, 12, 7, 3); E('#7cc07a', 12, 36, 12, 8); E('#5fa868', 32, 37, 12, 9); R('#8a5a34', 0, 35, 44, 5); R('#b57c49', 0, 35, 44, 2); R('#8a5a34', 21, 3, 2, 32); R('#8a5a34', 3, 18, 38, 2); P('#f1dfc0', 3, 3, 12, 3, 3, 22); P('#f1dfc0', 41, 3, 32, 3, 41, 22); }],
+  clock: [32, 32, ({E, R, L}, c, v) => { E('#7a4a2c', 16, 16, 15.5, 15.5); E('#fffaf0', 16, 16, 13, 13); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, q = i % 3 ? 1 : 2; R(i % 3 ? '#b9a88c' : '#6b5a4a', 16 + Math.sin(a) * 11.5 - q / 2, 16 - Math.cos(a) * 11.5 - q / 2, q, q); } const a = (v || 9) * Math.PI / 6; L('#d8443c', 16, 16, 16, 6); L('#2a1c22', 15, 15, 15 + Math.sin(a) * 6.5, 15 - Math.cos(a) * 6.5, 3); R('#2a1c22', 15, 15, 3, 3); }],
+  picture: [36, 30, ({R, P, E}) => { R('#c9983e', 0, 0, 36, 30); R('#8a6424', 2, 2, 32, 26); R('#f7d9a8', 3, 3, 30, 24); E('#f08a4a', 25, 10, 4, 4); P('#5b7f9c', 3, 24, 12, 9, 21, 24); P('#8fb2c4', 13, 24, 22, 14, 33, 24); P('#fff', 9, 14, 12, 9, 15, 14); R('#5a8a56', 3, 22, 30, 5); }],
+  calendar: [26, 32, ({R}) => { R('#fff', 0, 3, 26, 29); R('#d8443c', 0, 3, 26, 8); R('#fff', 8, 5, 10, 3); R('#5a4a4a', 5, 0, 2, 5); R('#5a4a4a', 19, 0, 2, 5); for (let y = 0; y < 4; y++) for (let x = 0; x < 5; x++) R(x === 4 ? '#e0605a' : '#8a93a6', 3 + x * 4.4, 14 + y * 4.4, 2, 2); R('#d8443c', 11, 22, 4, 4); }],
+  mirror: [24, 38, ({E, L}) => { E('#b98a3a', 12, 19, 12, 19); E('#e7c777', 12, 19, 10.5, 17.5); E('#bfe3ee', 12, 19, 9, 16); L('#fff', 8, 20, 14, 10, 2); L('#e9f8fc', 9, 27, 16, 16, 1); }],
+  map: [46, 32, ({R, E, P, L}) => { R('#7a5230', 0, 0, 46, 3); R('#7a5230', 0, 29, 46, 3); R('#9ed4ea', 2, 3, 42, 26); P('#7dba6a', 5, 7, 17, 6, 20, 12, 14, 17, 16, 25, 11, 24, 7, 14); P('#e2c36c', 23, 8, 40, 6, 42, 14, 34, 18, 28, 24, 25, 15); E('#7dba6a', 38, 23, 4, 2); P('#d8443c', 33, 12, 35, 7, 37, 12, 35, 16); }],
+  board: [88, 40, ({R, L}) => { R('#8a5a34', 0, 0, 88, 40); R('#2f6b52', 3, 3, 82, 31); R('#3b7c60', 3, 3, 82, 4); R('#b57c49', 0, 35, 88, 3); R('#fff', 60, 33, 7, 2); R('#f2c53d', 70, 33, 5, 2);
+    const g = '#e4f2e8'; L(g, 11, 18, 25, 18, 2); L(g, 37, 12, 47, 12, 2); L(g, 35, 24, 49, 24, 2); L(g, 60, 10, 74, 10, 2); L(g, 61, 17, 73, 17, 2); L(g, 59, 25, 75, 25, 2); }],
+  door: [36, 74, ({R, E}) => { R('#6e4526', 0, 0, 36, 74); R('#a86c3c', 3, 3, 30, 71); for (const y of [9, 41]) { R('#8a552e', 7, y, 22, 26); R('#bb7f4b', 9, y + 2, 20, 24); } E('#f2c53d', 29, 40, 2, 2); }],
+  shelf: [44, 72, ({R}) => { R('#7a4a2c', 0, 0, 44, 72); R('#50301e', 3, 3, 38, 66); const C = ['#c4524a', '#3f6fae', '#d9b24a', '#4d8f5e', '#e8e0d0', '#7a5a48', '#3a8a90']; for (let s = 0; s < 4; s++) { let x = 4, i = s * 3; while (x < 38) { const w = 3 + (i * 7 % 3), h = 10 + (i * 5 % 4), b = 18 + s * 16; if (x + w > 40) break; R(C[i % 7], x, b - h, w, h); R('#ffffff66', x + 1, b - h + 2, 1, 3); x += w + (i % 5 === 4 ? 4 : 0); i++; } R('#9a633c', 3, 18 + s * 16, 38, 2); } }],
+  fridge: [38, 74, ({R}) => { R('#dfe7ee', 0, 0, 38, 71); R('#f8fbfd', 2, 1, 30, 69); R('#aebccb', 0, 25, 38, 2); R('#8494a6', 28, 10, 3, 12); R('#8494a6', 28, 31, 3, 18); R('#5a6675', 3, 71, 6, 3); R('#5a6675', 29, 71, 6, 3); R('#d8443c', 7, 8, 5, 5); R('#f2c53d', 14, 12, 5, 6); }],
+  tv: [58, 52, ({R, P}) => { R('#7a4a2c', 4, 38, 50, 14); R('#9a633c', 4, 38, 50, 3); R('#5b3520', 7, 44, 20, 6); R('#5b3520', 31, 44, 20, 6); R('#1c1f2b', 0, 0, 58, 34); R('#58a9d8', 3, 3, 52, 27); R('#8ed0ee', 3, 3, 52, 9); P('#4b8f58', 3, 30, 18, 17, 34, 30); P('#6cb06e', 22, 30, 40, 15, 55, 26, 55, 30); R('#1c1f2b', 25, 34, 8, 4); R('#e04a3c', 52, 31, 2, 2); }],
+  bed: [84, 42, ({R, E}, c) => { R('#8a5a34', 0, 0, 6, 42); R('#8a5a34', 79, 14, 5, 28); R('#6e4526', 4, 30, 76, 7); R('#fff', 6, 18, 74, 12); E('#fff', 17, 17, 10, 5); E('#dfe4ee', 17, 20, 8, 2); R(c[0], 30, 14, 50, 17); R(c[2], 30, 14, 50, 4); R(c[1], 30, 28, 50, 3); }],
+  sofa: [74, 40, ({R}, c) => { R(c[1], 6, 0, 62, 26); R(c[0], 8, 2, 28, 22); R(c[0], 38, 2, 28, 22); R(c[2], 8, 2, 28, 3); R(c[2], 38, 2, 28, 3); R(c[2], 9, 21, 56, 6); R(c[0], 9, 25, 56, 9); R(c[1], 0, 12, 11, 24); R(c[0], 1, 12, 9, 21); R(c[1], 63, 12, 11, 24); R(c[0], 64, 12, 9, 21); R('#4a3020', 5, 36, 5, 4); R('#4a3020', 64, 36, 5, 4); }],
+  chair: [26, 46, ({R}, c) => { R(c[1], 3, 0, 20, 4); R(c[0], 3, 0, 3, 26); R(c[0], 20, 0, 3, 26); R(c[0], 6, 7, 14, 4); R(c[0], 6, 15, 14, 4); R(c[2], 0, 25, 26, 4); R(c[1], 0, 29, 26, 2); R(c[0], 1, 31, 3, 15); R(c[0], 22, 31, 3, 15); R(c[1], 6, 31, 2, 11); R(c[1], 18, 31, 2, 11); }],
+  table: [104, 34, ({R}) => { R('#c98b52', 0, 0, 104, 5); R('#e0a86c', 0, 0, 104, 2); R('#8f5a30', 2, 5, 100, 3); R('#a86c3c', 4, 8, 6, 26); R('#a86c3c', 94, 8, 6, 26); }],
+  desk: [104, 34, ({R}) => { R('#d9b27a', 0, 0, 104, 5); R('#eecb95', 0, 0, 104, 2); R('#8792a2', 2, 5, 100, 3); R('#8792a2', 5, 8, 4, 26); R('#8792a2', 95, 8, 4, 26); }],
+  bench: [92, 30, ({R}) => { R('#7a4a2c', 0, 0, 92, 5); R('#b57c49', 0, 0, 92, 2); R('#7a4a2c', 0, 7, 92, 3); R('#555f6e', 8, 10, 5, 20); R('#555f6e', 79, 10, 5, 20); }],
+  book: [26, 20, ({R, L}, c) => { R(c[1], 0, 2, 26, 18); R(c[0], 0, 0, 23, 17); R('#fff6e2', 2, 16, 23, 3); R(c[2], 4, 3, 15, 2); R(c[2], 4, 7, 10, 2); R(c[1], 0, 0, 2, 17); }],
+  pencil: [34, 12, ({R, P}) => { P('#f6d9ac', 26, 3, 34, 6, 26, 9); R('#2a1c22', 31, 5, 3, 2); R('#f2c53d', 5, 3, 21, 6); R('#ffe791', 5, 3, 21, 2); R('#c28a1f', 5, 7, 21, 2); R('#aeb6c2', 3, 3, 3, 6); R('#f08ab4', 0, 3, 3, 6); }],
+  eraser: [22, 13, ({R}) => { R('#fff', 0, 2, 22, 11); R('#e4e6ee', 0, 10, 22, 3); R('#3f6fae', 7, 2, 15, 11); R('#fff', 10, 5, 9, 2); R('#2c4f80', 7, 10, 15, 3); }],
+  scissors: [28, 24, ({E, L, R}, c) => { L('#c4ccd8', 10, 14, 25, 1, 3); L('#98a4b4', 10, 9, 25, 21, 3); R('#5a6675', 14, 10, 3, 3); E(c[0], 6, 5, 5, 5); E(c[0], 6, 18, 5, 5); }, 'hole', [[6, 5, 2.5], [6, 18, 2.5]]],
+  key: [28, 14, ({E, R}) => { E('#f2c53d', 7, 7, 7, 7); R('#f2c53d', 12, 5, 16, 4); R('#c28a1f', 12, 8, 16, 1); R('#f2c53d', 20, 9, 3, 4); R('#f2c53d', 25, 9, 3, 5); R('#ffe791', 3, 3, 5, 2); }, 'hole', [[6, 7, 2.5]]],
+  umbrella: [36, 40, ({E, R, P}, c) => { R('#6e4526', 17, 4, 2, 32); R('#6e4526', 17, 36, 7, 2); R('#6e4526', 22, 33, 2, 4); for (let y = 0; y < 17; y++) { const q = 17.5 * Math.sqrt(1 - ((17 - y) / 17) ** 2); R(c[0], 18 - q, y + 3, q * 2, 1); R(c[2], 18 - q * .45, y + 3, q * .3, 1); R(c[1], 18 + q * .4, y + 3, q * .6, 1); } R('#6e4526', 17, 0, 2, 4); }],
+  bag: [30, 27, ({R, E}, c) => { R(c[1], 8, 0, 14, 3); R(c[1], 8, 0, 3, 9); R(c[1], 19, 0, 3, 9); R(c[0], 0, 8, 30, 19); R(c[2], 0, 8, 30, 3); R(c[1], 0, 16, 30, 2); R('#f4e3b0', 12, 14, 6, 6); R(c[1], 0, 25, 30, 2); }],
+  hat: [34, 19, ({E, R}, c) => { E(c[1], 17, 15, 17, 4); E(c[0], 17, 14, 17, 3.5); E(c[0], 17, 8, 9.5, 8); R(c[0], 8, 8, 19, 6); R('#fff3d6', 8, 9, 19, 3); E(c[2], 14, 4, 4, 2); }],
+  shoes: [34, 15, ({E, R, P}, c) => { for (const x of [0, 18]) { P(c[0], x + 1, 1, x + 7, 1, x + 9, 6, x + 16, 9, x + 16, 13, x + 1, 13); R(c[1], x + 1, 12, 15, 2); R('#3a2430', x + 2, 1, 5, 2); R(c[2], x + 8, 7, 3, 2); R('#2c2230', x + 1, 12, 3, 3); } }],
+  glasses: [32, 13, ({E, R, L}) => { E('#2a2434', 8, 7, 7.5, 6); E('#2a2434', 24, 7, 7.5, 6); E('#a9dcf0', 8, 7, 5, 4); E('#a9dcf0', 24, 7, 5, 4); R('#2a2434', 14, 5, 4, 2); R('#fff', 6, 5, 3, 2); R('#fff', 22, 5, 3, 2); }],
+  camera: [30, 23, ({R, E}) => { R('#3a3f4e', 0, 5, 30, 18); R('#5a6174', 0, 5, 30, 4); R('#3a3f4e', 9, 0, 11, 6); R('#d8443c', 24, 2, 4, 3); E('#c4ccd8', 15, 14, 8, 8); E('#1c2030', 15, 14, 6, 6); E('#5aa7d8', 15, 14, 4, 4); R('#fff', 12, 11, 3, 2); R('#f6eec0', 3, 7, 4, 3); }],
+  phone: [32, 22, ({R, E, P}, c) => { R(c[1], 0, 0, 32, 5); R(c[0], 0, 0, 32, 3); R(c[1], 0, 3, 8, 5); R(c[1], 24, 3, 8, 5); P(c[0], 8, 7, 24, 7, 31, 22, 1, 22); E('#fff', 16, 14, 6, 5); E(c[1], 16, 14, 2, 2); R(c[1], 1, 20, 30, 2); }],
+  paper: [36, 20, ({R}) => { R('#cfd0cc', 1, 3, 35, 17); R('#f2f1ea', 0, 0, 34, 18); R('#33323a', 3, 2, 28, 4); R('#8a8a90', 3, 8, 13, 8); for (const y of [8, 11, 14]) R('#8a8a90', 19, y, 12, 1); }],
+  letter: [30, 20, ({R, L, E}) => { R('#fffaf0', 0, 0, 30, 20); L('#b9a88c', 0, 0, 14, 10); L('#b9a88c', 29, 0, 15, 10); L('#d9ccb4', 0, 19, 10, 9); L('#d9ccb4', 29, 19, 19, 9); E('#d8443c', 15, 10, 3, 3); }],
+  wallet: [28, 19, ({R, E}, c) => { R('#8fcf9a', 3, 0, 20, 6); R('#5a9a68', 11, 1, 4, 3); R(c[0], 0, 4, 28, 15); R(c[2], 0, 4, 28, 2); R(c[1], 17, 9, 11, 6); E('#f2c53d', 21, 12, 2, 2); R(c[1], 0, 17, 28, 2); }],
+  box: [34, 27, ({R, P}) => { P('#e2b87c', 0, 7, 5, 0, 29, 0, 34, 7); R('#c9965a', 0, 7, 34, 20); R('#a87840', 0, 7, 34, 2); R('#eed3a0', 14, 0, 6, 16); R('#8f6434', 24, 19, 6, 5); }],
+  glass: [18, 25, ({P, R}) => { P('#d8f1fa', 0, 0, 18, 0, 15, 25, 3, 25); P('#7cc4e8', 2, 8, 16, 8, 14, 23, 4, 23); R('#fff', 4, 3, 2, 15); R('#b9e2f2', 2, 8, 14, 2); }],
+  coffee: [30, 25, ({R, E, L}) => { E('#fff', 14, 22, 14, 3); E('#d5d9e4', 14, 23, 12, 2); R('#fff', 4, 8, 19, 9); E('#fff', 13.5, 16, 9, 5); E('#fff', 24, 12, 5, 4); E('#5b3520', 13.5, 9, 8.5, 2); L('#c6ccd8', 10, 0, 11, 4, 2); L('#c6ccd8', 16, 0, 15, 4, 2); }, 'hole', [[25, 12, 1.8]]],
+  lamp: [28, 31, ({P, R, E}, c) => { P(c[0], 7, 0, 21, 0, 28, 14, 0, 14); P(c[2], 8, 0, 13, 0, 9, 14, 3, 14); R('#ffeaa0', 3, 14, 22, 2); R('#8a6a3a', 13, 16, 2, 11); E('#8a6a3a', 14, 28, 8, 3); }],
+  pc: [40, 27, ({R, P}) => { R('#3a4152', 4, 0, 32, 21); R('#7cc4e8', 6, 2, 28, 16); R('#fff', 9, 5, 12, 2); R('#dff2fc', 9, 9, 18, 2); R('#dff2fc', 9, 13, 9, 2); P('#c4ccd8', 3, 21, 37, 21, 40, 27, 0, 27); R('#8792a2', 6, 22, 28, 2); R('#8792a2', 0, 26, 40, 1); }],
+  guitar: [26, 50, ({E, R}) => { R('#5b3520', 11, 0, 4, 28); R('#3a2116', 9, 0, 8, 7); R('#c4ccd8', 7, 1, 2, 2); R('#c4ccd8', 17, 1, 2, 2); E('#e08a3c', 13, 27, 9, 7); E('#e08a3c', 13, 40, 12.5, 10); E('#f2b066', 10, 37, 6, 5); E('#2f1a12', 13, 35, 4, 4); R('#5b3520', 8, 43, 10, 2); R('#f4e8d0', 12, 7, 1, 36); R('#f4e8d0', 14, 7, 1, 36); }],
+  ball: [24, 24, ({E, P, L}) => { E('#fff', 12, 12, 12, 12); P('#2a2434', 12, 7, 17, 11, 15, 17, 9, 17, 7, 11); P('#2a2434', 8, 1, 16, 1, 12, 4); P('#2a2434', 0, 10, 3, 7, 3, 14); P('#2a2434', 24, 10, 21, 7, 21, 14); P('#2a2434', 5, 21, 8, 20, 9, 23); P('#2a2434', 19, 21, 16, 20, 15, 23); }],
+  doll: [24, 32, ({E, R, P}) => { E('#e8b04a', 12, 9, 10, 9); P('#d8605a', 7, 15, 17, 15, 22, 28, 2, 28); R('#f7d6b4', 7, 27, 3, 5); R('#f7d6b4', 14, 27, 3, 5); E('#f7d6b4', 12, 10, 7, 6); R('#e8b04a', 5, 3, 14, 4); R('#e8b04a', 2, 9, 4, 11); R('#e8b04a', 18, 9, 4, 11); R('#2a1c22', 8, 9, 2, 3); R('#2a1c22', 14, 9, 2, 3); R('#f08a8a', 11, 13, 2, 1); R('#fff', 11, 18, 2, 2); R('#fff', 11, 22, 2, 2); }],
+  flower: [20, 34, ({E, R, P}, c) => { R('#4c8f4a', 9, 14, 2, 20); E('#62ad5c', 5, 25, 5, 2.5); E('#62ad5c', 15, 22, 5, 2.5); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; E(i % 2 ? c[0] : c[2], 10 + Math.cos(a) * 6, 9 + Math.sin(a) * 6, 4, 4); } E('#f7e08a', 10, 9, 3.5, 3.5); }],
+  apple: [22, 24, ({E, R}) => { E('#d8443c', 7.5, 14, 7.5, 9); E('#d8443c', 14.5, 14, 7.5, 9); R('#d8443c', 6, 8, 10, 14); E('#9c2632', 16, 19, 4, 3); E('#f78f7c', 6, 11, 2.5, 3); R('#6e4526', 10, 1, 2, 6); E('#5fae58', 15, 3, 4, 2); }],
+  banana: [32, 20, ({P, R}) => { P('#c28a1f', 0, 4, 5, 0, 10, 10, 20, 14, 31, 10, 32, 14, 20, 20, 7, 16); P('#f2c53d', 2, 3, 6, 1, 12, 10, 22, 12, 31, 7, 32, 11, 21, 17, 9, 13); P('#ffe791', 8, 7, 14, 11, 22, 12, 22, 14, 13, 13); R('#5b4020', 2, 0, 4, 3); R('#5b4020', 30, 7, 2, 4); }],
+  mikan: [22, 20, ({E, R}) => { E('#f08a2c', 11, 11, 11, 9); E('#c9661c', 14, 16, 6, 3); E('#ffb868', 7, 8, 3, 2.5); R('#3f8a48', 9, 1, 5, 3); E('#5fae58', 16, 3, 4, 2); }],
+  melon: [40, 24, ({E, P, R}) => { E('#2f7a45', 14, 11, 14, 11.5); for (const x of [5, 13, 21]) E('#1d5230', x, 11, 1.6, 9 - Math.abs(x - 13) * .3); P('#2f7a45', 22, 9, 40, 9, 31, 24); E('#2f7a45', 31, 14, 9, 9); E('#e9f4d4', 31, 13, 8, 8); E('#e8504a', 31, 12, 7, 7); R('#2a1c22', 28, 10, 1, 2); R('#2a1c22', 33, 9, 1, 2); R('#2a1c22', 31, 14, 1, 2); }],
+  carrot: [36, 18, ({P, L, E}) => { P('#f07f2c', 10, 3, 14, 2, 36, 11, 14, 17, 10, 15); P('#ffae6a', 12, 4, 26, 8, 13, 8); L('#c25a1a', 16, 12, 20, 12); L('#c25a1a', 22, 10, 25, 10); E('#5fae58', 5, 5, 5, 2.5); E('#4c8f4a', 4, 9, 5, 2.5); E('#5fae58', 6, 13, 5, 2.5); }],
+  egg: [18, 22, ({E}) => { E('#f7e3cb', 9, 12.5, 8.5, 9.5); E('#f7e3cb', 9, 8, 6, 8); E('#dcbd9c', 11, 18, 5, 3); E('#fffaf2', 6, 8, 2, 3); }],
+  bread: [32, 24, ({R, E}) => { E('#a8652c', 8, 6, 8, 6); E('#a8652c', 24, 6, 8, 6); R('#a8652c', 2, 6, 28, 18); R('#a8652c', 8, 1, 16, 8); E('#f7dfae', 9, 7, 6, 4); E('#f7dfae', 23, 7, 6, 4); R('#f7dfae', 4, 8, 24, 14); R('#f7dfae', 9, 4, 14, 6); R('#e4c086', 9, 12, 2, 2); R('#e4c086', 19, 15, 2, 2); R('#e4c086', 14, 9, 2, 1); }],
+  milk: [20, 31, ({R, P}) => { P('#dfe7ee', 3, 3, 17, 3, 20, 11, 0, 11); R('#fff', 3, 0, 14, 4); R('#fff', 0, 11, 20, 20); R('#4a90d8', 0, 24, 20, 7); R('#dfe7ee', 16, 11, 4, 13); R('#2a2434', 4, 14, 4, 4); R('#2a2434', 10, 13, 5, 5); R('#2a2434', 7, 19, 4, 3); R('#f0a0b0', 13, 20, 4, 2); }],
+  fish: [38, 21, ({E, P, R}) => { P('#4f7fa8', 27, 10, 38, 1, 35, 10, 38, 20); E('#6fa3c8', 16, 11, 16, 8.5); E('#d9ecf4', 16, 15, 12, 4); P('#4f7fa8', 12, 4, 17, 0, 22, 4); E('#fff', 7, 9, 2.5, 2.5); R('#1c1f2b', 6, 8, 2, 2); R('#4f7fa8', 12, 7, 1, 8); R('#3f6888', 0, 12, 3, 1); R('#9cc6de', 16, 7, 8, 1); }],
+  meat: [36, 23, ({E, R, P}) => { R('#fff6e6', 27, 9, 7, 5); E('#fff6e6', 34, 9, 2.5, 2.5); E('#fff6e6', 34, 14, 2.5, 2.5); E('#a84a34', 15, 12, 15, 11); E('#c9684a', 14, 10, 12.5, 8.5); E('#e8937a', 10, 7, 5, 3); R('#8a3626', 12, 15, 10, 2); }],
+  cake: [36, 29, ({R, E, P}) => { R('#fff', 2, 9, 32, 7); R('#f5d08e', 2, 15, 32, 5); R('#e8788a', 2, 20, 32, 2); R('#f5d08e', 2, 22, 32, 4); E('#dfe4ee', 18, 27, 18, 2); for (const x of [6, 14, 22, 30]) E('#fff', x, 16, 3, 3); for (const x of [8, 18, 28]) { E('#d8443c', x, 6, 3.5, 4); R('#5fae58', x - 1, 1, 3, 2); } }],
+  plate: [34, 14, ({E}) => { E('#c4ccd8', 17, 8, 17, 6); E('#fff', 17, 6.5, 17, 6); E('#5a90cc', 17, 6.5, 13.5, 4.2); E('#f4f7fb', 17, 6.5, 12, 3.4); }],
+  knife: [38, 10, ({P, R}) => { P('#d6dee8', 13, 0, 32, 0, 38, 6, 13, 6); R('#fff', 13, 0, 18, 1); R('#5b3520', 0, 1, 13, 5); R('#c4ccd8', 3, 3, 2, 1); R('#c4ccd8', 8, 3, 2, 1); }],
+  ice: [16, 30, ({E, P, L}) => { P('#d99a4e', 2, 13, 14, 13, 8, 30); L('#a86a2c', 5, 14, 9, 25); L('#a86a2c', 11, 14, 7, 25); E('#ffc0d8', 8, 10, 7.5, 5); E('#fff4e4', 8, 5, 5.5, 5); E('#d8443c', 8, 1, 2, 2); }],
+  cat: [30, 29, ({E, P, R, L}) => { L('#e39a4c', 27, 25, 28, 12, 3); E('#e39a4c', 18, 21, 10, 8); E('#fff3e0', 14, 24, 5, 5); P('#e39a4c', 3, 9, 4, 0, 10, 5); P('#e39a4c', 13, 5, 19, 0, 20, 9); E('#e39a4c', 11, 10, 9, 7.5); E('#fff3e0', 11, 13, 5, 3.5); R('#2a1c22', 6, 8, 2, 3); R('#2a1c22', 14, 8, 2, 3); R('#d8605a', 10, 12, 2, 1); R('#b56a28', 10, 3, 2, 3); R('#b56a28', 20, 15, 5, 2); R('#b56a28', 22, 19, 5, 2); R('#fff3e0', 8, 27, 4, 2); R('#fff3e0', 14, 27, 4, 2); }],
+  dog: [40, 32, ({E, P, R, L}) => { L('#a8703c', 35, 14, 38, 5, 3); E('#c48a50', 24, 18, 13, 7); for (const x of [13, 18, 29, 33]) R(x % 2 ? '#c48a50' : '#a8703c', x, 21, 4, 11); E('#c48a50', 11, 10, 9, 8); E('#f7e6ca', 6, 14, 6, 4); R('#2a1c22', 0, 11, 4, 3); R('#2a1c22', 8, 8, 2, 3); E('#7a4a2c', 17, 10, 3.5, 7); R('#d8443c', 13, 17, 8, 3); R('#f2c53d', 14, 20, 3, 3); E('#f7e6ca', 24, 23, 6, 2); }],
+  rabbit: [28, 32, ({E, R}) => { E('#fff', 8, 7, 3, 7.5); E('#fff', 15, 7, 3, 7.5); E('#f6b4c4', 8, 8, 1.2, 5); E('#f6b4c4', 15, 8, 1.2, 5); E('#fff', 17, 24, 10, 8); E('#fff', 11, 17, 8, 6.5); E('#dfe0ea', 18, 28, 7, 3); E('#fff', 26, 25, 2.5, 2.5); R('#8a2a3a', 7, 15, 2, 3); R('#8a2a3a', 14, 15, 2, 3); R('#f08a9a', 10, 19, 2, 1); }],
+  bird: [30, 20, ({E, P, R}) => { P('#4a9ad4', 22, 8, 30, 4, 29, 13); E('#4a9ad4', 15, 11, 10, 6.5); E('#4a9ad4', 7, 7, 6, 5.5); E('#fff3e0', 13, 14, 7, 3.5); P('#2c6aa4', 12, 9, 22, 0, 23, 11); P('#f2a53d', 0, 7, 3, 5, 3, 9); R('#1c1f2b', 5, 5, 2, 2); R('#a86a2c', 13, 17, 1, 3); R('#a86a2c', 17, 17, 1, 3); }],
+  crab: [38, 24, ({E, R, L}) => { for (const s of [-1, 1]) { for (const i of [0, 1, 2]) L('#a82c34', 19 + s * 9, 14 + i * 2, 19 + s * (17 - i * 2), 19 + i * 2, 2); L('#d8443c', 19 + s * 9, 12, 19 + s * 14, 8, 3); E('#d8443c', 19 + s * 14, 5, 4.5, 4.5); } E('#d8443c', 19, 14, 11.5, 7.5); E('#f78f7c', 15, 11, 5, 2); R('#d8443c', 14, 3, 2, 6); R('#d8443c', 22, 3, 2, 6); E('#fff', 15, 3, 2.5, 2.5); E('#fff', 23, 3, 2.5, 2.5); R('#1c1f2b', 15, 2, 2, 2); R('#1c1f2b', 22, 2, 2, 2); R('#7a1c28', 16, 17, 6, 1); }],
+  car: [64, 33, ({R, E, P}, c) => { P(c[0], 12, 12, 19, 0, 43, 0, 52, 12); P('#bfe3f4', 16, 12, 21, 3, 30, 3, 30, 12); P('#bfe3f4', 33, 12, 33, 3, 42, 3, 48, 12); R(c[0], 0, 12, 64, 14); R(c[2], 0, 12, 64, 2); R(c[1], 0, 22, 64, 4); R('#ffe791', 0, 15, 4, 4); R('#ffb0a0', 60, 15, 4, 4); R(c[1], 36, 16, 5, 1); for (const x of [14, 49]) { E('#22202c', x, 26, 7, 7); E('#c4ccd8', x, 26, 3, 3); } }],
+  bus: [88, 46, ({R, E}, c) => { R(c[0], 0, 0, 88, 38); R('#fff4e0', 0, 0, 88, 5); R(c[1], 0, 32, 88, 6); R(c[2], 0, 24, 88, 3); for (let i = 0; i < 4; i++) { R('#bfe3f4', 4 + i * 16, 8, 13, 13); R('#e6f6fd', 4 + i * 16, 8, 13, 3); } R('#bfe3f4', 69, 8, 13, 28); R('#5a6675', 75, 8, 1, 28); R('#ffe791', 0, 28, 4, 4); for (const x of [17, 58]) { E('#22202c', x, 38, 8, 8); E('#c4ccd8', x, 38, 3.5, 3.5); } }],
+  bike: [52, 34, ({E, L, R}, c) => { for (const x of [10, 41]) { E('#2a2a36', x, 23, 10.5, 10.5); } L(c[0], 10, 22, 19, 9, 2); L(c[0], 19, 9, 34, 9, 2); L(c[0], 34, 9, 25, 23, 2); L(c[0], 25, 23, 10, 22, 2); L(c[0], 19, 9, 25, 23, 2); L(c[0], 33, 4, 41, 22, 2); L('#5a6675', 30, 3, 37, 3, 2); R('#3a2430', 14, 6, 9, 3); L('#c4ccd8', 25, 23, 29, 28, 2); }, 'under', [[10, 23, 8], [41, 23, 8]]],
+  tree: [52, 80, ({E, R, P}) => { P('#7a4a2c', 22, 46, 31, 46, 34, 80, 18, 80); R('#5b3520', 28, 50, 3, 30); E('#2f7a45', 26, 28, 25, 22); E('#3f9455', 15, 26, 14, 12); E('#3f9455', 35, 20, 14, 13); E('#62b86a', 19, 14, 11, 8); E('#62b86a', 38, 15, 7, 5); E('#1f5a34', 27, 45, 16, 5); }],
+  palm: [56, 82, ({P, E, L, R}) => { P('#9a6a3c', 24, 24, 31, 24, 36, 82, 26, 82); for (let y = 30; y < 80; y += 7) R('#7a5028', 25 + (y - 24) / 9, y, 8, 2); for (const [x, y] of [[4, 24], [12, 8], [44, 8], [52, 24], [28, 4]]) P('#3f9455', 27, 20, (27 + x) / 2, (18 + y) / 2 - 6, x, y, (27 + x) / 2 + 2, (22 + y) / 2 + 3); E('#7a4a2c', 24, 25, 3.5, 3.5); E('#7a4a2c', 31, 26, 3.5, 3.5); }],
+  house: [72, 82, ({R, P, E}) => { R('#8a4a3a', 52, 6, 8, 20); R('#f3e3c4', 6, 34, 60, 48); P('#b5523f', 36, 2, 72, 36, 0, 36); P('#d2705a', 36, 2, 36, 7, 7, 36, 0, 36); R('#d9c19a', 6, 36, 60, 3); R('#7a4a2c', 29, 54, 15, 28); R('#9a633c', 31, 56, 11, 26); E('#f2c53d', 40, 69, 1.5, 1.5); for (const x of [11, 49]) { R('#7a4a2c', x, 48, 13, 15); R('#a8d8f4', x + 2, 50, 9, 11); R('#7a4a2c', x + 6, 50, 1, 11); } E('#7a4a2c', 36, 25, 6, 6); E('#a8d8f4', 36, 25, 4, 4); }],
+  signal: [22, 80, ({R, E}) => { R('#6a7482', 9, 40, 4, 40); R('#8f9aa8', 9, 40, 1, 40); R('#4e5764', 5, 76, 12, 4); R('#2a2f3c', 0, 0, 22, 44); E('#e8483c', 11, 8, 5.5, 5.5); E('#8a6c20', 11, 22, 5.5, 5.5); E('#1f6a48', 11, 36, 5.5, 5.5); E('#ffb0a0', 9, 6, 1.5, 1.5); }],
+  post: [28, 52, ({R, E}) => { E('#d8443c', 14, 8, 14, 7); R('#d8443c', 1, 9, 26, 26); R('#f78f7c', 2, 9, 3, 24); R('#9c2632', 0, 8, 28, 3); R('#2a1c22', 6, 14, 16, 3); R('#fff', 7, 21, 14, 9); R('#d8443c', 9, 23, 10, 1); R('#d8443c', 9, 26, 10, 1); R('#d8443c', 13, 23, 2, 6); R('#9c2632', 9, 35, 10, 14); R('#6b1a24', 5, 48, 18, 4); }],
+  vend: [40, 74, ({R}) => { R('#3d8f96', 0, 0, 40, 72); R('#fff', 3, 3, 34, 7); R('#3d8f96', 7, 5, 22, 3); R('#dff2f8', 3, 12, 34, 33); const C = ['#d8443c', '#f2c53d', '#4ca45a', '#3f7fd6', '#e8e0d0', '#7a4a2c']; for (let y = 0; y < 3; y++) { for (let x = 0; x < 6; x++) { R(C[(x + y * 2) % 6], 5 + x * 5.2, 15 + y * 10, 3, 6); } R('#8aa4ac', 3, 22 + y * 10, 34, 1); } R('#2a4f56', 6, 53, 28, 12); R('#1a3238', 8, 55, 24, 8); R('#c4ccd8', 29, 47, 6, 4); R('#22343a', 2, 72, 36, 2); }],
+  sun: [34, 34, ({E, P}) => { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = .22; P('#ffb63d', 17 + Math.cos(a) * 17, 17 + Math.sin(a) * 17, 17 + Math.cos(a + q) * 10, 17 + Math.sin(a + q) * 10, 17 + Math.cos(a - q) * 10, 17 + Math.sin(a - q) * 10); } E('#ffd24a', 17, 17, 10, 10); E('#fff0a8', 14, 14, 4, 4); }],
+  cloud: [46, 24, ({E, R}) => { E('#fff', 13, 15, 12, 8); E('#fff', 25, 10, 12, 10); E('#fff', 35, 16, 11, 7); R('#fff', 10, 14, 28, 9); R('#d3e2f0', 8, 20, 30, 3); }],
+  plane: [52, 26, ({E, P, R}) => { P('#c44a44', 42, 11, 49, 0, 52, 0, 51, 12); E('#f6f8fb', 25, 13, 25, 6); R('#c9d2de', 6, 16, 38, 2); P('#97a5b6', 20, 14, 31, 14, 42, 26, 35, 26); P('#b7c3d0', 22, 8, 29, 8, 36, 1, 32, 1); for (let i = 0; i < 6; i++) R('#4a90d8', 12 + i * 5, 10, 2, 2); R('#4a90d8', 3, 10, 5, 2); }],
+  balloon: [20, 40, ({E, L, P}, c) => { E(c[0], 10, 11, 10, 11); E(c[2], 7, 7, 3, 4); P(c[1], 10, 21, 13, 25, 7, 25); L('#5a5060', 10, 25, 9, 31); L('#5a5060', 9, 31, 11, 39); }],
+  ship: [64, 40, ({P, R, E}) => { P('#2f4a78', 0, 24, 64, 24, 54, 40, 9, 40); R('#d8443c', 5, 35, 53, 3); R('#fff', 12, 15, 40, 9); R('#e4e9f0', 18, 8, 26, 7); for (let i = 0; i < 6; i++) R('#4a90d8', 15 + i * 6, 18, 3, 3); R('#e0843c', 25, 0, 6, 8); R('#e0843c', 35, 0, 6, 8); R('#2a2434', 25, 0, 6, 2); R('#2a2434', 35, 0, 6, 2); }],
+  island: [58, 34, ({P, E, R}) => { P('#7a5a3c', 14, 31, 27, 8, 36, 18, 42, 13, 52, 31); P('#4c9450', 18, 24, 27, 6, 34, 16, 42, 11, 49, 25, 40, 21, 30, 25); E('#f0d9a0', 29, 31, 29, 3); }],
+  shirt: [32, 30, ({P, R, L}, c) => { P(c[0], 8, 0, 24, 0, 32, 7, 28, 14, 24, 11, 24, 30, 8, 30, 8, 11, 4, 14, 0, 7); P('#fff', 11, 0, 21, 0, 16, 6); L(c[1], 16, 6, 16, 29); for (const y of [10, 16, 22]) R('#fff', 17, y, 2, 2); R(c[2], 9, 3, 2, 25); R(c[1], 19, 9, 4, 1); }],
+  pants: [24, 38, ({R}) => { R('#3d5a94', 1, 0, 22, 12); R('#3d5a94', 1, 12, 10, 26); R('#3d5a94', 13, 12, 10, 26); R('#6e4526', 1, 0, 22, 3); R('#f2c53d', 11, 0, 3, 3); R('#5b7cc0', 3, 5, 2, 31); R('#5b7cc0', 15, 13, 2, 23); R('#2a3f6c', 11, 3, 1, 11); R('#2a3f6c', 1, 36, 10, 2); R('#2a3f6c', 13, 36, 10, 2); }],
+  skirt: [32, 27, ({P, R, L}, c) => { P(c[0], 9, 0, 23, 0, 32, 27, 0, 27); R(c[1], 8, 0, 16, 4); for (const [a, b] of [[12, 7], [16, 16], [20, 25]]) L(c[1], a, 4, b, 26); L(c[2], 10, 5, 4, 25, 2); R(c[1], 1, 25, 30, 2); }],
+  coat: [34, 46, ({P, R, L}, c) => { P(c[0], 10, 0, 24, 0, 34, 8, 33, 30, 28, 30, 27, 14, 28, 46, 6, 46, 7, 14, 6, 30, 1, 30, 0, 8); P(c[1], 11, 0, 23, 0, 17, 13); L(c[1], 17, 12, 17, 45); for (const y of [16, 24, 32]) { R('#f4e3b0', 13, y, 2, 2); R('#f4e3b0', 20, y, 2, 2); } R(c[1], 7, 27, 21, 2); R(c[2], 9, 3, 2, 22); R(c[1], 9, 34, 5, 2); R(c[1], 21, 34, 5, 2); }],
+  sweater: [34, 30, ({P, R, L}, c) => { P(c[0], 9, 1, 25, 1, 34, 9, 32, 26, 26, 26, 26, 30, 8, 30, 8, 26, 2, 26, 0, 9); R(c[1], 12, 0, 10, 4); for (const x of [10, 14, 18, 22]) { R('#fff', x, 13, 2, 2); R('#fff', x + 2, 15, 2, 2); } R(c[2], 8, 9, 18, 2); R(c[2], 8, 19, 18, 2); R(c[1], 8, 27, 18, 3); R(c[1], 1, 23, 6, 3); R(c[1], 27, 23, 6, 3); }],
+  tie: [14, 38, ({P, L}, c) => { P(c[1], 3, 0, 11, 0, 9, 7, 5, 7); P(c[0], 5, 7, 9, 7, 14, 30, 7, 38, 0, 30); for (const y of [12, 19, 26]) L(c[2], 4 - (y - 12) / 6, y + 5, 10 + (y - 12) / 8, y, 2); }],
+  gloves: [36, 26, ({R, E}, c) => { for (const x of [0, 19]) { const f = x ? 1 : 0; R(c[0], x + 3, 6, 11, 14); for (let i = 0; i < 4; i++) R(c[0], x + 3 + i * 3, i === 0 || i === 3 ? 2 : 0, 2, 8); E(c[0], f ? x + 2 : x + 15, 12, 2, 4); R(c[1], x + 3, 19, 11, 6); R(c[2], x + 3, 21, 11, 1); R('#fff', x + 7, 12, 3, 3); } }],
+  socks: [32, 28, ({R, E}, c) => { for (const x of [0, 16]) { R(c[0], x + 5, 0, 9, 20); E(c[0], x + 7, 22, 7, 5); R('#fff', x + 5, 0, 9, 3); R(c[2], x + 5, 6, 9, 3); R(c[2], x + 5, 12, 9, 3); E(c[1], x + 2, 23, 3, 3); } }],
+  ring: [20, 24, ({E, P}) => { E('#f2c53d', 10, 16, 8.5, 8); P('#8fe3f4', 5, 4, 8, 0, 13, 0, 16, 4, 10, 10); P('#fff', 8, 1, 11, 1, 9, 5, 6, 4); E('#ffe791', 4, 14, 1.5, 3); }, 'hole', [[10, 16.5, 5.2]]],
+  hanky: [28, 24, ({R, P}, c) => { R(c[0], 0, 0, 28, 24); R(c[2], 2, 2, 24, 20); R('#fff', 4, 4, 20, 16); P(c[0], 28, 24, 14, 24, 28, 10); P(c[1], 28, 10, 14, 24, 17, 13); for (const [x, y] of [[7, 7], [14, 6], [8, 14]]) R(c[0], x, y, 3, 3); }],
+  case: [34, 42, ({R, E}, c) => { R('#5a6675', 11, 0, 12, 2); R('#5a6675', 11, 0, 2, 11); R('#5a6675', 21, 0, 2, 11); R(c[0], 1, 9, 32, 29); R(c[2], 1, 9, 32, 3); for (const x of [8, 16, 24]) R(c[1], x, 13, 2, 22); R(c[1], 1, 35, 32, 3); R('#f4e3b0', 3, 15, 5, 8); E('#22202c', 6, 40, 3, 2.5); E('#22202c', 28, 40, 3, 2.5); }],
+  train: [112, 48, ({R, E, P}) => { P('#e6ebf0', 8, 0, 112, 0, 112, 41, 0, 41, 0, 16); R('#c4ccd8', 8, 0, 104, 3); R('#3f9a5e', 0, 29, 112, 5); R('#8fd48e', 0, 27, 112, 1); P('#26324a', 4, 12, 9, 6, 17, 6, 17, 20, 3, 20); for (let i = 0; i < 4; i++) { R('#26324a', 24 + i * 22, 8, 12, 13); R('#6fa3c8', 25 + i * 22, 9, 10, 4); R('#b4bfcc', 38 + i * 22, 6, 1, 32); } R('#ffe791', 1, 23, 5, 3); R('#6a7482', 2, 41, 110, 2); for (const x of [16, 30, 82, 96]) { E('#22202c', x, 43, 5, 5); E('#8792a2', x, 43, 2, 2); } }],
+  ticket: [30, 17, ({R}) => { R('#f6d2b8', 0, 0, 30, 17); R('#e8a98a', 0, 0, 30, 2); R('#4a3a3a', 4, 5, 8, 3); R('#4a3a3a', 18, 5, 8, 3); R('#d8443c', 13, 6, 4, 1); R('#8a6a5a', 4, 11, 13, 2); R('#8a6a5a', 20, 11, 6, 2); }],
+  mag: [24, 30, ({R, E}) => { R('#cfd0cc', 1, 1, 23, 29); R('#e8788a', 0, 0, 22, 28); R('#fff', 2, 2, 18, 5); R('#d8443c', 3, 3, 13, 3); E('#f4c9a0', 11, 16, 5, 6); E('#4a2f22', 11, 11, 6, 4); R('#4a2f22', 5, 11, 2, 9); R('#4a2f22', 15, 11, 2, 9); R('#2a1c22', 8, 15, 2, 2); R('#2a1c22', 12, 15, 2, 2); R('#4a90d8', 5, 22, 12, 6); R('#ffe791', 16, 20, 5, 5); }],
+  taxi: [64, 38, ({R, E, P}) => { R('#fff', 25, 0, 14, 6); R('#d8443c', 28, 2, 8, 2); P('#f2c53d', 12, 17, 19, 5, 43, 5, 52, 17); P('#bfe3f4', 16, 17, 21, 8, 30, 8, 30, 17); P('#bfe3f4', 33, 17, 33, 8, 42, 8, 48, 17); R('#f2c53d', 0, 17, 64, 14); R('#ffe791', 0, 17, 64, 2); for (let i = 0; i < 11; i++) { R('#2a2434', i * 6, 22, 3, 2); R('#2a2434', i * 6 + 3, 24, 3, 2); } R('#c28a1f', 0, 28, 64, 3); R('#fff', 0, 19, 3, 3); for (const x of [14, 49]) { E('#22202c', x, 31, 7, 7); E('#c4ccd8', x, 31, 3, 3); } }],
+  spoon: [36, 12, ({E, R}) => { E('#c4ccd8', 7, 6, 7, 5.5); E('#eef2f6', 7, 5, 5, 3.5); R('#c4ccd8', 13, 5, 23, 3); R('#eef2f6', 13, 5, 23, 1); }],
+  fork: [36, 12, ({R}) => { R('#c4ccd8', 0, 1, 11, 2); R('#c4ccd8', 0, 5, 11, 2); R('#c4ccd8', 0, 9, 11, 2); R('#c4ccd8', 9, 1, 5, 10); R('#c4ccd8', 14, 5, 22, 3); R('#eef2f6', 10, 5, 26, 1); }],
+  hashi: [38, 12, ({L, R}) => { L('#c23a34', 0, 2, 36, 0, 2); L('#c23a34', 0, 8, 36, 5, 2); R('#f2c53d', 29, 0, 3, 3); R('#f2c53d', 29, 5, 3, 3); R('#8a552e', 5, 8, 5, 4); }],
+  bowl: [30, 25, ({E, R, P}) => { E('#fff', 15, 9, 11, 9); E('#e8e6ea', 18, 10, 6, 4); P('#4a7fc0', 0, 10, 30, 10, 23, 23, 7, 23); R('#fff', 0, 10, 30, 2); R('#dfe9f6', 4, 15, 21, 2); R('#38649c', 9, 22, 12, 3); }],
+  vase: [22, 34, ({E, R}, c) => { R(c[1], 6, 0, 10, 3); R(c[0], 7, 3, 8, 7); E(c[0], 11, 20, 10.5, 12); E(c[2], 6, 17, 3, 6); R('#fff', 2, 19, 18, 2); R(c[1], 6, 31, 10, 3); }],
+  bento: [36, 24, ({R, E}) => { R('#7a1c28', 0, 0, 36, 24); R('#2a1c22', 2, 2, 32, 20); R('#fff', 3, 3, 15, 18); E('#d8443c', 10, 12, 3, 3); R('#f2c53d', 19, 3, 14, 7); R('#c28a1f', 19, 6, 14, 1); E('#c4704a', 23, 15, 4, 5); R('#5fae58', 28, 11, 5, 10); }],
+  grape: [22, 30, ({E, R}) => { R('#6e4526', 10, 0, 2, 7); E('#5fae58', 15, 4, 5, 3); for (const [x, y] of [[5, 10], [11, 10], [17, 10], [8, 15], [14, 15], [5, 16], [17, 16], [8, 21], [14, 21], [11, 26]]) { E('#7a42c0', x, y, 3.8, 3.8); R('#bd8cf2', x - 2, y - 2, 2, 2); } }],
+  stove: [38, 42, ({R, E}) => { R('#d9d4c8', 0, 3, 38, 35); R('#f4f0e6', 0, 3, 38, 3); R('#5a6675', 8, 0, 22, 3); R('#3a2a2a', 4, 9, 30, 19); for (let x = 6; x < 33; x += 5) { R('#ff8a3c', x, 11, 3, 15); R('#ffd24a', x + 1, 13, 1, 11); } R('#8a8478', 4, 18, 30, 1); E('#d8443c', 30, 33, 2.5, 2.5); R('#8a8478', 5, 32, 14, 2); R('#4a4640', 3, 38, 7, 4); R('#4a4640', 28, 38, 7, 4); }],
+  radio: [36, 26, ({R, E, L}, c) => { L('#8792a2', 28, 8, 34, 0); R(c[0], 0, 7, 36, 19); R(c[2], 0, 7, 36, 3); E('#2a2434', 10, 17, 7, 7); E('#5a6174', 10, 17, 4, 4); R('#f7e6ca', 20, 12, 13, 5); R('#d8443c', 26, 12, 1, 5); E('#fff', 23, 21, 2, 2); E('#fff', 30, 21, 2, 2); R(c[1], 0, 24, 36, 2); }],
+  piano: [66, 58, ({R}) => { R('#2a2230', 2, 0, 62, 32); R('#463a50', 2, 0, 62, 3); R('#3a3044', 8, 7, 50, 18); R('#f7f1e0', 25, 10, 16, 12); for (const y of [13, 16, 19]) R('#8a8a90', 27, y, 12, 1); R('#2a2230', 0, 30, 66, 9); R('#fff', 4, 31, 58, 5); for (let i = 0; i < 14; i++) { R('#8a8a90', 8 + i * 4, 31, 1, 5); if (i % 7 !== 2 && i % 7 !== 6) R('#1c1420', 7 + i * 4, 31, 2, 3); } R('#2a2230', 4, 39, 58, 15); R('#1c1420', 8, 41, 50, 11); R('#2a2230', 2, 39, 5, 19); R('#2a2230', 59, 39, 5, 19); R('#f2c53d', 30, 53, 6, 2); }],
+  note: [24, 28, ({R}, c) => { R(c[0], 2, 0, 22, 28); R(c[1], 2, 0, 4, 28); R('#fff', 9, 5, 12, 8); R('#8a8a90', 11, 8, 8, 1); R('#8a8a90', 11, 10, 6, 1); for (let y = 2; y < 27; y += 4) R('#c4ccd8', 0, y, 5, 2); R(c[2], 9, 18, 12, 2); }],
+  pen: [36, 9, ({R, P}, c) => { P('#c4ccd8', 28, 1, 36, 4, 28, 8); R('#2a1c22', 34, 4, 2, 1); R(c[0], 6, 1, 22, 7); R(c[2], 6, 1, 22, 2); R(c[1], 0, 1, 8, 7); R('#f2c53d', 8, 1, 2, 7); R('#c4ccd8', 1, 0, 10, 1); }],
+  stamp: [22, 26, ({R, E, P}) => { R('#fff', 1, 1, 20, 24); for (let i = 0; i < 6; i++) { R('#fff', i * 4, 0, 2, 26); } for (let i = 0; i < 7; i++) R('#fff', 0, i * 4, 22, 2); R('#a8d8f4', 4, 4, 14, 18); P('#4a7fc0', 4, 18, 11, 8, 18, 18); P('#fff', 9, 11, 11, 8, 13, 11); R('#5fae58', 4, 18, 14, 4); E('#d8443c', 15, 7, 2, 2); }],
+  money: [38, 24, ({R, E}) => { R('#8a9c74', 3, 4, 35, 18); R('#dfe6c8', 0, 0, 35, 18); R('#8a9c74', 2, 2, 31, 1); R('#8a9c74', 2, 15, 31, 1); E('#b8c69a', 24, 9, 6, 6); E('#7a8a64', 24, 8, 3, 4); R('#5a6a48', 5, 5, 9, 3); R('#5a6a48', 5, 10, 6, 2); E('#c28a1f', 7, 19, 5, 5); E('#f2c53d', 7, 18, 5, 5); R('#c28a1f', 6, 15, 2, 6); }],
+  soap: [30, 20, ({E, R}) => { E('#8fd0c8', 15, 16, 15, 4); E('#f7b8cc', 15, 11, 11, 6); E('#ffdbe6', 13, 9, 7, 3); E('#e8f8fc', 5, 5, 3.5, 3.5); E('#e8f8fc', 24, 3, 2.8, 2.8); E('#e8f8fc', 11, 2, 2, 2); R('#fff', 4, 3, 1, 1); }],
+  bin: [26, 34, ({P, R, E}) => { P('#7c93a8', 1, 8, 25, 8, 22, 34, 4, 34); E('#fff', 9, 6, 5, 5); E('#e4e1d6', 17, 5, 5, 5); R('#94acc2', 0, 7, 26, 4); for (const x of [7, 12, 17]) R('#5c7188', x, 13, 2, 18); }],
+  moon: [30, 30, ({E, R}) => { E('#ffe9a8', 15, 15, 14.5, 14.5); E('#e8c878', 10, 10, 3, 3); E('#e8c878', 20, 17, 4, 3); E('#e8c878', 11, 21, 2, 2); E('#fff6d8', 8, 16, 2, 4); }],
+  star: [26, 25, ({P}) => { const a = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 5.5 : 13, t = -Math.PI / 2 + i * Math.PI / 5; a.push(13 + Math.cos(t) * r, 13.5 + Math.sin(t) * r); } P('#ffd23d', ...a); P('#fff0a8', 13, 4, 15, 11, 11, 15, 8, 10); }],
+  mount: [74, 34, ({P}) => { P('#4f6f9c', 0, 34, 30, 0, 44, 0, 74, 34); P('#6d8dba', 0, 34, 30, 0, 36, 0, 26, 34); P('#fff', 19, 12, 30, 0, 44, 0, 55, 12, 48, 10, 43, 15, 37, 10, 31, 15, 26, 10); }],
+  boy: dtWho({h: 46, hair: '#4a2f22', top: '#5aa08c', leg: '#4a5670', shoe: '#e8e4dc'}), girl: dtWho({w: 24, h: 46, hair: '#7a4426', tails: 1, top: '#e9ddc4', skirt: 1, shoe: '#5b3520'}),
+  man: dtWho({h: 66, hair: '#2a2024', top: '#5a6478', leg: '#353c4c', tie: '#2a3040', top2: '#4e576a'}), woman: dtWho({h: 64, hair: '#3a2620', long: 22, top: '#5f9ea0', skirt: 1, shoe: '#4a3040'}),
+  granny: dtWho({h: 58, up: 3, hair: '#d9d7de', bun: 1, glass: 1, top: '#8a7a68', skirt: 1, apron: '#efe6d4'}), grandpa: dtWho({h: 60, hair: '', glass: 1, beard: '#f0eef2', top: '#7a6a4c', leg: '#5a5248', coat: '#5a4c34'}),
+  cop: dtWho({h: 66, hair: '#2a2024', cap: '#2c3e66', top: '#2f4675', leg: '#24345a', belt: '#1a1a22', tie: '#1a2440'}), cook: dtWho({h: 70, up: 8, hair: '#4a2f22', toque: 1, top: '#fff', leg: '#5a6478', apron: '#eef0f6'}),
+};
+const dtSp = {};
+function dtSprite(id, col, v) { // painted once, then outlined in one dark pixel so that everything reads on any background
+  const k = id + '/' + (col || '') + (v || ''); if (dtSp[k]) return dtSp[k];
+  const [w, h, fn, mode, holes] = DT_S[id], c = document.createElement('canvas'); c.width = w + 2; c.height = h + 2; const x = c.getContext('2d', {willReadFrequently: true}); x.translate(1, 1);
+  fn(dtPen(x), DT_COL[col] || DT_COL.blue, v);
+  const im = x.getImageData(0, 0, w + 2, h + 2), d = im.data, W = w + 2, H = h + 2, on = (a, b) => a >= 0 && b >= 0 && a < W && b < H && d[(b * W + a) * 4 + 3] > 40;
+  if (holes) for (const [cx, cy, r] of holes) for (let b = 0; b < H; b++) for (let a = 0; a < W; a++) if ((a - 1 - cx + .5) ** 2 + (b - 1 - cy + .5) ** 2 < r * r) { const i = (b * W + a) * 4; if (mode === 'hole' || (d[i] === 42 && d[i + 1] === 42)) d[i + 3] = 0; }
+  const add = []; for (let b = 0; b < H; b++) for (let a = 0; a < W; a++) if (!on(a, b) && (on(a - 1, b) || on(a + 1, b) || on(a, b - 1) || on(a, b + 1))) add.push((b * W + a) * 4);
+  for (const i of add) { d[i] = 38; d[i + 1] = 26; d[i + 2] = 40; d[i + 3] = 255; }
+  x.putImageData(im, 0, 0); return dtSp[k] = c;
+}
+// scenes: rows of things from far to near; every clue is worked out from the real places, so it is always true
+const dtL = s => s.split(' ');
+const DT_SC = {
+  room: {ru: 'Комната', ja: '部屋[へや]', top: 'table', wall: dtL('window clock picture calendar mirror map'), back: dtL('piano stove bin tv shelf door chair sofa bed flower guitar'), ppl: dtL('boy girl man woman granny grandpa'), on: dtL('radio vase note pen stamp money grape ring book lamp phone camera glass pc glasses wallet letter paper key coffee'), under: dtL('cat box ball bag shoes'), front: dtL('socks case radio shoes dog ball doll bag hat cat umbrella box rabbit book'),
+    bg: ({R}) => { R('#e9d6b0', 0, 0, 256, 112); for (let i = 8; i < 256; i += 16) R('#e1cba0', i, 0, 4, 112); R('#a5744a', 0, 106, 256, 6); R('#c08a58', 0, 112, 256, 72); for (let y = 122; y < 184; y += 12) R('#a87345', 0, y, 256, 1); for (let i = 0; i < 24; i++) R('#a87345', (i * 53) % 256, 112 + (i % 6) * 12 - 2, 1, 12); R('#7f9a86', 20, 150, 216, 30); R('#94ae98', 24, 153, 208, 24); }},
+  kitchen: {ru: 'Кухня', ja: '台所[だいどころ]', top: 'table', wall: dtL('window clock calendar picture'), back: dtL('stove bin fridge chair door flower shelf'), ppl: dtL('cook woman granny girl boy man'), on: dtL('bowl hashi spoon fork bento grape vase soap milk apple bread egg milk fish meat cake banana coffee plate glass mikan'), under: dtL('cat box bag'), front: dtL('bowl spoon fork hashi bento grape soap knife plate carrot melon bread egg milk fish meat cake banana coffee glass mikan apple'), fy: 172, fn: 5,
+    bg: ({R}) => { R('#d6e6df', 0, 0, 256, 112); for (let y = 0; y < 112; y += 14) R('#c4d8d0', 0, y, 256, 1); for (let x = 0; x < 256; x += 14) R('#c4d8d0', x, 0, 1, 112); R('#8a9e98', 0, 107, 256, 5); for (let y = 0; y < 5; y++) for (let x = 0; x < 13; x++) R((x + y) % 2 ? '#e8dcc6' : '#cfbea2', x * 20, 112 + y * 12, 20, 12); },
+    fg: ({R}) => { R('#7d8794', 0, 160, 256, 24); R('#a4aeba', 0, 160, 256, 14); R('#b9c2cc', 0, 160, 256, 2); R('#59626e', 0, 174, 256, 2); }},
+  class: {ru: 'Класс', ja: '教室[きょうしつ]', top: 'desk', wall: dtL('board map clock window calendar picture'), back: dtL('piano bin stove shelf door chair flower tv guitar'), ppl: dtL('boy girl woman man'), on: dtL('note pen mag stamp pencil scissors book eraser pc apple glasses letter flower'), under: dtL('bag box ball shoes'), front: dtL('case bin note chair bag ball umbrella shoes hat box book'),
+    bg: ({R}) => { R('#efe6cf', 0, 0, 256, 112); R('#c9a877', 0, 82, 256, 30); for (let x = 0; x < 256; x += 12) R('#b8945f', x, 84, 1, 26); R('#a57f4c', 0, 80, 256, 3); R('#b98f5c', 0, 112, 256, 72); for (let y = 118; y < 184; y += 11) R('#a57c4b', 0, y, 256, 1); }},
+  street: {ru: 'Улица', ja: '町[まち]', out: 1, wall: dtL('sun cloud plane bird balloon'), back: dtL('house tree post vend signal bike'), ppl: dtL('cop man woman boy girl granny grandpa'), hold: dtL('bento umbrella bag balloon flower ice'), np: 3, front: dtL('taxi bin car bus dog cat bike bag box'), 
+    bg: ({R, P}) => { R('#8ecbec', 0, 0, 256, 70); R('#b5dff3', 0, 50, 256, 30); const h = [30, 46, 24, 54, 38, 28, 50, 34, 44, 26, 40]; h.forEach((v, i) => { R(i % 2 ? '#a3bccb' : '#b3c9d5', i * 24, 108 - v, 24, v); for (let y = 112 - v; y < 100; y += 8) for (let x = 0; x < 3; x++) R('#c9dbe4', i * 24 + 4 + x * 6, y, 3, 4); }); R('#c9c4b6', 0, 106, 256, 34); for (let x = 0; x < 256; x += 22) R('#b5afa0', x, 108, 1, 30); R('#8f8a7e', 0, 138, 256, 4); R('#5a5f6b', 0, 142, 256, 42); for (let x = 6; x < 256; x += 40) R('#e8e4d4', x, 180, 22, 2); }},
+  park: {ru: 'Парк', ja: '公園[こうえん]', out: 1, top: 'bench', wall: dtL('sun cloud bird plane balloon'), back: dtL('bin tree flower bike signal guitar'), ppl: dtL('boy girl granny grandpa woman man'), hold: dtL('ice balloon flower umbrella bag'), on: dtL('bento grape radio mag note book camera hat bag bread glasses phone apple wallet'), under: dtL('shoes hat book'), front: dtL('dog cat rabbit ball hat bag camera umbrella doll bike'),
+    bg: ({R, E}) => { R('#93d0ee', 0, 0, 256, 80); R('#bfe5f4', 0, 58, 256, 30); for (let i = 0; i < 11; i++) E(i % 2 ? '#7fb98a' : '#8dc596', i * 26, 104, 24, 20 + i * 7 % 13); R('#8fc873', 0, 104, 256, 80); R('#a3d685', 0, 104, 256, 3); for (let i = 0; i < 60; i++) R(i % 3 ? '#7ab660' : '#b4e096', (i * 67) % 254, 110 + (i * 29) % 72, 2, 1); E('#e3d0a0', 128, 188, 150, 16); }},
+  beach: {ru: 'Пляж', ja: '海[うみ]', out: 1, sky: 22, by: 138, wall: dtL('sun cloud bird plane balloon'), mid: dtL('mount ship island'), back: dtL('tree chair umbrella guitar'), ppl: dtL('boy girl woman man grandpa granny'), hold: dtL('ice balloon flower bag'), np: 3, front: dtL('melon hat shoes glasses camera crab fish ball bag dog book'),
+    bg: ({R, E}) => { R('#8fd2f0', 0, 0, 256, 72); R('#c6ebf7', 0, 52, 256, 20); R('#3f9fc8', 0, 70, 256, 40); R('#58b4d6', 0, 84, 256, 26); for (let i = 0; i < 26; i++) R('#a5dcee', (i * 71) % 250, 74 + (i * 13) % 32, 7, 1); R('#fff', 0, 108, 256, 3); R('#f0d9a0', 0, 111, 256, 73); R('#dcc084', 0, 111, 256, 2); for (let i = 0; i < 70; i++) R(i % 2 ? '#dfc58c' : '#fae9bd', (i * 59) % 254, 116 + (i * 31) % 66, 2, 1); }},
+  shop: {ru: 'Магазин', ja: '店[みせ]', top: 'table', wall: dtL('clock mirror picture calendar shirt hat window'), back: dtL('coat tie pants skirt shelf door sweater case mirror'), ppl: dtL('woman man girl granny grandpa boy'), hold: dtL('bag hat umbrella hanky'), on: dtL('gloves socks ring wallet glasses hanky tie hat bag shoes money'), under: dtL('box shoes case bin'), front: dtL('coat shoes bag hat umbrella skirt shirt sweater gloves socks case box'),
+    bg: ({R}) => { R('#f1dfe0', 0, 0, 256, 112); for (let i = 0; i < 256; i += 32) R('#e9d0d3', i, 0, 16, 112); R('#b98a8e', 0, 104, 256, 8); R('#d8c7b4', 0, 112, 256, 72); for (let y = 112; y < 184; y += 18) R('#c6b29c', 0, y, 256, 1); for (let x = 0; x < 256; x += 36) R('#c6b29c', x, 112, 1, 72); R('#8f6f98', 14, 150, 228, 31); R('#a585ae', 17, 153, 222, 25); }},
+  station: {ru: 'Станция', ja: '駅[えき]', out: 1, top: 'bench', wall: dtL('sun cloud plane bird clock'), back: dtL('train signal vend bin post flower case'), ppl: dtL('man woman cop boy girl granny grandpa'), hold: dtL('case umbrella bag bento flower mag'), on: dtL('ticket mag bento paper wallet phone hat book umbrella glasses'), under: dtL('bag shoes case cat'), front: dtL('ticket mag wallet bag umbrella hat case dog key money phone bento hanky'),
+    bg: ({R}) => { R('#a4d6ee', 0, 0, 256, 66); R('#8fae9a', 0, 58, 256, 26); for (let i = 0; i < 14; i++) R(i % 2 ? '#7f9f8c' : '#9cbaa6', i * 19, 52 - (i * 7) % 13, 19, 30); R('#6a6470', 0, 82, 256, 26); R('#8f8a94', 0, 88, 256, 2); R('#8f8a94', 0, 98, 256, 2); for (let x = 3; x < 256; x += 14) R('#54404a', x, 86, 6, 16); R('#c9cdd2', 0, 108, 256, 76); R('#f2c53d', 0, 114, 256, 6); for (let x = 2; x < 256; x += 6) R('#d8a828', x, 116, 2, 2); for (let y = 136; y < 184; y += 16) R('#b4b9c0', 0, y, 256, 1); for (let x = 10; x < 256; x += 32) R('#b4b9c0', x, 120, 1, 64); }},
+  night: {ru: 'Ночной город', ja: '夜[よる]の 町[まち]', out: 1, wall: dtL('moon star cloud plane balloon'), back: dtL('house tree post vend signal bike'), ppl: dtL('cop man woman boy girl granny grandpa'), hold: dtL('umbrella bag flower balloon ice'), np: 3, front: dtL('taxi cat car dog bus bike bin box'),
+    bg: ({R}) => { R('#1c2450', 0, 0, 256, 70); R('#2c3468', 0, 46, 256, 36); for (let i = 0; i < 40; i++) R(i % 3 ? '#8a94c8' : '#fff', (i * 83) % 254, (i * 37) % 62, 1, 1); [34, 50, 28, 58, 42, 30, 54, 38, 46, 28, 44].forEach((v, i) => { R(i % 2 ? '#2a3058' : '#343b68', i * 24, 108 - v, 24, v); for (let y = 112 - v; y < 100; y += 8) for (let x = 0; x < 3; x++) if ((x + y + i) % 3) R('#e8c860', i * 24 + 4 + x * 6, y, 3, 4); }); R('#6a6880', 0, 106, 256, 34); for (let x = 0; x < 256; x += 22) R('#5c5a72', x, 108, 1, 30); R('#4a4860', 0, 138, 256, 4); R('#343648', 0, 142, 256, 42); for (let x = 6; x < 256; x += 40) R('#c8c4a4', x, 180, 22, 2); }},
+};
+let DT = null, dtRaf = 0;
+const dtW = () => (WAL.dt = WAL.dt || {n: 0, day: '', paid: 0, perf: 0});
+const DT_RANK = [[0, 'Стажёр'], [3, 'Сыщик'], [8, 'Детектив'], [15, 'Инспектор'], [30, 'Комиссар'], [50, 'Легенда сыска']];
+const dtRank = n => DT_RANK.filter(r => n >= r[0]).pop()[1];
+const dtLS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+function dtLayout(sc) { // puts things in rows without overlaps; returns {rows, held}
+  const S = DT_SC[sc], used = new Set(), rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), take = id => { used.add(id); const [w, h] = DT_S[sc === 'beach' && id === 'tree' ? 'palm' : id]; return {id, v: id === 'clock' ? 1 + Math.floor(Math.random() * 12) : 0, s: sc === 'beach' && id === 'tree' ? 'palm' : id, w: w + 2, h: h + 2}; };
+  const pick = (pool, room, max, gap = 7) => { const out = []; for (const id of shuffle(pool)) { if (out.length >= max) break; if (used.has(id) || DT_S[id][0] + gap > room) continue; const o = take(id); room -= o.w + gap; out.push(o); } return out; };
+  const spread = (its, x0, x1, tight) => { let free = x1 - x0 - its.reduce((n, o) => n + o.w, 0); const cut = shuffle(its.map((o, i) => i + 1).concat(0)).map(() => .5 + Math.random()), sum = cut.reduce((a, b) => a + b, 0); let x = x0; its.forEach((o, i) => { x += free * cut[i] / sum; o.x = Math.round(x); x += o.w; }); return its; };
+  const rows = [], add = (k, its, y, mid) => { its.forEach(o => { o.row = k; o.y = mid ? y - (o.h >> 1) : y - o.h; }); rows.push({k, its}); };
+  // people first: they are the landmarks
+  const np = S.np || 2, ppl = shuffle(S.ppl).slice(0, np).map(take); let held = null, hw = 0;
+  if (Math.random() < (S.hold ? .85 : .45)) { const p = ppl[0], h = take(shuffle(S.hold || dtL('flower bag book ice balloon'))[0]); p.held = held = h; h.by = p; p.pw = p.w; p.w += h.w - 3; }
+  const top = S.top && !((sc === 'room' || sc === 'station') && Math.random() < .45) ? take(S.top) : null; let room = 246 - ppl.reduce((n, o) => n + o.w + 7, 0) - (top ? top.w + 7 : 0);
+  const big = sc === 'station' && !top && [take('train')]; if (big) room -= big[0].w + 7; let back = [...(big || []), ...pick(S.back, room, big ? 1 : 4)]; const thin = back.find(o => o.w < 46);
+  if (thin && !ppl[1].held && Math.random() < .55) { const rest = back.filter(o => o !== thin).concat(ppl.slice(2)); if (top) rest.push(top); const g = shuffle([...rest, null]); back = g.flatMap(o => o ? [o] : ppl[0].held ? [ppl[1], thin, ppl[0]] : [ppl[0], thin, ppl[1]]); } else back = shuffle([...back, ...ppl, ...(top ? [top] : [])]);
+  add('wall', spread(pick(S.wall, 236, S.out ? 4 : 5, 12), 5, 251), S.sky || (S.out ? 27 : 31), 1);
+  if (S.mid) add('mid', spread(pick(S.mid, 236, 2, 20), 8, 248), 81);
+  add('back', spread(back, 4, 252), S.by || 130);
+  if (top) { const on = spread(pick(S.on, top.w - 6, rnd(2, 3), 5), top.x + 3, top.x + top.w - 3); add('on', on, top.y + 2); if (Math.random() < .7) { const u = pick(S.under.filter(id => DT_S[id][1] < top.h - 3), 80, 1); if (u[0]) u[0].x = top.x + rnd(14, top.w - 14 - u[0].w); add('under', u, 130); } }
+  add('front', spread(pick(S.front, 244, S.fn || 4, 12), 5, 251), S.fy || 180);
+  if (held) { const p = held.by, H = p.h - 2, up = held.id === 'bag'; held.row = 'held'; held.x = p.x + p.pw - 5; const hand = p.y + (H < 50 ? 27 : 32) + (H > 68 ? 8 : 0); held.y = up ? hand - 1 : hand + (held.id === 'balloon' || held.id === 'umbrella' ? 3 : 9) - held.h; }
+  // colours: exactly one purple thing, the rest differ as far as possible
+  const all = rows.flatMap(r => r.its).concat(held || []), fix = new Set(all.map(o => DT_WORDS[o.id].col)), stars = shuffle(all.filter(o => DT_WORDS[o.id].col === '*')), cs = ['purple', ...shuffle(['pink', 'red', 'yellow'].filter(c => !fix.has(c))), 'blue', 'green'];
+  stars.forEach((o, i) => { o.col = cs[i] || (i % 2 ? 'blue' : 'green'); });
+  return {sc, rows, all, held, top};
+}
+const DT_NOCOL = {pink: dtL('ice rabbit cake meat doll soap mag ticket'), red: dtL('mag bento taxi train calendar cake meat ice house doll fridge ship map letter crab picture dog plane'), yellow: dtL('moon star bento money soap taxi sun paper bread doll ice cake fridge picture'), purple: []};
+function dtClues(L) { // every true and unambiguous clue of the scene
+  const S = DT_SC[L.sc], out = [], N = o => DT_WORDS[o.id], liv = o => /^(cat|dog|rabbit|bird|crab)$/.test(o.id), be = o => liv(o) ? 'いますか。' : 'ありますか。', fish = {}, Q = 'Что находится ', J = (o, p) => `${p}に 何[なに]が ${be(o)}`;
+  const push = (type, t, refs, ru, ja) => { const w = N(t); if (!w.p) out.push({type, t, refs, ru, ja, pl: ja.replace(/ 何[^ ]+ [^ ]+か。$/, '')}); else if (!/^(on|under|people|above|below)$/.test(type)) out.push({type: 'who', t, refs, ru: ru.replace('Что находится', 'Кто'), ja: ja.replace(/何\[なに\]が .*$/, 'だれが いますか。')}); };
+  const cnt = c => L.all.filter(o => (o.col || N(o).col) === c).length, colOk = o => o.col && DT_CRU[o.col] && cnt(o.col) === 1 && !L.all.some(q => DT_NOCOL[o.col].includes(q.id));
+  let duo = [];
+  for (const r of L.rows) { const a = r.its; if (r.k === 'under') continue;
+    for (let i = 0; i < a.length; i++) { const p = a[i], q = a[i + 1], z = a[i + 2], g = (u, v) => v.x - u.x - u.w;
+      if (!q || g(p, q) > 46) continue;
+      if (!p.held) push('right', q, [p], `${Q}сразу справа от ${N(p).gen}?`, J(q, `${N(p).ja}の すぐ 右[みぎ]`));
+      push('left', p, [q], `${Q}сразу слева от ${N(q).gen}?`, J(p, `${N(q).ja}の すぐ 左[ひだり]`));
+      if (colOk(p)) push('colour', q, [p], `${Q}сразу справа от ${DT_CRU[p.col][0]} предмета?`, J(q, `${DT_CRU[p.col][2]} 物[もの]の すぐ 右[みぎ]`));
+      if (colOk(q)) push('colour', p, [q], `${Q}сразу слева от ${DT_CRU[q.col][0]} предмета?`, J(p, `${DT_CRU[q.col][2]} 物[もの]の すぐ 左[ひだり]`));
+      if (z && g(q, z) <= 46 && !p.held) { push('between', q, [p, z], `${Q}между ${N(p).ins} и ${N(z).ins}?`, J(q, `${N(p).ja}と ${N(z).ja}の 間[あいだ]`)); if (N(p).p && N(z).p && !N(q).p) duo.push([q, p, z]); }
+      if (z && g(q, z) <= 46 && p.held && N(z).p && N(p).p) duo.push([q, p, z, 1]); } }
+  if (duo.length === 1 && !duo[0][3] && !N(duo[0][0]).p) push('people', duo[0][0], duo[0].slice(1, 3), Q + 'между двумя людьми?', J(duo[0][0], '二人[ふたり]の 間[あいだ]'));
+  const row = k => (L.rows.find(r => r.k === k) || {its: []}).its;
+  if (L.top) { const T = N(L.top), on = row('on'), un = row('under')[0], bn = L.top.id === 'bench', a = bn ? 'скамейке' : 'столе';
+    if (on.length === 1) push('on', on[0], [L.top], `${Q}на ${a}?`, J(on[0], `${T.ja}の 上[うえ]`));
+    if (on.length > 1) { const l = on[0], r = on[on.length - 1]; push('on', l, [L.top], `Какой предмет на ${a} самый левый?`, J(l, `${T.ja}の 上[うえ]の いちばん 左[ひだり]`)); push('on', r, [L.top], `Какой предмет на ${a} самый правый?`, J(r, `${T.ja}の 上[うえ]の いちばん 右[みぎ]`)); }
+    if (un) push('under', un, [L.top], `${Q}под ${T.ins}?`, J(un, `${T.ja}の 下[した]`)); }
+  if (L.held) push('held', L.held, [L.held.by], `Что держит ${N(L.held.by).ru}?`, `${N(L.held.by).ja}は 何[なに]を 持[も]って いますか。`);
+  if (L.held) push('who', L.held.by, [L.held], `Кто держит ${DT_ACC(N(L.held))}?`, `だれが ${N(L.held).ja}を 持[も]って いますか。`);
+  const hit = (u, v) => u.x < v.x + v.w && v.x < u.x + u.w, mid = (t, f) => { const c = t.x + t.w / 2; return c > f.x + 2 && c < f.x + f.w - 2; };
+  if (!S.mid) for (const w of row('wall')) for (const f of row('back')) {
+    if (!N(f).p && f.w >= 24 && mid(w, f) && row('wall').filter(q => hit(q, f)).length === 1) push('above', w, [f], `${Q}${S.out ? '' : 'на стене '}прямо над ${N(f).ins}?`, J(w, `${N(f).ja}の 真上[まうえ]`));
+    if (f !== L.top && w.w >= 24 && mid(f, w) && row('back').filter(q => hit(q, w)).length === 1) push('below', f, [w], `${Q}прямо под ${N(w).ins}?`, J(f, `${N(w).ja}の 真下[ました]`)); }
+  return out;
+}
+const DT_ACC = w => w.acc || (w.acc = /[^ь]а$/.test(w.ru.split(' ')[0]) && w.ru.split(' ').length === 1 ? w.ru.slice(0, -1) + 'у' : /я$/.test(w.ru) && w.ru.split(' ').length === 1 ? w.ru.slice(0, -1) + 'ю' : /^(кролик|краб)$/.test(w.ru) ? w.gen : w.ru);
+// answers that are not things of the picture: id | word[reading] | other readings | Russian
+const DT_X = `c-red|赤[あか]|あかい,あかいろ,レッド|красный
+c-blue|青[あお]|あおい,あおいろ,ブルー|синий
+c-yellow|黄色[きいろ]|きいろい,イエロー|жёлтый
+c-green|緑[みどり]|みどりいろ,グリーン|зелёный
+c-purple|紫[むらさき]|むらさきいろ|фиолетовый
+c-pink|ピンク|ピンクいろ,ももいろ|розовый
+n-2|二人[ふたり]|ににん|два человека
+n-3|三人[さんにん]||три человека
+s-room|部屋[へや]|うち,いえ|комната
+s-kitchen|台所[だいどころ]|キッチン|кухня
+s-class|教室[きょうしつ]|がっこう,クラス|класс
+s-street|町[まち]|みち,とおり,まちなか|город, улица
+s-park|公園[こうえん]||парк
+s-beach|海[うみ]|かいがん,ビーチ,すなはま,はま|море
+s-shop|店[みせ]|おみせ,デパート|магазин
+s-station|駅[えき]|プラットホーム,ホーム|станция
+s-night|町[まち]|よるのまち,みち,とおり|город
+p-right|右[みぎ]|みぎがわ,みぎにあります|справа
+p-left|左[ひだり]|ひだりがわ,ひだりにあります|слева
+h-1|一時[いちじ]||час
+h-2|二時[にじ]||два часа
+h-3|三時[さんじ]||три часа
+h-4|四時[よじ]||четыре часа
+h-5|五時[ごじ]||пять часов
+h-6|六時[ろくじ]||шесть часов
+h-7|七時[しちじ]|ななじ|семь часов
+h-8|八時[はちじ]||восемь часов
+h-9|九時[くじ]||девять часов
+h-10|十時[じゅうじ]||десять часов
+h-11|十一時[じゅういちじ]||одиннадцать часов
+h-12|十二時[じゅうにじ]||двенадцать часов`.split('\n').reduce((o, l) => { const [id, ja, alt, ru] = l.split('|'); o[id] = {id, ja, w: unruby(ja), k: rkana(ja), alt: alt ? alt.split(',') : [], ru, x: 1}; return o; }, {});
+// ---- the word bank: every N5 and N4 word with its own Japanese clue (dt_words.json, built by tools/dt_words.py; rows are append-only)
+let DTB = [];
+function dtBank() { DTB = (DTJ.w || []).map(([ja, k, alt, ru, q, lv], i) => ({i, ja, w: unruby(ja), k, alt: alt ? alt.split(',') : [], ru, q, lv, vb: /(ть|ться|ти|чь)(?=$|[ ;,(])/.test(ru) && /[うくぐすつぬぶむる]$/.test(k), n: 1})).map(w => ({...w, bare: w.w.replace(/～/g, '')})); }
+// solved words = one bit per row, kept as hex in the wallet
+const dtBit = (s, i) => (parseInt((s || '')[i >> 2] || '0', 16) >> (i & 3)) & 1;
+const dtSet = (s, i) => { const a = [...(s || '').padEnd((i >> 2) + 1, '0')]; a[i >> 2] = (parseInt(a[i >> 2], 16) | 1 << (i & 3)).toString(16); return a.join(''); };
+const dtOr = (a, b) => { a = a || ''; b = b || ''; let o = ''; for (let i = 0; i < Math.max(a.length, b.length); i++) o += (parseInt(a[i] || '0', 16) | parseInt(b[i] || '0', 16)).toString(16); return o; };
+const dtKnown = () => { const v = dtW().v, r = [[0, 0], [0, 0]]; for (const w of DTB) { const a = r[5 - w.lv]; a[1]++; if (dtBit(v, w.i)) a[0]++; } return r; };
+function dtLearn(w) { const W = dtW(); for (const b of DTB) if ((b.bare === w.w && b.k === w.k) || b === w) W.v = dtSet(W.v, b.i); }
+// more questions about the same picture: whole sentences, always one right answer
+function dtMore(L) {
+  const S = DT_SC[L.sc], N = o => DT_WORDS[o.id], out = [], put = (type, t, ans, ja, ru, refs = []) => out.push({type, t, refs, ja, ru, ans: DT_X[ans]}), liv = o => N(o).p || /^(cat|dog|rabbit|bird|crab)$/.test(o.id);
+  put('where', null, 's-' + L.sc, 'ここは どこですか。', 'Что это за место?');
+  const n = L.all.filter(o => N(o).p).length; if (DT_X['n-' + n]) put('count', null, 'n-' + n, 'この 絵[え]に 人[ひと]が 何人[なんにん] いますか。', 'Сколько людей на картинке?');
+  const c = L.all.find(o => o.id === 'clock'); if (c) put('time', c, 'h-' + c.v, '時計[とけい]を 見[み]てください。 今[いま]、何時[なんじ]ですか。', 'Посмотрите на часы. Который час?');
+  for (const o of L.all) if (o.col && DT_X['c-' + o.col]) put('hue', o, 'c-' + o.col, `${N(o).ja}は 何色[なにいろ]ですか。`, `Какого цвета ${N(o).ru}?`);
+  for (const r of L.rows) if (r.k !== 'under') r.its.forEach((p, i) => { const q = r.its[i + 1]; if (!q || p.held) return; for (const [a, b, d] of [[p, q, 'left'], [q, p, 'right']]) put('pos', a, 'p-' + d, `${N(a).ja}は ${N(b).ja}の 右[みぎ]に ${liv(a) ? 'いますか' : 'ありますか'}、左[ひだり]に ${liv(a) ? 'いますか' : 'ありますか'}。`, `${N(a).ru[0].toUpperCase() + N(a).ru.slice(1)} справа или слева от ${N(b).gen}?`, [b]); });
+  return out;
+}
+const DT_WT = {right: 1.6, left: 1.6, between: 1.6, colour: 1.7, people: 2.6, on: 1.8, under: 1.9, held: 2.1, above: 1.8, below: 1.7, who: 1.2, where: 1.5, count: 1.5, time: 2.4, hue: 1.5, pos: 1.4};
+function dtPick(C, n, ok, seen) { // different types, different landmarks, things not seen lately
+  const out = [], cn = {}, got = new Set(), refs = {};
+  while (out.length < n) { let b = null, bs = 0; for (const c of C) { const id = c.t ? c.t.id : c.type; if (got.has(id) || !ok(c, out) || (c.ans && cn[c.type])) continue; const s = (DT_WT[c.type] || 1) * (.5 + Math.random()) / (1 + 1.6 * (cn[c.type] || 0)) / (1 + c.refs.reduce((k, r) => k + (refs[r.id] || 0), 0) * .6) * (seen.includes(id) ? .3 : 1); if (s > bs) { bs = s; b = c; } }
+    if (!b) return null; got.add(b.t ? b.t.id : b.type); cn[b.type] = (cn[b.type] || 0) + 1; b.refs.forEach(r => { refs[r.id] = (refs[r.id] || 0) + 1; }); out.push(b); }
+  return out;
+}
+function dtWords(n, L) { // words not solved yet come first, N5 and N4 by turns; a person of the picture says each of them
+  const v = dtW().v, last = dtLS('jl-dt-ws') || [], out = [], ppl = shuffle(L.all.filter(o => DT_WORDS[o.id].p)), pool = lv => { const a = DTB.filter(w => w.lv === lv && !out.some(c => c.ans === w || c.ans.k === w.k)), f = a.filter(w => !dtBit(v, w.i)), g = f.filter(w => !last.includes(w.i)); return g.length ? g : f.length ? f : a; };
+  for (let i = 0; i < n; i++) { let p = pool(i % 2 ? 4 : 5); if (!p.some(w => !dtBit(v, w.i))) { const q = pool(i % 2 ? 5 : 4); if (q.some(w => !dtBit(v, w.i))) p = q; } const w = p[Math.floor(Math.random() * p.length)]; if (!w) break; out.push({type: 'word', t: null, by: ppl[i % ppl.length], refs: [], ans: w, ja: w.q}); }
+  dtLS('jl-dt-ws', [...out.map(c => c.ans.i), ...last].slice(0, 200)); return out;
+}
+const DT_LOC = /^(right|left|between|colour|people|on|under|held|above|below)$/;
+const dtDef = id => { const w = DT_WORDS[id], b = DTB.find(b => b.bare === w.w && !b.q.includes('＿')); return (DTJ.d || {})[id] || (b && b.q) || ''; };
+function dtCase(sc, neg, quiet) {
+  const seen = dtLS('jl-dt-seen') || [];
+  for (let k = 0; k < 80; k++) { const L = dtLayout(sc), loc = dtClues(L).map(c => ({...c, ans: null})); let out;
+    if (neg) { // the things of the clues are taken off the picture, their landmarks stay
+      const near = (a, b) => a.x < b.x + b.w + 1 && b.x < a.x + a.w + 1 && a.y < b.y + b.h + 1 && b.y < a.y + a.h + 1;
+      out = dtPick(loc.filter(c => DT_LOC.test(c.type) && c.t !== L.top && !DT_WORDS[c.t.id].p && dtDef(c.t.id)), 5, (c, o) => !o.some(q => q.refs.includes(c.t) || c.refs.includes(q.t) || near(q.t, c.t)), seen);
+      if (out && (dtUni(out) === false)) out = null;
+    } else { out = dtPick([...loc, ...dtMore(L)], DTB.length ? 4 : 6, (c, o) => !o.some(q => q.type === 'hue' && c.type === 'hue') && o.filter(q => q.type === 'hue' || q.type === 'pos').length < 2, seen);
+      if (out) { const w = quiet ? [] : dtWords(4, L); out = out.flatMap((c, i) => w[i] ? [c, w[i]] : [c]); } }
+    if (!out) continue; out.forEach(c => { if (!c.ans) c.ans = DT_WORDS[c.t.id]; });
+    if (!quiet) dtLS('jl-dt-seen', [...out.filter(c => c.type !== 'word').map(c => c.t ? c.t.id : c.type), ...seen].slice(0, 30)); return {L, clues: out, neg: !!neg}; }
+}
+const dtUni = out => new Set(out.map(c => dtDef(c.t.id))).size === out.length;
+function dtPaint(L, hide) { // the photo at 1:1
+  const c = document.createElement('canvas'); c.width = DT_W; c.height = DT_H; const x = c.getContext('2d'), p = dtPen(x), S = DT_SC[L.sc]; S.bg(p);
+  const put = o => { if (!hide || !hide.has(o)) x.drawImage(dtSprite(o.s, o.col, o.v), o.x, o.y); }, sh = o => { x.fillStyle = 'rgba(30,20,40,.22)'; const w = o.pw || o.w, m = o.x + w / 2, b = o.y + o.h; for (let i = -2; i < 3; i++) { const q = w * .5 * Math.sqrt(1 - (i / 3) ** 2); x.fillRect(Math.round(m - q), b + i - 1, Math.round(q * 2), 1); } };
+  for (const r of L.rows) { if (r.k === 'front' && S.fg) S.fg(p); for (const o of r.its) { if (r.k !== 'wall' && r.k !== 'mid' && !(o === L.top) && !(hide && hide.has(o))) sh(o); put(o); if (o.held) put(o.held); } }
+  return c;
+}
+// ---- the detective screen
+const dtHira = s => kana(String(s).replace(/m(?=[bp])/gi, 'n').replace(/tch/gi, 'cch')).replace(/t(?=ち)/g, 'っ').replace(/[nｎ]$/, 'ん').replace(/ふあ/g, 'ふぁ').replace(/てぃ/g, 'ち').replace(/でぃ|ぢ/g, 'じ').replace(/づ/g, 'ず').replace(/ぉ[おー]/g, 'ぉう'), DT_V = {a: 'あかさたなはまやらわがざだばぱゃぁ', i: 'いきしちにひみりぎじぢびぴぃ', u: 'うくすつぬふむゆるぐずづぶぷゅぅゔ', e: 'えけせてねへめれげぜでべぺぇ', o: 'おこそとのほもよろをごぞどぼぽょぉ'}, DT_VK = {a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お'};
+const dtVow = c => Object.keys(DT_V).find(k => DT_V[k].includes(c));
+// ー and the doubled vowel are one sound: コーヒー = koohii = ko-hi-
+const dtLong = s => { let o = ''; for (const c of dtHira(s)) { const v = c === 'ー' && o ? dtVow(o[o.length - 1]) : ''; o += v ? DT_VK[v] : c; } return o; };
+const dtBare = s => { let o = ''; for (const c of dtLong(s).replace(/っ/g, '')) { const p = o && dtVow(o[o.length - 1]); if (p && (c === DT_VK[p] || (p === 'o' && c === 'う') || (p === 'e' && c === 'い'))) continue; o += c; } return o; };
+function dtCheck(typed, w) { // 2 = right, 1 = only a long vowel or a small tsu is wrong, 0 = no
+  const t = String(typed).trim(), v = dtLong(t), kat = /[ァ-ヶ]/.test(w.w), A = [w.k, w.w, ...w.alt, ...(/^お/.test(w.w) && w.k.length > 3 ? [w.k.slice(1)] : [])]; if (/^[おご]/.test(v) && !/^お/.test(w.k) && w.n) A.push(v[0] + w.k); if (!v) return 0; if (t === w.w || A.some(a => dtLong(a) === v)) return 2;
+  const flat = q => q.replace(/([おこそとのほもよろごぞどぼぽょ])う/g, '$1お').replace(/([えけせてねへめれげぜでべぺぇ])い/g, '$1え');
+  if (kat && A.some(a => flat(dtLong(a)) === flat(v))) return 2;
+  return dtBare(t).length > 1 && A.some(a => dtBare(a) === dtBare(t)) ? 1 : 0;
+}
+function dtHome() { DT = null; renderHome(); show('home'); }
+function dtNew() {
+  const ks = Object.keys(DT_SC), last = dtLS('jl-dt-last') || [], sc = shuffle(ks.filter(k => !last.includes(k)))[0]; dtLS('jl-dt-last', [sc, ...last].slice(0, 5));
+  // NEGATIVE turns up by itself: never twice in a row, at the latest every third case
+  const run = dtLS('jl-dt-run') || 0, neg = DTB.length > 0 && run > 0 && (run > 1 || Math.random() < .5); dtLS('jl-dt-run', neg ? 0 : run + 1);
+  const c = dtCase(sc, neg), hid = new Set(neg ? c.clues.map(q => q.t) : []);
+  DT = {...c, sc, hid, pic: dtPaint(c.L, hid), no: dtW().n + 1, i: 0, st: [], hint: 0, near: 0, miss: 0, slot: null, done: false, end: false, mis: [], coins: 0, lens: null, flash: null, t0: performance.now()};
+  if (neg) DT.inv = dtInvert(DT.pic);
+  show('dt'); $('#dt').classList.toggle('neg', DT.neg); dtRender(); if (!dtRaf) dtRaf = requestAnimationFrame(dtLoop);
+}
+const dtInvert = p => { const c = document.createElement('canvas'); c.width = DT_W; c.height = DT_H; const x = c.getContext('2d'); x.drawImage(p, 0, 0); x.globalCompositeOperation = 'difference'; x.fillStyle = '#fff'; x.fillRect(0, 0, DT_W, DT_H); return c; };
+const dtStar = n => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+function dtHead() { const S = DT_SC[DT.sc]; $('#dtHead').innerHTML = `<b>${DT.neg ? 'NEGATIVE' : 'ДЕЛО №' + DT.no}</b><span lang="ja">${ruby(S.ja)}</span><em>${DT.clues.map((c, i) => `<i class="${i < DT.st.length ? 's' + DT.st[i] : i === DT.i && !DT.end ? 'now' : ''}"></i>`).join('')}</em>`; }
+const dtGap = w => `<span class="dtgap" aria-label="пропущенное слово">${'○'.repeat([...w.k].length)}</span>`;
+function dtTask(c) { // the task itself is always in Japanese
+  if (c.type === 'word') { const w = c.ans, h = ruby(c.ja); return c.ja.includes('＿') ? h.replace(/＿/g, dtGap(w)) : `${h}<wbr> ${dtGap(w)}`; }
+  if (DT.neg) return c.type === 'held' ? `${ruby(DT_WORDS[c.t.by.id].ja + 'は 何[なに]かを 持[も]って いました。 ' + dtDef(c.t.id))}` : ruby(`${c.pl} 何[なに]かが ${/いますか。$/.test(c.ja) ? 'いました' : 'ありました'}。 ${dtDef(c.t.id)}`);
+  return ruby(c.ja);
+}
+function dtRender() {
+  dtHead(); const c = DT.clues[DT.i], word = c.type === 'word', by = word && c.by ? DT_WORDS[c.by.id] : null;
+  $('#dtBody').innerHTML = `<div class="dtnote"><small><span lang="ja">${DT.neg ? 'なくなった物' : word ? '証言' : '手がかり'}</span> ${DT.i + 1} / ${DT.clues.length}${by ? ` · <i lang="ja">${ruby(by.ja)}</i>` : ''}${word ? ` · N${c.ans.lv}` : ''}</small>${c.ru ? '<button id="dtTr" aria-expanded="false" aria-controls="dtRu">Перевод</button>' : '<span></span>'}<p id="dtQ" lang="ja">${dtTask(c)}</p>${c.ru ? `<p id="dtRu" hidden>${esc(DT.neg ? c.ru.replace('?', '? ') + 'Какой предмет, сказано во второй фразе.' : c.ru)}</p>` : ''}${word && c.ans.vb ? '<small style="grid-column:1/-1">Глагол нужен в словарной форме</small>' : ''}</div>
+    <form class="gin${DT.neg ? ' off' : ''}" id="dtForm" autocomplete="off"><input id="dtIn" lang="ja" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${DT.neg ? 'выберите место' : 'ромадзи или かな'}" aria-label="Ответ по-японски"${DT.neg ? ' disabled' : ''}><button class="start"${DT.neg ? ' disabled' : ''}>Ответить</button></form>
+    <div id="dtMsg" aria-live="polite">${DT.neg && !DT.i ? '<span>На фото пропали вещи. Найдите пустое место из задания, нажмите на него и напишите, что там было.</span>' : ''}</div><div class="dtrow"><button id="dtHint">Подсказка</button><button id="dtSkip">Не знаю</button></div>`;
+  if (!DT.neg) dtBind();
+}
+// on a phone the browser itself scrolls the field above the keyboard
+const dtFocus = i => i.focus({preventScroll: matchMedia('(hover:hover)').matches});
+function dtBind() { const i = $('#dtIn'); if (window.wanakana && localStorage.getItem('jl-roma') !== '0') wanakana.bind(i, {IMEMode: true}); if (matchMedia('(hover:hover)').matches || DT.i || DT.typed) dtFocus(i); }
+function dtSay(h, c) { const m = $('#dtMsg'); m.innerHTML = h; m.className = c || ''; }
+const dtMask = w => { const s = (w.bare || w.w), a = [...(/[ァ-ヶ]/.test(s) ? s : w.k)]; return a[0] + '○'.repeat(a.length - 1); };
+// NEGATIVE: first the empty place, then the word
+function dtTap(e) {
+  if (!DT || !DT.neg || DT.end || DT.done || DT.slot) return; const cv = $('#dtCv'), r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * DT_W, y = (e.clientY - r.top) / r.height * DT_H; let b = null, bd = 12;
+  for (const o of DT.hid) { const d = Math.hypot(Math.max(o.x - x, 0, x - o.x - o.w), Math.max(o.y - y, 0, y - o.y - o.h)), c = Math.hypot(o.x + o.w / 2 - x, o.y + o.h / 2 - y) / 1000; if (d + c < bd) { bd = d + c; b = o; } }
+  if (!b) return; if (b === DT.clues[DT.i].t) { dtOpen(); return; }
+  DT.miss++; DT.bad = {o: b, t: performance.now()}; DT.hint = Math.min(2, DT.hint + 1); sfx('hurt'); if (DT.miss > 1) { dtOpen('<b>Не это место.</b> Нужное обведено: что там было?'); return; } dtSay('<span><b>Не это место.</b> Прочитайте первую фразу ещё раз.</span>', 'no');
+}
+function dtOpen(msg) { DT.slot = DT.clues[DT.i].t; DT.slotT = performance.now(); const f = $('#dtForm'), i = $('#dtIn'); f.classList.remove('off'); i.disabled = f.querySelector('button').disabled = false; i.placeholder = 'ромадзи или かな'; DT.typed = 1; if (!msg) sfx('tick'); dtSay(`<span>${msg || '<b>Место верное.</b> Что там было?'}</span>`, msg ? 'no' : 'ok'); dtBind(); }
+const dtRoma = k => { const T = {ファ: 'fa', フィ: 'fi', フェ: 'fe', フォ: 'fo', ティ: 'ti', ディ: 'di'}; return wanakana.toRomaji(k.replace(/フ[ァィェォ]|[テデ]ィ/g, m => T[m])).replace(/([aeiou])[ー-]/g, '$1$1'); };
+function dtHintUp(pre) { // step 1: the thing is circled and named in Russian, step 2: its first kana, step 3: the answer
+  const c = DT.clues[DT.i], w = c.ans; if (DT.neg && !DT.slot && DT.hint < 2) { DT.hint++; dtOpen('<b>Место обведено.</b> Что там было?'); return; }
+  DT.hint++; if (DT.hint > 2) { dtReveal(0, pre); return; }
+  sfx('hurt'); dtSay(`${pre ? `<span>${pre}</span>` : ''}<span>${DT.hint === 1 ? `${c.t && !w.x ? 'Обведено на фото' : 'По-русски'}: <b>${esc(w.ru)}</b>. Как это по-японски?` : `<b>${esc(w.ru)}</b> начинается так: <b lang="ja">${dtMask(w)}</b>`}</span>`, pre ? 'no' : '');
+  $('#dtHint').textContent = DT.hint === 1 ? 'Ещё подсказка' : 'Показать ответ'; const i = $('#dtIn'); dtFocus(i); i.select();
+}
+function dtAnswer(v) {
+  if (!DT || DT.done || DT.end || !v.trim() || (DT.neg && !DT.slot)) return; const c = DT.clues[DT.i], w = c.ans, r = dtCheck(v, w.bare ? {...w, w: w.bare} : w); DT.typed = 1;
+  if (r === 2) { dtReveal(Math.max(1, 3 - DT.hint)); return; }
+  if (r === 1 && !DT.near) { DT.near = 1; sfx('tick'); dtSay('<span><b>Почти!</b> Проверьте долгие гласные и маленькую っ. Звёзды не сняты.</span>', 'mid'); $('#dtIn').select(); return; }
+  const o = c.type === 'word' || w.x ? null : DT.L.all.find(q => q !== c.t && !DT.hid.has(q) && dtCheck(v, DT_WORDS[q.id]) === 2); if (o) DT.flash = {o, t: performance.now()};
+  dtHintUp(o ? `<b lang="ja">${esc(DT_WORDS[o.id].k)}</b> — это ${esc(DT_WORDS[o.id].ru)}: на фото есть, но вопрос не об этом. ` : `<b>Не то:</b> <span lang="ja">${esc(dtHira(v))}</span>. `);
+}
+function dtReveal(n, pre) {
+  const c = DT.clues[DT.i], w = c.ans; DT.done = true; DT.st.push(n); DT.pop = performance.now(); dtHead(); const last = DT.i === DT.clues.length - 1;
+  if (DT.neg) { DT.hid.delete(c.t); DT.fill = {o: c.t, t: DT.pop}; DT.pic = dtPaint(DT.L, DT.hid); }
+  const key = w.w; let carded = false; if (n < 2) { DT.mis.push(w); const id = EXP[key], s = ST[id]; if (F && byId[id] && byId[id].reading === w.k) { carded = true; if (!s) addWord(id); else if (s.card.state !== 0 && s.card.due > new Date()) { s.card = {...s.card, due: new Date()}; saveCard(id); } } }
+  if (n) { dtLearn(w); DT.coins++; WAL.coins++; WAL.earned = (WAL.earned || 0) + 1; saveWallet(); coinPill(); }
+  sfx(n ? 'ok' : 'die'); setTimeout(() => play(WA[w.k]), 260);
+  if (c.type === 'word') $('#dtQ').innerHTML = c.ja.includes('＿') ? ruby(c.ja).replace(/＿/g, `<b class="dtgap">${ruby(w.bare === w.w ? w.ja : w.ja.replace(/～/g, ''))}</b>`) : ruby(c.ja);
+  $('#dtForm').outerHTML = ''; $('.dtrow').outerHTML = `<div class="dtrow"><button data-a="${esc(WA[w.k] || '')}">▶ Послушать</button><button class="start" id="dtNext">${last ? 'Закрыть дело' : 'Дальше'}</button></div>`;
+  dtSay(`${n ? `<span class="dtst">${dtStar(n)} <b>+1 ¥</b></span>` : pre ? `<span>${pre}</span>` : ''}<span class="dtw" lang="ja">${ruby(w.ja)}</span><span><b lang="ja">${w.k}</b>${window.wanakana ? ' · ' + dtRoma(w.k) : ''} · ${esc(w.ru)}</span>${carded ? '<small>Слово добавлено в карточки на повторение</small>' : ''}`, n ? 'ok' : 'no');
+  $('#dtNext').focus({preventScroll: true});
+}
+function dtNext() { if (!DT || !DT.done) return; if (DT.i === DT.clues.length - 1) { dtEnd(); return; } DT.i++; DT.hint = DT.near = DT.miss = 0; DT.slot = null; DT.done = false; DT.flash = null; dtRender(); }
+function dtEnd() {
+  const N = DT.clues.length, need = Math.ceil(N * .6), sum = DT.st.reduce((a, b) => a + b, 0), found = DT.st.filter(n => n).length, win = found >= need, W = dtW(), r0 = dtRank(W.n); DT.end = performance.now(); DT.win = win; DT.done = false;
+  if (win) W.n++; if (sum === N * 3) W.perf = (W.perf || 0) + 1; saveWallet(); sfx(win ? 'lvl' : 'die');
+  const r1 = dtRank(W.n), nx = DT_RANK.find(r => r[0] > W.n), [a5, a4] = dtKnown(); dtHead();
+  $('#dtBody').innerHTML = `<div class="dtnote dtfin"><h3>${win ? (DT.neg ? 'ФОТО ВОССТАНОВЛЕНО' : 'ДЕЛО РАСКРЫТО') : 'ОТВЕТОВ НЕ ХВАТИЛО'}</h3><p>${win ? (sum === N * 3 ? 'Безупречно: всё с первой попытки.' : `Верных ответов: ${found} из ${N}, звёзд: ${sum} из ${N * 3}.`) : `Верных ответов: ${found} из ${N}. Чтобы раскрыть дело, нужно ${need}.`}</p>
+    <p>${r1 !== r0 ? `<b>Новое звание: ${r1}!</b>` : `Звание: <b>${r1}</b>${nx ? `. До звания «${nx[1]}» осталось дел: ${nx[0] - W.n}` : ''}`}${DT.coins ? `<br>Награда за ответы: +${DT.coins}\u00a0¥` : ''}${a5[1] ? `<br>Слов раскрыто: N5 — ${a5[0]} из ${a5[1]}, N4 — ${a4[0]} из ${a4[1]}` : ''}</p>
+    <div class="dtlist">${DT.clues.map((c, i) => { const w = c.ans; return `<button data-a="${esc(WA[w.k] || '')}"><em>${i + 1}</em><b lang="ja">${ruby(w.ja)}</b><span>${esc(w.ru)}</span><u>${DT.st[i] ? dtStar(DT.st[i]) : '✗'}</u></button>`; }).join('')}</div>
+    ${DT.mis.length ? '<small>Трудные слова добавлены в карточки на повторение.</small>' : ''}</div>
+    <div class="dtrow"><button id="dtHomeBtn">На главную</button><button class="start" id="dtAgain">Новое дело</button></div>`;
+}
+function dtMark(x, o, c, k, ts) { // four corner brackets round a thing, k = canvas px per picture px
+  const j = Math.round(2 + 1.5 * Math.sin(ts / 160)), a = (o.x - j) * k, b = (o.y - j) * k, w = ((o.pw || o.w) + 2 * j) * k, h = (o.h + 2 * j) * k, l = Math.min(9 * k, w / 3, h / 3);
+  for (const [c2, e] of [['#1c1420', k * 1.4], [c, 0]]) { x.fillStyle = c2; const t = 2 * k + e, q = e / 2; for (const [X, Y, sx, sy] of [[a, b, 1, 1], [a + w, b, -1, 1], [a, b + h, 1, -1], [a + w, b + h, -1, -1]]) { x.fillRect(sx > 0 ? X - q : X - l + q, sy > 0 ? Y - q : Y - t + q, l, t); x.fillRect(sx > 0 ? X - q : X - t + q, sy > 0 ? Y - q : Y - l + q, t, l); } }
+}
+function dtSlot(x, o, k, ts, hot) { // an empty place: a piece of film negative with a dashed frame and a question mark
+  const a = o.x * k, b = o.y * k, w = o.w * k, h = o.h * k, d = 4 * k, q = Math.min(5, Math.max(2, Math.floor(Math.min(o.w / 7, o.h / 9)))) * k; x.drawImage(DT.inv, o.x, o.y, o.w, o.h, a, b, w, h); x.fillStyle = hot ? 'rgba(255,210,61,.35)' : 'rgba(24,20,60,.5)'; x.fillRect(a, b, w, h);
+  const s = gReduce.matches ? 0 : Math.floor(ts / 160) % 8 * k, dash = (X, Y, len, ver) => { for (let i = -s; i < len; i += 8 * k) { const p = Math.max(0, i), n = Math.min(len, i + d) - p; if (n > 0) ver ? x.fillRect(X, Y + p, k * 1.5, n) : x.fillRect(X + p, Y, n, k * 1.5); } };
+  x.fillStyle = hot ? '#ffd23d' : '#fff'; dash(a, b, w); dash(a, b + h - k * 1.5, w); dash(a, b, h, 1); dash(a + w - k * 1.5, b, h, 1);
+  x.font = `${Math.round(q * 3)}px "Press Start 2P",monospace`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#1c1430'; x.fillText('?', a + w / 2 + k, b + h / 2 + 2 * k); x.fillStyle = hot ? '#ffd23d' : '#fff'; x.fillText('?', a + w / 2, b + h / 2 + k);
+}
+function dtBubble(x, o, k, ts) { // the witness who is speaking
+  const j = gReduce.matches ? 0 : Math.round(Math.sin(ts / 260)), w = 26, h = 15, a = Math.min(DT_W - w - 3, Math.max(3, o.x + (o.pw || o.w) / 2 - 4)), b = Math.max(3, o.y - h - 5 + j), R = (c, p, q, m, n) => { x.fillStyle = c; x.fillRect(Math.round(p) * k, Math.round(q) * k, m * k, n * k); };
+  R('#261a28', a - 1, b, w + 2, h); R('#261a28', a, b - 1, w, h + 2); R('#fff', a, b, w, h); R('#261a28', a + 3, b + h, 6, 4); R('#fff', a + 4, b + h - 1, 4, 4); const n = gReduce.matches ? 3 : Math.floor(ts / 320) % 4; for (let i = 0; i < 3; i++) R(i < n ? '#d8242c' : '#c9c2cc', a + 5 + i * 6, b + 6, 4, 4);
+}
+function dtDraw(ts) {
+  const cv = $('#dtCv'), k = 3, x = cv.getContext('2d'), c = DT.clues[DT.i], at = o => [(o.x + (o.pw || o.w) / 2) * k, (o.y + Math.min(o.h / 2, 24)) * k], calm = gReduce.matches; x.imageSmoothingEnabled = false; x.drawImage(DT.pic, 0, 0, DT_W * k, DT_H * k);
+  if (DT.neg) { for (const o of DT.hid) dtSlot(x, o, k, ts, DT.slot === o);
+    if (DT.bad && ts - DT.bad.t < 700) { const o = DT.bad.o; x.fillStyle = 'rgba(216,36,44,.55)'; x.fillRect(o.x * k, o.y * k, o.w * k, o.h * k); }
+    if (DT.fill && ts - DT.fill.t < 700 && !calm) { const o = DT.fill.o, f = (ts - DT.fill.t) / 700; x.save(); x.globalAlpha = 1 - f; x.globalCompositeOperation = 'difference'; x.fillStyle = '#fff'; x.fillRect(o.x * k, o.y * k, o.w * k, o.h * k); x.restore(); }
+    const t = (ts - DT.t0) / 1300; if (t < 1 && !calm) { const y = Math.round(DT_H * Math.max(0, t * 1.5 - .5)), h = DT_H - y; if (h > 0) { x.drawImage(DT.inv, 0, y, DT_W, h, 0, y * k, DT_W * k, h * k); x.fillStyle = '#7ff0ff'; x.fillRect(0, y * k, DT_W * k, k); } } }
+  if (DT.end) { const n = Math.min(DT.clues.length, 1 + (ts - DT.end) / 220), P = DT.clues.filter(q => q.t).map(q => at(q.t)); x.lineCap = 'round'; for (const [w, col, dy] of [[7, 'rgba(20,10,20,.35)', 5], [5, '#d8242c', 0]]) { x.lineWidth = w; x.strokeStyle = col; x.beginPath(); P.forEach(([a, b], i) => { if (i > n) return; const f = calm ? 1 : Math.min(1, n - i), q = P[i - 1]; if (!i) x.moveTo(a, b + dy); else x.lineTo(q[0] + (a - q[0]) * f, q[1] + (b - q[1]) * f + dy); }); x.stroke(); } }
+  DT.clues.forEach((q, i) => { if (i >= DT.st.length || !q.t) return; const [a, b] = at(q.t), s = DT.end || i < DT.i ? 1 : 1 + Math.max(0, 1 - (ts - DT.pop) / 220) * 1.4, r = 21 * s; if (DT.neg && !DT.end && i === DT.i) return; x.fillStyle = 'rgba(20,10,20,.4)'; x.beginPath(); x.arc(a + 3, b + 4, r, 0, 7); x.fill(); x.fillStyle = DT.st[i] ? '#d8242c' : '#5a5464'; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); x.lineWidth = 3; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#fff'; x.font = `${Math.round(19 * s)}px "Press Start 2P",monospace`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(i + 1, a + 1, b + 2); });
+  if (!DT.end && c.type === 'word' && c.by) dtBubble(x, c.by, k, ts);
+  if (!DT.end && c.t && (c.type === 'hue' || c.type === 'pos' ? DT.hint || DT.done : DT.hint || DT.done) && (!DT.neg || DT.slot || DT.done)) dtMark(x, c.t, DT.done && DT.st[DT.i] ? '#5fe08a' : '#ffd23d', k, calm ? 0 : ts);
+  if (DT.flash && ts - DT.flash.t < 1600) dtMark(x, DT.flash.o, '#58b8ff', k, ts);
+  if (DT.done && DT.st[DT.i] && ts - DT.pop < 1100) { const f = (ts - DT.pop) / 1100, [a, b] = c.t || c.by ? at(c.t || c.by) : [DT_W * k / 2, DT_H * k / 2], Y = Math.max(40, b - (calm ? 40 : 30 + f * 60)); x.save(); x.globalAlpha = Math.min(1, 2.4 - f * 2.4); x.font = '30px "Press Start 2P",monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; const X = Math.min(DT_W * k - 80, Math.max(80, a)); x.lineWidth = 10; x.strokeStyle = '#2a1c22'; x.lineJoin = 'round'; x.strokeText('+1 ¥', X, Y); x.fillStyle = '#ffd23d'; x.fillText('+1 ¥', X, Y); x.restore(); }
+  if (DT.end) { const t = (ts - DT.end - 1500) / 200; if (t > 0 || calm) { const s = calm ? 1 : 1 + Math.max(0, 1 - t) * 1.6; x.save(); x.translate(DT_W * k / 2, DT_H * k / 2); x.rotate(-.16); x.scale(s, s); x.globalAlpha = Math.min(1, Math.max(.2, calm ? 1 : t)); const col = DT.win ? '#d8242c' : '#4a4658'; x.fillStyle = 'rgba(255,250,240,.9)'; x.fillRect(-190, -82, 380, 164); x.lineWidth = 10; x.strokeStyle = col; x.strokeRect(-190, -82, 380, 164); x.lineWidth = 3; x.strokeRect(-176, -68, 352, 136); x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${DT.win ? 104 : 84}px "Shippori Mincho",serif`; x.fillText(DT.win ? '解決' : '未解決', 0, 2); x.restore(); } }
+  if (DT.lens) { const [a, b] = DT.lens, r = 104, z = 2.1; x.save(); x.beginPath(); x.arc(a, b, r, 0, 7); x.clip(); x.translate(a, b); x.scale(z, z); x.translate(-a, -b); x.drawImage(DT.pic, 0, 0, DT_W * k, DT_H * k); x.restore(); x.lineWidth = 12; x.strokeStyle = '#2a1c22'; x.beginPath(); x.arc(a, b, r, 0, 7); x.stroke(); x.lineWidth = 5; x.strokeStyle = '#e7b95a'; x.stroke(); }
+}
+function dtLoop(ts) { if (!DT || $('#dt').hidden) { dtRaf = 0; return; } dtDraw(ts); dtRaf = requestAnimationFrame(dtLoop); }
+// home tile: a dark room and a torch beam
+let dtTile = null, dtTRaf = 0;
+function dtHomeTile() {
+  const cv = $('#dtHomeCv'), W = dtW(); $('#dtSub').textContent = W.n ? `${dtRank(W.n)} · слов раскрыто: ${dtKnown().reduce((a, b) => a + b[0], 0)}` : 'Улики на японском. Найди предмет и назови его';
+  if (!dtTile) { const c = dtCase('room', false, true); dtTile = {pic: dtPaint(c.L), dark: document.createElement('canvas')}; }
+  if (!dtTRaf) dtTRaf = requestAnimationFrame(dtTileDraw);
+}
+let dtTT = 0;
+function dtTileDraw(ts) {
+  const cv = $('#dtHomeCv'); if ($('#home').hidden || !cv.clientHeight) { dtTRaf = 0; return; }
+  if (ts - dtTT > 60) { dtTT = ts; const H = 110, w = Math.round(H * cv.clientWidth / cv.clientHeight), d = dtTile.dark; if (cv.width !== w) { cv.width = w; cv.height = H; } d.width = w; d.height = H; const x = cv.getContext('2d'), y = d.getContext('2d'), z = Math.max(1, w / DT_W); x.imageSmoothingEnabled = false; const oy = -Math.round((DT_H * z - H) * .42); x.drawImage(dtTile.pic, (w - DT_W * z) / 2, oy, DT_W * z, DT_H * z);
+    const t = gReduce.matches ? 1.2 : ts / 1000, a = w * (.62 + .27 * Math.sin(t * .55)), b = H * (.46 + .22 * Math.sin(t * .83 + 1)); y.fillStyle = 'rgba(12,10,34,.86)'; y.fillRect(0, 0, w, H); y.globalCompositeOperation = 'destination-out'; const E = dtPen(y).E; E('rgba(0,0,0,.45)', a, b, 38, 38); E('rgba(0,0,0,1)', a, b, 31, 31); x.drawImage(d, 0, 0); }
+  if (gReduce.matches) { dtTRaf = 0; return; } dtTRaf = requestAnimationFrame(dtTileDraw);
+}
+function dtLensAt(e) { const cv = $('#dtCv'), r = cv.getBoundingClientRect(); DT.lens = [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; }
+{ const cv = $('#dtCv'); cv.addEventListener('click', dtTap); cv.addEventListener('pointerdown', e => { if (DT && !DT.neg) dtLensAt(e); }); cv.addEventListener('pointermove', e => { if (DT && !DT.neg && (e.pointerType === 'mouse' || e.buttons)) dtLensAt(e); }); for (const n of ['pointerleave', 'pointercancel']) cv.addEventListener(n, () => { if (DT) DT.lens = null; }); cv.addEventListener('pointerup', e => { if (DT && e.pointerType !== 'mouse') DT.lens = null; }); }
 // ---- Katakekken: match 18 signs with their readings on a 6x6 board; a pair = your hit, a mistake = the rival's hit
 const KT_R = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da de do ba bi bu be bo pa pi pu pe po'.split(' ');
 const KT_H = [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ'];
@@ -2455,7 +3048,7 @@ const backFromLink = () => { if (cur && cur.clicked && !cur.watched && Date.now(
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') backFromLink(); });
 window.addEventListener('focus', backFromLink);
 
-document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ansF') reveal(); if (e.target.id === 'ktForm') ktAnswer($('#ktIn').value); if (e.target.id === 'gForm2') gAnswer($('#gIn2').value); });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ansF') reveal(); if (e.target.id === 'ktForm') ktAnswer($('#ktIn').value); if (e.target.id === 'dtForm') dtAnswer($('#dtIn').value); if (e.target.id === 'gForm2') gAnswer($('#gIn2').value); });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'gForm') return; e.preventDefault();
   if (!gs || gs.done) return; const v = $('#gIn').value; if (!v.trim()) return;
@@ -2484,6 +3077,12 @@ document.addEventListener('click', e => {
   if ('wearShop' in b.dataset) { setWear(b.dataset.ch2, b.dataset.wearShop); renderShop(); return; }
   if ('wear' in b.dataset) { setWear(CUR, b.dataset.wear); renderRen(); return; }
   if (b.id === 'gameBtn') { openGame(); return; }
+  if (b.id === 'dtBtn' || b.id === 'dtAgain') { dtNew(); return; }
+  if (b.id === 'dtBack' || b.id === 'dtHomeBtn') { dtHome(); return; }
+  if (b.id === 'dtHint') { dtHintUp(); return; }
+  if (b.id === 'dtSkip') { DT.hint = 2; dtHintUp(); return; }
+  if (b.id === 'dtTr') { const q = $('#dtRu'); q.hidden = !q.hidden; b.setAttribute('aria-expanded', !q.hidden); return; }
+  if (b.id === 'dtNext') { dtNext(); return; }
   if (b.id === 'ktBtn' || b.id === 'ktMenuBtn') { ktMenu(); return; }
   if (b.id === 'ktTower') { const v = ktSaved(); ktNew(v.stage || 0, v.stage ? v : null); return; }
   if (b.id === 'ktNov' || b.id === 'ktNovAgain') { ktNov(); return; }
@@ -2491,7 +3090,8 @@ document.addEventListener('click', e => {
   if (b.id === 'ktAgain') { KT && KT.over === 'lose' ? ktNew(KT.stage, {dmg: KT.dmg, sec: KT.sec, yen: KT.yen, again: 1}) : ktNew(); return; }
   if (b.id === 'ktBack' && KT) { ktMenu(); return; }
   if (b.id === 'ktBack' || b.id === 'ktHomeBtn') { KT = null; renderHome(); show('home'); return; }
-  if (b.id === 'ktMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = gMute ? '🔇' : '🔊'; return; }
+  if (b.id === 'dtMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = $('#ktMute').textContent = gMute ? '🔇' : '🔊'; return; }
+  if (b.id === 'ktMute') { gMute = !gMute; b.textContent = $('#gMute').textContent = $('#dtMute').textContent = gMute ? '🔇' : '🔊'; return; }
   if (b.id === 'ktSkip') { ktAnswer(null); return; }
   if (b.dataset.kt) { ktPick(Number(b.dataset.kt)); return; }
   if (b.id === 'gameBack' || b.id === 'gHome') { if (G) G.state = 'dead'; renderHome(); show('home'); return; }
@@ -2499,7 +3099,7 @@ document.addEventListener('click', e => {
   if (b.id === 'gAgain2') { gameNew(); gHud(); gNextFight(); return; }
   if (b.id === 'gSkip') { gAnswer(''); return; }
   if (b.id === 'gCont') { if (G && G.cont) G.cont(); return; }
-  if (b.id === 'gMute') { gMute = !gMute; b.textContent = $('#ktMute').textContent = gMute ? '🔇' : '🔊'; return; }
+  if (b.id === 'gMute') { gMute = !gMute; b.textContent = $('#ktMute').textContent = $('#dtMute').textContent = gMute ? '🔇' : '🔊'; return; }
   if (b.dataset.gbuy) { gearBuy(b.dataset.gbuy); return; }
   if (b.dataset.gwear) { const g = GEAR.find(x => x.id === b.dataset.gwear); gearW().wear[g.slot] = g.id; saveWallet(); renderShop(); return; }
   if (b.dataset.goff) { gearW().wear[b.dataset.goff] = ''; saveWallet(); renderShop(); return; }
@@ -2567,7 +3167,7 @@ init();
 </script>
 <script>
 (function () {
-  const V = 'jl-40171bffc6', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "packs/aya_648d22d824.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
+  const V = 'jl-d13a2652b5', LIST = ["./", "index.html", "manifest.webmanifest", "sw.js", "cards.json", "grammar.json", "shop.json", "minna.json", "stories.json", "ren.json", "mio.json", "aya.json", "anime.json", "word_audio.json", "dt_words.json", "packs/aya_648d22d824.mp3", "packs/dt_cc06d92385.mp3", "packs/dw_4cbc573c46.mp3", "packs/dw_62d090a88d.mp3", "packs/dw_7d08bf7eeb.mp3", "packs/dw_a478de3fe6.mp3", "packs/dw_c36ac75386.mp3", "packs/gr_39b2d6aae6.mp3", "packs/index.json", "packs/jl_377af1ee8b.mp3", "packs/kt_a7080d53da.mp3", "packs/mio_31d94a3d65.mp3", "packs/mn_a58e6c6143.mp3", "packs/ren_0142b14e25.mp3", "packs/st_b8400cf7af.mp3", "packs/wd_1d74623e1d.mp3", "tiles/anime.jpg", "outfits/aya_coat.jpg", "outfits/aya_santa.jpg", "outfits/aya_wedding.jpg", "outfits/mio_furisode.jpg", "outfits/mio_maid.jpg", "outfits/mio_qipao.jpg", "outfits/ren_dogi.jpg", "outfits/ren_hakama.jpg", "outfits/ren_leather.jpg", "stories/aya1.jpg", "stories/aya2.jpg", "stories/aya3.jpg", "stories/mio1.jpg", "stories/mio2.jpg", "stories/mio3.jpg", "stories/ren1.jpg", "stories/ren2.jpg", "stories/ren3.jpg", "ren/L0.jpg", "ren/L1.jpg", "ren/L2.jpg", "ren/L3.jpg", "ren/L4.jpg", "ren/L5.jpg", "ren/L6.jpg", "ren/L7.jpg", "ren/L8.jpg", "ren/L9.jpg", "mio/L0.jpg", "mio/L1.jpg", "mio/L2.jpg", "mio/L3.jpg", "mio/L4.jpg", "mio/L5.jpg", "mio/L6.jpg", "mio/L7.jpg", "mio/L8.jpg", "mio/L9.jpg", "aya/L0.jpg", "aya/L1.jpg", "aya/L10.jpg", "aya/L11.jpg", "aya/L12.jpg", "aya/L13.jpg", "aya/L14.jpg", "aya/L2.jpg", "aya/L3.jpg", "aya/L4.jpg", "aya/L5.jpg", "aya/L6.jpg", "aya/L7.jpg", "aya/L8.jpg", "aya/L9.jpg", "kt/boss_arm.webp", "kt/boss_body.webp", "kt/duck_arm.webp", "kt/duck_body.webp", "kt/gamer_arm.webp", "kt/gamer_body.webp", "kt/hero2_arm.webp", "kt/hero2_body.webp", "kt/hero_arm.webp", "kt/hero_body.webp", "kt/master_arm.webp", "kt/master_body.webp", "kt/oni_arm.webp", "kt/oni_arm2.webp", "kt/oni_body.webp", "kt/rival_arm.webp", "kt/rival_body.webp", "kt/rocker_arm.webp", "kt/rocker_body.webp", "kt/suit_arm.webp", "kt/suit_body.webp", "kt/suit_pic.webp", "kt/valkyrie_arm.webp", "kt/valkyrie_body.webp", "kt/warrior_arm.webp", "kt/warrior_body.webp", "kt/yakuza_arm.webp", "kt/yakuza_body.webp", "media/jli_074ff87cf1ee.jpg", "media/jli_171b91ec4963.jpg", "media/jli_18998ec0763e.jpg", "media/jli_2352cebb2392.jpg", "media/jli_3036c7c3a02d.jpg", "media/jli_47595aac7c8d.jpg", "media/jli_594ade158d39.jpg", "media/jli_5f761d4a9125.jpg", "media/jli_61c6ebf79874.jpg", "media/jli_7009965117de.jpg", "media/jli_70d01f2be19d.jpg", "media/jli_836d527dda9d.jpg", "media/jli_8527d448e9e5.jpg", "media/jli_9daccc7133b5.jpg", "media/jli_a93c172739fc.jpg", "media/jli_ac607f31ee23.jpg", "media/jli_af0b54c85b4d.jpg", "media/jli_cb7868694b5e.jpg", "media/jli_ccf340f4edf3.jpg", "media/jli_d30586e31bd4.jpg", "media/jli_d3a5b5ab4132.jpg", "media/jli_db1c7d9e1bd0.jpg", "media/jli_ddbf20c9f87f.jpg", "media/jli_e9e4ad986f22.jpg", "media/jli_f467a74988ba.jpg", "media/jli_fa5ca90dfc3a.jpg", "media/jli_fbd225d05fac.jpg", "shopkeeper.png", "vendor/ts-fsrs.js", "vendor/wanakana.js", "icon180.png", "icon192.png", "icon512.png"];
   const box = document.getElementById('offBox'), T = document.getElementById('offT'), S = document.getElementById('offS'), I = document.getElementById('offI');
   const say = (t, sub, f, ok) => { T.textContent = t; S.textContent = sub || ''; I.style.width = Math.round((f || 0) * 100) + '%'; box.className = ok ? '' : 'wait'; };
   if (!('serviceWorker' in navigator) || !window.caches) { say('Этот браузер не умеет работать офлайн', 'Откройте в Safari и добавьте на экран «Домой».'); return; }

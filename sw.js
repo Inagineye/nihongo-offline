@@ -1,4 +1,4 @@
-const V = 'jl-40171bffc6';
+const V = 'jl-d13a2652b5';
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'vendor/ts-fsrs.js', 'vendor/wanakana.js', 'cards.json'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('jl-') && k !== V && k !== 'jl-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
